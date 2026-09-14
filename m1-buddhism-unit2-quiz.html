@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.1 Buddhism Unit 2 Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2761;
+  --navy-light:#CADCFC;
+  --ink:#1A1A1A;
+  --border:#D9DEEA;
+  --green:#1E7A34;
+  --green-bg:#E7F5EA;
+  --red:#B3261E;
+  --red-bg:#FCEAE9;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:'Sarabun','TH Sarabun New',Arial,sans-serif;
+  color:var(--ink);
+  margin:0;
+  background:#FFFFFF;
+  line-height:1.6;
+  font-size:11pt;
+}
+header{
+  background:var(--navy);
+  color:#fff;
+  padding:28px 24px 22px;
+}
+header .inner{max-width:900px;margin:0 auto;}
+.backlink{color:var(--navy-light);text-decoration:none;font-size:9.5pt;margin-right:18px;}
+.backlink:hover{text-decoration:underline;}
+header h1{font-size:18pt;margin:14px 0 4px;font-weight:700;}
+header p{margin:0;font-size:10.5pt;color:var(--navy-light);}
+
+.wrap{max-width:900px;margin:0 auto;padding:24px 20px 80px;}
+
+.setbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.setbtn{
+  flex:1;min-width:140px;padding:12px 10px;border:1px solid var(--border);
+  background:#fff;color:var(--navy);font-family:inherit;font-size:10.5pt;font-weight:600;
+  border-radius:4px;cursor:pointer;transition:.15s;
+}
+.setbtn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.setbtn:hover{border-color:var(--navy);}
+
+.scorebar{
+  display:flex;justify-content:space-between;align-items:center;
+  background:#F5F6FA;border:1px solid var(--border);border-radius:4px;
+  padding:10px 14px;margin-bottom:16px;font-size:10pt;color:var(--navy);font-weight:600;
+}
+.progresswrap{background:#E4E7EE;border-radius:3px;height:6px;overflow:hidden;flex:1;margin:0 14px;}
+.progressbar{background:var(--navy);height:100%;width:0%;transition:width .2s;}
+
+.shufflebtn{
+  display:block;margin:0 0 18px auto;padding:8px 16px;border:1px solid var(--navy);
+  background:#fff;color:var(--navy);font-family:inherit;font-size:9.5pt;font-weight:600;
+  border-radius:4px;cursor:pointer;
+}
+.shufflebtn:hover{background:var(--navy-light);}
+
+.section-label{
+  font-size:9.5pt;font-weight:700;color:#fff;background:var(--navy);
+  display:inline-block;padding:3px 10px;border-radius:3px;margin:22px 0 8px;
+}
+.qcard{
+  border:1px solid var(--border);border-radius:5px;padding:16px 18px;margin-bottom:14px;background:#fff;
+}
+.qtext{font-weight:600;margin-bottom:12px;font-size:11pt;}
+.opt{
+  display:block;width:100%;text-align:left;padding:9px 12px;margin-bottom:8px;
+  border:1px solid var(--border);border-radius:4px;background:#FAFBFD;color:var(--ink);
+  font-family:inherit;font-size:10.5pt;cursor:pointer;transition:.12s;
+}
+.opt:hover{border-color:var(--navy);}
+.opt.correct{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:600;}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red);font-weight:600;}
+.opt.disabled{cursor:default;}
+.explain{
+  display:none;margin-top:8px;padding:10px 12px;background:#F2F4F8;
+  border-left:3px solid var(--navy);border-radius:2px;font-size:10pt;line-height:1.55;color:#333;
+}
+.explain.show{display:block;}
+.explain b{color:var(--navy);}
+
+.summarybox{
+  display:none;text-align:center;padding:26px;margin-top:10px;
+  border:1px solid var(--navy);border-radius:6px;background:#F5F6FA;
+}
+.summarybox.show{display:block;}
+.summarybox .big{font-size:22pt;font-weight:700;color:var(--navy);}
+.summarybox p{color:#555;font-size:10pt;}
+
+footer{text-align:center;color:#888;font-size:9pt;padding:24px 20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a href="index.html" class="backlink">&larr; Back to subjects</a>
+    <a href="m1-buddhism-unit2-summary.html" class="backlink">Read the summary</a>
+    <h1>M.1 Buddhism — Unit 2 Quiz</h1>
+    <p>The Stories of the Buddha, His Disciples, Model Buddhists &amp; the J&#257;taka Stories</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="setbar">
+    <button class="setbtn active" data-set="easy">Easy (30 items)</button>
+    <button class="setbtn" data-set="medium">Medium (30 items)</button>
+    <button class="setbtn" data-set="hard">Hard (20 items)</button>
+  </div>
+
+  <div class="scorebar">
+    <span id="scoretext">Score: 0 / 0</span>
+    <div class="progresswrap"><div class="progressbar" id="progressbar"></div></div>
+    <span id="progresstext">0%</span>
+  </div>
+
+  <button class="shufflebtn" id="shufflebtn">&#8635; Shuffle again</button>
+
+  <div id="quizhost"></div>
+
+  <div class="summarybox" id="summarybox">
+    <div class="big" id="summarybig">0 / 0</div>
+    <p>You've answered every question in this set. Switch tiers above or shuffle to try again.</p>
+  </div>
+</div>
+
+<footer>Questions and answer order shuffle every time you open this page or press "Shuffle again." Buddhism M.1, Unit 2.</footer>
+
+<script>
+var SECTION_LABEL = {
+  1:"1. The Birth &amp; Princehood of the Buddha",
+  2:"2. The Renunciation &amp; Ascetic Practice",
+  3:"3. The Enlightenment &amp; Teachings",
+  4:"4. The Parinibb&#257;na",
+  5:"5. Venerable Mah&#257;kassapa",
+  6:"6. Venerable Up&#257;li",
+  7:"7. An&#257;thapi&#7751;&#7693;ika",
+  8:"8. Vis&#257;kh&#257; &mdash; Life &amp; Fivefold Beauty",
+  9:"9. Vis&#257;kh&#257; &mdash; Admonitions &amp; Wishes",
+  10:"10. The J&#257;taka Stories"
+};
+
+var QUESTION_DATA = {
+easy:[
+{section:1,q:'In what year was Prince Siddhattha born?',options:['623 B.C.','543 B.C.','483 B.C.','35 B.C.'],correct:0,explain:'The text states Siddhattha was born in 623 B.C. to a noble family of the Sakya Clan.'},
+{section:1,q:'Prince Siddhattha was born in which park?',options:['Lumbin&#299; Grove','Jetavana','Deer Park','Bodh Gaya'],correct:0,explain:'He was born in the beautiful park called Lumbin&#299; Grove, in the foothills of the Himalayas.'},
+{section:1,q:"What clan did Siddhattha's family belong to?",options:['The Sakya Clan','The Kassapa Clan','The Kondanna Clan','The Malla Clan'],correct:0,explain:'The prince was born to a noble family of the Sakya Clan.'},
+{section:2,q:'At what age did Siddhattha leave the palace to become an ascetic?',options:['Twenty-nine','Sixteen','Thirty-five','Eighty'],correct:0,explain:'At the age of twenty-nine, after the birth of his son Rahula, Siddhattha left the palace.'},
+{section:2,q:'What are the "Four Signs" Siddhattha encountered outside the palace?',options:['An old man, a sick person, a corpse, and a monk','A king, a queen, a soldier, and a priest','A lion, an elephant, a deer, and a bird','A river, a mountain, a forest, and a temple'],correct:0,explain:'The Four Signs were an old man, a sick person, a corpse, and a monk.'},
+{section:2,q:"Who was Siddhattha's wife?",options:['Yasodhar&#257;','Vis&#257;kh&#257;','Mah&#257;m&#257;y&#257;','Mah&#257;paj&#257;pat&#299; Gotam&#299;'],correct:0,explain:'At sixteen, Siddhattha was married to Princess Yasodhar&#257;.'},
+{section:3,q:'Under which tree did Siddhattha attain enlightenment?',options:['The Bodhi tree','The Sala tree','The banyan tree','The mango tree'],correct:0,explain:'He sat under the Bodhi tree at Bodhgaya, vowing to exert himself until he reached enlightenment.'},
+{section:3,q:'At what age did Siddhattha attain enlightenment?',options:['Thirty-five','Twenty-nine','Eighty','Forty-nine'],correct:0,explain:'After forty-nine days of meditation, at the age of thirty-five, Prince Siddhattha attained complete enlightenment.'},
+{section:3,q:'Where did the Buddha give his first discourse?',options:['Deer Park in Benares','Bodh Gaya','Kusin&#257;ra','R&#257;jagaha'],correct:0,explain:'The Buddha gave his first discourse in Deer Park in Benares.'},
+{section:4,q:'At what age did the Buddha pass away?',options:['Eighty','Thirty-five','Twenty-nine','Forty-nine'],correct:0,explain:'The Buddha passed away at the age of eighty in 543 B.C.E.'},
+{section:4,q:'Where did the Buddha pass away?',options:['Kusin&#257;ra','Benares','R&#257;jagaha','S&#257;vatthi'],correct:0,explain:'He passed away at Kusin&#257;ra under two Sala trees.'},
+{section:4,q:'According to the text, the Buddha wandered over India preaching for how long?',options:['Forty years','Twenty-nine years','Eighty years','Six years'],correct:0,explain:'The text states he preached the doctrines of real happiness to the people for forty years.'},
+{section:5,q:"What was Venerable Mah&#257;kassapa's former (birth) name?",options:['Pippali','Up&#257;li','Suddatta','Punna'],correct:0,explain:'The former name of Venerable Mah&#257;kassapa was "Pippali."'},
+{section:5,q:"What natural event occurred at the place where Pippali parted with his wife on retiring from home life?",options:['A mighty earthquake','A flood','A great fire','A storm'],correct:0,explain:'There was a mighty earthquake at the place where Pippali parted with his wife.'},
+{section:5,q:'What did Pippali say to the Buddha when they first met?',options:['"Lord, I am your disciple"','"Lord, please ordain me tomorrow"','"Lord, I seek wealth"','"Lord, teach me the Vinaya"'],correct:0,explain:'Pippali placed his head upon the Buddha\'s feet and said, "Lord, I am your disciple."'},
+{section:6,q:"What was Up&#257;li's occupation before becoming a monk?",options:['Barber','Farmer','Merchant','Soldier'],correct:0,explain:'Because of his weak body, Up&#257;li\'s parents made him into a barber.'},
+{section:6,q:'Up&#257;li was born into which class in Indian society?',options:['The lowest class','The Khattiya (warrior) class','The Brahmin class','The royal family'],correct:0,explain:'Venerable Up&#257;li was born of the lowest class in Indian society.'},
+{section:6,q:'Up&#257;li became the foremost in:',options:['Keeping the precepts, never breaking any of them','Wisdom and teaching','Meditation','Wealth and generosity'],correct:0,explain:'He became the foremost in upkeeping the precepts, never breaking any of them.'},
+{section:7,q:"What was An&#257;thapi&#7751;&#7693;ika's original name?",options:['Suddatta','Pippali','Punna','Migara'],correct:0,explain:'The millionaire was known as "Suddatta" before being given the name An&#257;thapi&#7751;&#7693;ika.'},
+{section:7,q:'What does the name "An&#257;thapi&#7751;&#7693;ika" mean?',options:['"Feeder of the Helpless"','"Friend of the King"','"Keeper of the Precepts"','"Builder of Temples"'],correct:0,explain:'He was given the name "An&#257;thapi&#7751;&#7693;ika," meaning "Feeder of the Helpless," as a result of his generosity.'},
+{section:7,q:'An&#257;thapi&#7751;&#7693;ika bought a park from which prince to build a monastery for the Buddha?',options:['Prince Jeta','Prince Siddhattha','Prince Rahula','Prince Vidudabha'],correct:0,explain:'He found a park belonging to Prince Jeta and bought the whole site to build the Jetavana Monastery.'},
+{section:8,q:"At what age was Vis&#257;kh&#257; when the Buddha first visited her birthplace?",options:['Seven years old','Sixteen years old','Twenty-nine years old','Thirty-five years old'],correct:0,explain:'When she was seven years old, the Buddha happened to visit her birth place.'},
+{section:8,q:'Vis&#257;kh&#257; was married to:',options:['Punnavaddhana','Migara','Dhana&#241;jaya','Suddatta'],correct:0,explain:'Vis&#257;kh&#257; was married to Punnavaddhana, a son of Migara, a wealthy man in S&#257;vatthi.'},
+{section:8,q:'The "Five Kinds of Feminine Beauty" is called in Pali:',options:['Pa&#241;cakaly&#257;&#7751;i','Parinibb&#257;na','Dhammacakka','Bhikkhun&#299;'],correct:0,explain:'This fivefold beauty is called "Pa&#241;cakaly&#257;&#7751;i."'},
+{section:9,q:"Who gave Vis&#257;kh&#257; the Ten Admonitions on her wedding day?",options:['Her father, Dhana&#241;jaya','Her husband, Migara','The Buddha','Her mother-in-law'],correct:0,explain:'On the wedding day, Dhana&#241;jaya, Vis&#257;kh&#257;\'s father, gave her the ten rules of admonition.'},
+{section:9,q:'How many wishes did Vis&#257;kh&#257; request from the Lord Buddha?',options:['Eight','Ten','Five','Three'],correct:0,explain:'Vis&#257;kh&#257; requested eight wishes from the Lord Buddha.'},
+{section:9,q:"One of Vis&#257;kh&#257;'s eight wishes was to always offer food to:",options:['A sick monk','A wealthy monk','A visiting king','A merchant'],correct:0,explain:'One of her wishes was: "May I always offer food to a sick monk."'},
+{section:10,q:'In "The Owl and the Crow," which bird did the other birds first choose to be their king?',options:['The Owl','The Crow','The Golden Goose','The Eagle'],correct:0,explain:'The birds looked for such a bird and chose the Owl to be their king.'},
+{section:10,q:'In "The Careless Lion," what was the herdsman ordered to do to trap the lion?',options:['Rub poison over his friend, a mini-deer doe, and use her as bait','Dig a deep pit trap','Set fire to the forest','Hire hunters with weapons'],correct:0,explain:'The rich man ordered the herdsman to capture the lion\'s friend, rub poison over her body, and release her as bait.'},
+{section:10,q:'What was the moral of "The Careless Lion"?',options:['"Too much of a good thing can be dangerous."','"Honesty is the best policy."','"Slow and steady wins the race."','"Look before you leap."'],correct:0,explain:'The text explicitly states: "The moral is: Too much of a good thing can be dangerous."'}
+],
+medium:[
+{section:1,q:"Who was Siddhattha's father?",options:['King Suddhodana','King Migara','King Bimbis&#257;ra','Prince Jeta'],correct:0,explain:"The prince's father, King Suddhodana, named his son Siddhattha."},
+{section:1,q:"Who raised Prince Siddhattha after his mother died seven days after his birth?",options:['Mah&#257;paj&#257;pat&#299; Gotam&#299;','Yasodhar&#257;','Vis&#257;kh&#257;','Mah&#257;m&#257;y&#257;'],correct:0,explain:'Her sister, Mah&#257;paj&#257;pat&#299; Gotam&#299;, raised and brought up Siddhattha like her own child.'},
+{section:1,q:'Soothsayers predicted the young prince would become either a Chakkavatti (Universal Monarch) or:',options:['The Awakened One (Buddha)','A great general','A wealthy merchant','A barber'],correct:0,explain:'Soothsayers predicted he would become either a Chakkavatti or the "Awakened One," the Lord Buddha.'},
+{section:2,q:"What was the name of Siddhattha's son?",options:['R&#257;hula','&#256;nanda','Kondanna','Up&#257;li'],correct:0,explain:'After the birth of his son, R&#257;hula, Siddhattha left the palace and kingdom behind.'},
+{section:2,q:'Siddhattha practiced asceticism mainly under the guidance of two teachers, namely:',options:['Alara Kalama and Uddaka Ramaputra','Kondanna and Vappa','Mah&#257;kassapa and Up&#257;li','S&#257;riputta and Moggall&#257;na'],correct:0,explain:'He practiced mainly under the guidance of two ascetic teachers, Alara Kalama and Uddaka Ramaputra.'},
+{section:2,q:'What motivated Siddhattha to become homeless and seek the truth?',options:['To seek the truth for the sake of all sentient beings','To escape punishment','To find a new kingdom to rule','To study foreign languages'],correct:0,explain:'He became homeless, seeking the truth for the sake of all sentient beings.'},
+{section:3,q:'How many days did Siddhattha meditate under the Bodhi tree before attaining enlightenment?',options:['Forty-nine days','Six years','Seven days','Eighty days'],correct:0,explain:'After forty-nine days under the Bodhi tree, he attained complete enlightenment.'},
+{section:3,q:"The Buddha's first discourse is known as:",options:['Dhammacakkappavattana Sutta','J&#257;taka Sutta','Metta Sutta','Vinaya Sutta'],correct:0,explain:'His first discourse in Deer Park is known as the Dhammacakkappavattana Sutta.'},
+{section:3,q:'What does "Dhammacakkappavattana" mean?',options:['The Turning of the Wheel of Dharma','The Awakening of the Mind','The Path to Enlightenment','The Great Renunciation'],correct:0,explain:'Dhammacakkappavattana Sutta means "the Turning of the Wheel of Dharma."'},
+{section:4,q:'The Buddha passed away under which trees?',options:['Two Sala trees','Two Bodhi trees','Two banyan trees','Two mango trees'],correct:0,explain:'He passed away at Kusin&#257;ra under two Sala trees.'},
+{section:4,q:"On which day did the Buddha's Parinibb&#257;na occur?",options:['The full moon day of Visakha month','The new moon day of Asalha month','The full moon day of Magha month','The full moon day of Kathina month'],correct:0,explain:'The Parinibb&#257;na occurred on the full moon day of Visakha month.'},
+{section:4,q:"According to the text, in what year did the Buddha's Parinibb&#257;na occur?",options:['543 B.C.E.','623 B.C.','483 B.C.','35 B.C.'],correct:0,explain:'The text states the Buddha passed away at the age of eighty in 543 B.C.E.'},
+{section:5,q:'How did the Buddha know to go and welcome Pippali?',options:['He surveyed with his Buddha-eye and saw the cause of the earthquake','Pippali sent him a messenger',"Pippali's wife informed him",'He read it in a prophecy'],correct:0,explain:"The Buddha surveyed with his Buddha-eye and saw the cause of the earthquake, then went to welcome Pippali."},
+{section:5,q:'How far did the Buddha travel to welcome Pippali at the banyan tree?',options:['About six miles','About sixteen miles','About one mile','About sixty miles'],correct:0,explain:'The Buddha went to the giant banyan tree about six miles away to welcome Pippali.'},
+{section:5,q:'How did the Buddha honor Mah&#257;kassapa before the assembly of monks?',options:['By treating him as a member of the Holy Order of a standing equal to Himself','By making him the head of all monasteries','By giving him royal titles','By excusing him from monastic rules'],correct:0,explain:'The Buddha honored him by treating him as a member of the Holy Order of a standing equal to Himself.'},
+{section:6,q:'When was Up&#257;li ordained relative to the seven Sakya princes?',options:['Before them, since he was ordained first','After all seven princes','At the same time as them','Up&#257;li was never ordained'],correct:0,explain:'Up&#257;li was ordained before the seven other princes.'},
+{section:6,q:'Up&#257;li helped with the compilation of which part of the Buddhist scriptures at the First Council?',options:['The Vinaya (Discipline or Monastic Rule)','The Sutta Pitaka','The Abhidhamma','The J&#257;taka tales'],correct:0,explain:'Up&#257;li was in his seventies at the First Council and helped with the compilation of the Vinaya.'},
+{section:6,q:'Why was Up&#257;li often asked by the Buddha to settle disputes among the Sangha?',options:['His impartialness and strictness made him successful in all cases','He was the most senior monk in age','He was related to the Buddha','He had the most wealth'],correct:0,explain:"Up&#257;li's impartialness and strictness made him successful in settling disputes among the Sangha Order."},
+{section:7,q:'What was the name of the famous monastery An&#257;thapi&#7751;&#7693;ika built?',options:['Jetavana Monastery','Veluvana Monastery','Nalanda Monastery','Ghositarama Monastery'],correct:0,explain:'He erected the famous Jetavana Monastery at great cost and donated it to the Buddha and his disciples.'},
+{section:7,q:'How did An&#257;thapi&#7751;&#7693;ika pay for the park to build the monastery?',options:['He covered the whole site with gold coins','He traded goods for it','He was given it as a gift','He won it in a wager'],correct:0,explain:'He bought the park by covering the whole site with gold coins.'},
+{section:7,q:'Where did An&#257;thapi&#7751;&#7693;ika first hear that Siddhattha had attained the Supreme Wisdom?',options:['While on a business trip in R&#257;jagaha','In his home city of S&#257;vatthi','At the Jetavana Monastery','At the Deer Park'],correct:0,explain:'While in R&#257;jagaha on business, he heard that Siddhattha had attained the Supreme Wisdom.'},
+{section:8,q:"Which of these is one of Vis&#257;kh&#257;'s Fivefold Beauty?",options:['The Beautiful Hair','The Beautiful Hands','The Beautiful Eyes','The Beautiful Voice'],correct:0,explain:'The Fivefold Beauty includes the Beautiful Hair, Lips, Teeth, Skin, and the Beauty of Ages.'},
+{section:8,q:"According to the text, Vis&#257;kh&#257;'s skin was described as:",options:['Smooth as a blue lotus-wreath and of a golden color, without cosmetics','Pale white like the moon','Fair with rosy cheeks','Dark and radiant like the night sky'],correct:0,explain:"Her skin, without any cosmetic, was as smooth as a blue lotus-wreath and of a golden color."},
+{section:8,q:'The "Beauty of Ages" refers to Vis&#257;kh&#257;:',options:['Retaining her youthful appearance although she bore several children','Living to a very old age','Never marrying','Having many grandchildren'],correct:0,explain:'She retained her youthful appearance although she bore several children.'},
+{section:9,q:'In the Ten Admonitions, what does "fire" symbolically represent?',options:["Slandering / speaking ill of her husband and parents-in-law to others",'Household wealth','Anger and conflict','Cooking duties'],correct:0,explain:'Fire signifies slandering &mdash; the wife should not speak ill of her husband and parents-in-law to others.'},
+{section:9,q:'According to admonition 6, what should a wife do when she sees her parents-in-law?',options:['Stand, and not remain sitting, out of respect','Bow deeply three times','Offer them food immediately','Leave the room'],correct:0,explain:'A wife should stand and not remain sitting on seeing her parents-in-law, showing modesty and respect.'},
+{section:9,q:"Which of Vis&#257;kh&#257;'s eight wishes concerns clothing?",options:['May I always offer rain clothes for monks and for nuns (Bhikkhun&#299;s)','May I always offer silk robes for monks','May I always offer sandals for monks','May I always offer hats for monks'],correct:0,explain:'Two of her wishes concerned offering rain clothes &mdash; one for monks and one for nuns (Bhikkhun&#299;s).'},
+{section:10,q:'Why did the Crow reject the Owl as king of the birds?',options:['He feared how frightening the Owl would look when angry','He thought the Owl was too weak','He wanted to be king himself','The Owl refused the position'],correct:0,explain:"The Crow thought that if the Owl looked like that when not angry, he would be terrifying when angry."},
+{section:10,q:"In \"The Careless Lion,\" why were the rich man's cows giving very little milk?",options:['They were tense and afraid because of a nearby lion','They were sick','They were too old','They lacked proper grazing land'],correct:0,explain:'The presence of a nearby lion kept the cows tense and high-strung, so they gave hardly any milk.'},
+{section:10,q:'What animal was the lion in "The Careless Lion" closely (emotionally) connected to?',options:['A mini-deer doe','A golden goose','A crow','Another lion'],correct:0,explain:'The lion had become very friendly with a certain mini-deer doe.'}
+],
+hard:[
+{section:1,q:"Before Siddhattha's conception, Queen Mah&#257;m&#257;y&#257; dreamed of:",options:['A white elephant entering her body on the right side','A golden deer','A lotus flower blooming','A wheel of dharma'],correct:0,explain:'She dreamed that a white elephant, extraordinary and utterly beautiful, entered her body on the right side.'},
+{section:1,q:'King Suddhodana tried to prevent Siddhattha from encountering any religious or spiritual path mainly because he wanted him to:',options:['Become the next king of the Sakyas','Become a monk early','Travel abroad','Marry young'],correct:0,explain:'His father wanted to steer him toward becoming the next king of the Sakyas.'},
+{section:2,q:'Which of the "Four Signs" most directly represents the reality of death?',options:['A corpse','An old man','A sick person','A monk'],correct:0,explain:'Of the Four Signs (an old man, a sick person, a corpse, and a monk), the corpse most directly represents death.'},
+{section:2,q:'What did the "Four Signs" ultimately lead Siddhattha to do?',options:['Renounce the palace and kingdom to seek truth as an ascetic','Become the king of the Sakyas','Marry Princess Yasodhar&#257;','Return to his ascetic teachers permanently'],correct:0,explain:'Encountering the Four Signs led to his Renunciation of the palace and kingdom to seek truth.'},
+{section:3,q:'In his first discourse, what did the Buddha teach?',options:['The Four Noble Truths','The Ten Admonitions','The Five Precepts','The Eightfold Beauty'],correct:0,explain:'In the Dhammacakkappavattana Sutta, he taught the Four Noble Truths.'},
+{section:3,q:"Who were the five ascetic companions who became the Buddha's first disciples?",options:['Kondanna, Vappa, Bhaddiya, Mah&#257;n&#257;ma and Assaji','Mah&#257;kassapa, Up&#257;li, &#256;nanda, S&#257;riputta and Moggall&#257;na','Alara Kalama, Uddaka Ramaputra, R&#257;hula, Yasodhar&#257; and Suddhodana','Vis&#257;kh&#257;, An&#257;thapi&#7751;&#7693;ika, Migara, Punna and Jeta'],correct:0,explain:'His earlier five ascetic companions were Kondanna, Vappa, Bhaddiya, Mah&#257;n&#257;ma and Assaji.'},
+{section:4,q:'What did the Buddha leave behind after his Parinibb&#257;na, according to the text?',options:['His most valuable and enduring teachings','A written scripture called the Tipitaka','A monastery in Kusin&#257;ra','A statue of himself'],correct:0,explain:'The text states he "left us with his most valuable and enduring teachings."'},
+{section:4,q:"Which best summarizes the overall life-story arc of the Buddha as described in the text?",options:['Birth &rarr; Renunciation &rarr; Enlightenment &rarr; Teaching &rarr; Parinibb&#257;na','Birth &rarr; Enlightenment &rarr; Renunciation &rarr; Teaching &rarr; Parinibb&#257;na','Renunciation &rarr; Birth &rarr; Teaching &rarr; Enlightenment &rarr; Parinibb&#257;na','Teaching &rarr; Birth &rarr; Renunciation &rarr; Enlightenment &rarr; Parinibb&#257;na'],correct:0,explain:'The text describes the Story of the Buddha as including his birth, his leaving the palace (Renunciation), attaining Enlightenment, delivering his first teaching, and passing away (Parinibb&#257;na).'},
+{section:5,q:"Which of these is NOT one of Mah&#257;kassapa's Moral Principles listed in the text?",options:['Being an expert of vinaya (disciplines)','Being a good child of his parents','Being truthful','Living a very simple lifestyle'],correct:0,explain:"\"Being an expert of vinaya\" is one of Up&#257;li's moral principles, not Mah&#257;kassapa's."},
+{section:5,q:'What was Pippali doing just before the Buddha went to meet him at the banyan tree?',options:['Traveling after parting from his wife to lead a religious life','Fighting in a battle','Returning from a business trip','Studying under an ascetic teacher'],correct:0,explain:'Pippali and his wife had just retired from home life together; an earthquake occurred where they parted, and the Buddha then went to welcome him.'},
+{section:6,q:'Approximately how old was Up&#257;li at the time of the First Council?',options:['In his seventies','In his twenties','In his forties','In his nineties'],correct:0,explain:'Up&#257;li was in his seventies at the first council.'},
+{section:6,q:'Besides settling disputes, what other consultation role did Up&#257;li serve for the Buddha?',options:['He consulted the Buddha on many precept doubts and questions of monastic way of life','He advised the Buddha on political matters','He served as the royal barber to King Suddhodana','He translated the teachings into other languages'],correct:0,explain:'Up&#257;li also consulted the Buddha in many precept doubts and matters of the monastic way of life.'},
+{section:7,q:"Which of these is NOT one of An&#257;thapi&#7751;&#7693;ika's Moral Principles as listed in the text?",options:['Being an expert of vinaya (disciplines)','To be firm in merit making','To be a model lay supporter','Being as an intent man'],correct:0,explain:"\"Being an expert of vinaya\" belongs to Up&#257;li's moral principles, not An&#257;thapi&#7751;&#7693;ika's."},
+{section:7,q:'What prompted An&#257;thapi&#7751;&#7693;ika to want to go and see the Buddha?',options:['Hearing that Siddhattha had attained the Supreme Wisdom while on a business trip to R&#257;jagaha','Receiving a letter from the Buddha','A dream about a white elephant','Being invited by King Suddhodana'],correct:0,explain:'While in R&#257;jagaha on business, he heard that Siddhattha had attained the Supreme Wisdom and had a strong desire to go to him.'},
+{section:8,q:"What role did Vis&#257;kh&#257; play in the Order of nuns, according to the text?",options:['She was asked by the Buddha to sort out disputes among the nuns','She became the head nun','She ordained new nuns herself','She wrote the rules for nuns'],correct:0,explain:'From time to time, she was asked by the Buddha to sort out disputes among the nuns.'},
+{section:8,q:"What was the Buddha's declaration about Vis&#257;kh&#257;?",options:['She was foremost among those who had devoted their services to the Order','She was the wisest woman in India','She was destined to become a Buddha','She was the most beautiful woman in the world'],correct:0,explain:'Vis&#257;kh&#257; was declared by the Buddha to be foremost among those who had devoted their services to the Order.'},
+{section:9,q:'According to admonitions 9 and 10, parents-in-law and husband should be regarded as:',options:['Fire and divinities','Teachers and kings','Guardians and friends','Elders and strangers'],correct:0,explain:'Admonition 9 says they should be regarded (dealt with) as fire; admonition 10 says they are regarded as divinities.'},
+{section:9,q:"Which of these is NOT one of Vis&#257;kh&#257;'s six Moral Principles listed in the text?",options:['Vis&#257;kh&#257; was an expert in the Vinaya','Vis&#257;kh&#257; had reverence for both parents and elders','Vis&#257;kh&#257; helped to protect Buddhism','Vis&#257;kh&#257; was a discreet person'],correct:0,explain:'Expertise in the Vinaya is Up&#257;li\'s principle, not one of Vis&#257;kh&#257;\'s six listed moral principles.'},
+{section:10,q:'What ultimately caused the lion\'s death in "The Careless Lion"?',options:['His overjoyed, careless licking of the poisoned mini-deer without sensing danger','Being hunted by the herdsman directly','Starvation from lack of prey','A fight with another lion'],correct:0,explain:'Overjoyed at seeing his friend, the lion began licking her excitedly without sniffing for danger, and fell into the poisonous trap.'},
+{section:10,q:'Which bird did all the other birds eventually choose as king after the conflict between the Owl and the Crow?',options:['A Golden Goose','An Eagle','A Peacock','A Hawk'],correct:0,explain:'After the Owl chased the Crow away, all the other birds chose a Golden Goose for their king.'}
+]
+};
+
+var currentSet = 'easy';
+var currentQuestions = [];
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+  }
+  return a;
+}
+
+function prepareQuestions(setName){
+  var base = QUESTION_DATA[setName];
+  var shuffledBase = shuffle(base);
+  var result = [];
+  for(var k=0;k<shuffledBase.length;k++){
+    var q = shuffledBase[k];
+    var idxs = shuffle([0,1,2,3]);
+    var newOptions = [];
+    for(var n=0;n<idxs.length;n++){ newOptions.push(q.options[idxs[n]]); }
+    var newCorrect = idxs.indexOf(q.correct);
+    result.push({section:q.section, q:q.q, options:newOptions, correct:newCorrect, explain:q.explain, answered:false, chosen:-1});
+  }
+  return result;
+}
+
+function render(){
+  var host = document.getElementById('quizhost');
+  host.innerHTML='';
+  document.getElementById('summarybox').className = 'summarybox';
+  var lastSection = null;
+  for(var idx=0; idx<currentQuestions.length; idx++){
+    (function(idx){
+      var item = currentQuestions[idx];
+      if(item.section !== lastSection){
+        var lbl = document.createElement('div');
+        lbl.className='section-label';
+        lbl.innerHTML = SECTION_LABEL[item.section];
+        host.appendChild(lbl);
+        lastSection = item.section;
+      }
+      var card = document.createElement('div');
+      card.className='qcard';
+      card.setAttribute('data-idx', idx);
+      var qtext = document.createElement('div');
+      qtext.className='qtext';
+      qtext.innerHTML = (idx+1)+'. '+item.q;
+      card.appendChild(qtext);
+      for(var oi=0; oi<item.options.length; oi++){
+        (function(oi){
+          var btn = document.createElement('button');
+          btn.className='opt';
+          btn.innerHTML = item.options[oi];
+          btn.onclick = function(){ answer(idx, oi); };
+          card.appendChild(btn);
+        })(oi);
+      }
+      var ex = document.createElement('div');
+      ex.className='explain';
+      ex.innerHTML = '<b>Explanation: </b>'+item.explain;
+      card.appendChild(ex);
+      host.appendChild(card);
+    })(idx);
+  }
+  updateScore();
+}
+
+function answer(qIdx, optIdx){
+  var item = currentQuestions[qIdx];
+  if(item.answered) return;
+  item.answered = true;
+  item.chosen = optIdx;
+  var card = document.querySelectorAll('.qcard')[qIdx];
+  var opts = card.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++){
+    var o = opts[i];
+    o.className = o.className + ' disabled';
+    o.onclick = null;
+    if(i===item.correct) o.className = o.className + ' correct';
+    else if(i===optIdx) o.className = o.className + ' wrong';
+  }
+  var ex = card.querySelector('.explain');
+  ex.className = ex.className + ' show';
+  updateScore();
+}
+
+function updateScore(){
+  var total = currentQuestions.length;
+  var answered = 0, correct = 0;
+  for(var i=0;i<currentQuestions.length;i++){
+    if(currentQuestions[i].answered){
+      answered++;
+      if(currentQuestions[i].chosen===currentQuestions[i].correct) correct++;
+    }
+  }
+  document.getElementById('scoretext').textContent = 'Score: '+correct+' / '+answered;
+  var pct = total? Math.round((answered/total)*100) : 0;
+  document.getElementById('progressbar').style.width = pct+'%';
+  document.getElementById('progresstext').textContent = pct+'%';
+  if(answered===total && total>0){
+    document.getElementById('summarybox').className = 'summarybox show';
+    document.getElementById('summarybig').textContent = correct+' / '+total;
+  }
+}
+
+function loadSet(setName){
+  currentSet = setName;
+  currentQuestions = prepareQuestions(setName);
+  render();
+}
+
+var setBtns = document.querySelectorAll('.setbtn');
+for(var s=0; s<setBtns.length; s++){
+  (function(btn){
+    btn.addEventListener('click', function(){
+      for(var b=0;b<setBtns.length;b++){ setBtns[b].className = setBtns[b].className.replace(' active',''); }
+      btn.className = btn.className + ' active';
+      loadSet(btn.getAttribute('data-set'));
+    });
+  })(setBtns[s]);
+}
+
+document.getElementById('shufflebtn').addEventListener('click', function(){ loadSet(currentSet); });
+
+loadSet('easy');
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบฝึกหัดคณิตศาสตร์ — ทศนิยม, เศษส่วน, สัญกรณ์วิทยาศาสตร์, เรขาคณิตสามมิติ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1E2761; --navy-light:#CADCFC; --ink:#1A1A1A; --bg:#F5F5F5;
+    --card:#FFFFFF; --border:#E0E3EA; --green:#1B7F3A; --green-bg:#E7F5EC;
+    --red:#B3261E; --red-bg:#FBEAE9;
+  }
+  *{box-sizing:border-box;}
+  body{ font-family:'Sarabun','TH Sarabun New',Arial,sans-serif; background:var(--bg); color:var(--ink); margin:0; padding:0; font-size:11pt; }
+  header{ background:var(--navy); color:#fff; padding:14px 20px 22px; text-align:center; }
+  header h1{ font-size:16.5pt; margin:8px 0 6px; font-weight:700; }
+  header p{ margin:0; font-size:10.5pt; color:var(--navy-light); }
+  .backlink{ display:inline-block;margin:0 4px 8px;color:var(--navy-light);font-weight:600;font-size:10.5pt;border:1px solid var(--navy-light);border-radius:4px;padding:5px 12px;text-decoration:none; }
+  .wrap{ max-width:860px; margin:0 auto; padding:20px 16px 60px; }
+  .setbar{ display:flex; gap:10px; margin:22px 0 18px; flex-wrap:wrap; }
+  .setbtn{ flex:1; min-width:150px; padding:14px 10px; border:1.5px solid var(--navy); background:#fff; color:var(--navy); font-family:inherit; font-size:12pt; font-weight:600; border-radius:4px; cursor:pointer; text-align:center; }
+  .setbtn.active{ background:var(--navy); color:#fff; }
+  .panel{ display:none; } .panel.active{ display:block; }
+  .toolbar{ display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid var(--border); border-radius:4px; padding:12px 16px; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+  .counter{ font-size:11pt; font-weight:700; color:var(--navy); }
+  .reshuffle{ background:#fff; border:1px solid var(--navy); color:var(--navy); font-family:inherit; padding:8px 14px; font-size:10pt; border-radius:4px; cursor:pointer; }
+  .reshuffle:hover{ background:var(--navy-light); }
+  .qcard{ background:var(--card); border:1px solid var(--border); border-radius:4px; padding:18px 18px 16px; margin-bottom:14px; }
+  .qnum{ font-size:9pt; color:#666; margin-bottom:4px; letter-spacing:.3px; }
+  .topictag{ display:inline-block; font-size:8.5pt; font-weight:700; color:#fff; background:#5B6B8C; padding:1px 7px; border-radius:3px; margin-left:8px; }
+  .typetag{ display:inline-block; font-size:8.5pt; font-weight:700; color:#1E2761; background:#E4E9F5; padding:1px 7px; border-radius:3px; margin-left:6px; }
+  .qtext{ font-size:11.5pt; font-weight:600; color:var(--ink); margin:6px 0 12px; line-height:1.55; }
+  .worklabel{ font-size:9.5pt; color:#777; margin-bottom:4px; }
+  textarea{
+    width:100%; min-height:70px; border:1px solid #C9CDD6; border-radius:4px;
+    padding:8px 10px; font-family:inherit; font-size:10.5pt; resize:vertical; margin-bottom:10px;
+  }
+  .revealbtn{ background:var(--navy); color:#fff; border:none; padding:9px 16px; font-family:inherit; font-size:10.5pt; font-weight:600; border-radius:4px; cursor:pointer; }
+  .revealbtn:hover{ opacity:0.9; }
+  .solution{ display:none; margin-top:12px; padding:12px 14px; background:#F2F4F8; border-left:3px solid var(--navy); border-radius:2px; font-size:10.5pt; line-height:1.6; color:#333; }
+  .solution.show{ display:block; }
+  .solution ol{ margin:6px 0 10px; padding-left:20px; }
+  .solution li{ margin-bottom:4px; }
+  .finalanswer{ background:var(--green-bg); color:var(--green); font-weight:700; padding:8px 12px; border-radius:4px; margin-top:8px; }
+  .opt{
+    display:block; width:100%; text-align:left; background:#fff; border:1px solid #C9CDD6;
+    border-radius:4px; padding:10px 12px; margin-bottom:8px; font-family:inherit; font-size:11pt;
+    color:var(--ink); cursor:pointer; transition:background .1s;
+  }
+  .opt:hover:not(:disabled){ background:#F0F3FA; } .opt:disabled{ cursor:default; }
+  .opt.correct{ background:var(--green-bg); border-color:var(--green); color:var(--green); font-weight:600; }
+  .opt.wrong{ background:var(--red-bg); border-color:var(--red); color:var(--red); font-weight:600; }
+  .explain{ display:none; margin-top:10px; padding:10px 12px; background:#F2F4F8; border-left:3px solid var(--navy); border-radius:2px; font-size:10.5pt; line-height:1.5; color:#333; }
+  .explain.show{ display:block; } .explain b{ color:var(--navy); }
+  footer{ text-align:center; color:#888; font-size:9pt; padding:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="backlink">&larr; กลับไปหน้ารายวิชา</a>
+  <a href="m1-math-summary-th.html" class="backlink">อ่านสรุปเนื้อหา</a>
+  <h1>แบบฝึกหัดคณิตศาสตร์</h1>
+  <p>ทศนิยม · เศษส่วน · สัญกรณ์วิทยาศาสตร์ · รูปเรขาคณิตสามมิติ</p>
+</header>
+
+<div class="wrap">
+  <div class="setbar">
+    <button class="setbtn active" data-set="easy">ง่าย (15 ข้อ)</button>
+    <button class="setbtn" data-set="medium">ปานกลาง (15 ข้อ)</button>
+    <button class="setbtn" data-set="hard">ยาก (15 ข้อ)</button>
+  </div>
+
+  <div id="panel-easy" class="panel active"></div>
+  <div id="panel-medium" class="panel"></div>
+  <div id="panel-hard" class="panel"></div>
+</div>
+
+<footer>โจทย์คำนวณ: ลองทำก่อน แล้วกดดูเฉลยทีละขั้นตอน โจทย์แนวคิด/เลือกตอบ: คลิกคำตอบเพื่อดูว่าถูกหรือผิด พร้อมคำอธิบาย ลำดับข้อจะสุ่มใหม่ทุกครั้งที่เปิดหน้านี้</footer>
+
+<script>
+const PROBLEM_DATA = {"easy": [{"id": "EC1", "type": "calc", "topic": "A", "q": "เขียน 123.45 ในรูปกระจายโดยใช้ค่าประจำหลัก", "solution": ["แยกตัวเลขแต่ละหลักตามค่าประจำหลัก: 1 หลักร้อย, 2 หลักสิบ, 3 หลักหน่วย, 4 หลักส่วนสิบ, 5 หลักส่วนร้อย", "เขียนแต่ละพจน์: (1×100)+(2×10)+(3×1)+(4×1/10)+(5×1/100)"], "answer": "(1×100)+(2×10)+(3×1)+(4×1/10)+(5×1/100)"}, {"id": "EC2", "type": "calc", "topic": "A", "q": "หาค่า 6.4 − 2.68", "solution": ["ตั้งจุดทศนิยมให้ตรงกันแล้วลบ: 6.40 − 2.68", "6.40 − 2.68 = 3.72"], "answer": "3.72"}, {"id": "EC3", "type": "calc", "topic": "A", "q": "หาค่า 2.9 + 6.78", "solution": ["ตั้งจุดทศนิยมให้ตรงกันแล้วบวก: 2.90 + 6.78", "2.90 + 6.78 = 9.68"], "answer": "9.68"}, {"id": "EC4", "type": "calc", "topic": "B", "q": "หาค่า 1/2 × 3/5", "solution": ["ไม่มีตัวประกอบร่วมที่จะตัดได้ จึงคูณตัวเศษกับตัวเศษ และตัวส่วนกับตัวส่วนโดยตรง", "(1×3)/(2×5) = 3/10"], "answer": "3/10"}, {"id": "EC5", "type": "calc", "topic": "B", "q": "แปลง 7/4 เป็นทศนิยม", "solution": ["นำตัวเศษหารด้วยตัวส่วน: 7 ÷ 4", "7 ÷ 4 = 1.75"], "answer": "1.75"}, {"id": "EC6", "type": "calc", "topic": "C", "q": "เขียน 85,300 ในรูปสัญกรณ์วิทยาศาสตร์", "solution": ["เลื่อนจุดทศนิยมไปทางซ้ายจนเหลือเลขนัยสำคัญตัวเดียว: 8.53", "นับจำนวนหลักที่เลื่อน: 4 หลัก ดังนั้น 85,300 = 8.53×10⁴"], "answer": "8.53×10⁴"}, {"id": "EC7", "type": "calc", "topic": "C", "q": "เขียน 0.00023 ในรูปสัญกรณ์วิทยาศาสตร์", "solution": ["เลื่อนจุดทศนิยมไปทางขวาจนเหลือเลขนัยสำคัญตัวเดียว: 2.3", "นับจำนวนหลักที่เลื่อน: 4 หลัก (จำนวนน้อยกว่า 1 เลขชี้กำลังจึงเป็นลบ)", "ดังนั้น 0.00023 = 2.3×10⁻⁴"], "answer": "2.3×10⁻⁴"}, {"id": "EC8", "type": "calc", "topic": "C", "q": "เขียน 9.6×10³ ในรูปจำนวนเต็ม", "solution": ["เลื่อนจุดทศนิยมไปทางขวา 3 ตำแหน่ง (เนื่องจากเลขชี้กำลังเป็น +3)", "9.6 → 9600"], "answer": "9,600"}, {"id": "EM1", "type": "mc", "topic": "A", "q": "−0.45 กับ −0.5 ตัวไหนมากกว่ากัน?", "opts": ["−0.45", "−0.5", "มีค่าเท่ากัน", "ไม่สามารถระบุได้"], "explain": "เปรียบเทียบค่าสัมบูรณ์: |−0.45|=0.45 และ |−0.5|=0.5 ในบรรดาจำนวนลบ ตัวที่มีค่าสัมบูรณ์น้อยกว่าจะมีค่ามากกว่า เนื่องจาก 0.45<0.5 ดังนั้น −0.45 มากกว่า"}, {"id": "EM2", "type": "mc", "topic": "C", "q": "A และ n ต้องเป็นอย่างไร A×10ⁿ จึงจะถือว่าเป็นสัญกรณ์วิทยาศาสตร์ที่ถูกต้อง?", "opts": ["1 ≤ A < 10 และ n ต้องเป็นจำนวนเต็ม", "0 < A < 10 และ n เป็นจำนวนจริงใดก็ได้", "1 ≤ A ≤ 10 และ n ต้องเป็นจำนวนบวก", "A เป็นจำนวนใดก็ได้ แต่ n ต้องเป็นจำนวนเต็ม"], "explain": "สัญกรณ์วิทยาศาสตร์ที่ถูกต้องต้องมีสัมประสิทธิ์อยู่ในช่วง 1 ≤ A < 10 และเลขชี้กำลัง n ต้องเป็นจำนวนเต็ม (ไม่ใช่เศษส่วนหรือทศนิยม)"}, {"id": "EM3", "type": "mc", "topic": "C", "q": "10⁹ ตรงกับคำอุปสรรค SI และสัญลักษณ์ใด?", "opts": ["giga- (G)", "mega- (M)", "tera- (T)", "kilo- (k)"], "explain": "10⁹ = หนึ่งพันล้าน ซึ่งตรงกับคำอุปสรรค SI คือ giga- สัญลักษณ์ G"}, {"id": "EM4", "type": "mc", "topic": "C", "q": "10⁻⁶ ตรงกับคำอุปสรรค SI และสัญลักษณ์ใด?", "opts": ["micro- (μ)", "milli- (m)", "nano- (n)", "pico- (p)"], "explain": "10⁻⁶ = หนึ่งส่วนล้าน ซึ่งตรงกับคำอุปสรรค SI คือ micro- สัญลักษณ์ μ"}, {"id": "EM5", "type": "mc", "topic": "D", "q": "ถ้าตัดทรงกระบอกขนานกับฐานวงกลม ภาพตัดขวางจะมีรูปร่างอะไร?", "opts": ["วงกลม", "สี่เหลี่ยมผืนผ้า", "สามเหลี่ยม", "วงรี"], "explain": "การตัดขนานกับฐานวงกลมเป็นการตัดตรงขวางลำตัว จึงได้วงกลมที่มีรัศมีเท่ากับฐานเสมอ"}, {"id": "EM6", "type": "mc", "topic": "D", "q": "ถ้าตัดทรงสี่เหลี่ยมมุมฉากที่มีฐานสี่เหลี่ยมจัตุรัส ขนานกับฐานนั้น ภาพตัดขวางจะมีรูปร่างอะไร?", "opts": ["สี่เหลี่ยมจัตุรัส", "สี่เหลี่ยมผืนผ้า", "สามเหลี่ยม", "วงกลม"], "explain": "การตัดขนานกับฐานสี่เหลี่ยมจัตุรัสจะได้สี่เหลี่ยมจัตุรัสที่มีขนาดเท่ากับฐาน"}, {"id": "EM7", "type": "mc", "topic": "D", "q": "การฉายภาพออร์โทกราฟิกของรูปทรงสามมิติใช้ภาพมาตรฐาน 3 ภาพใดบ้าง?", "opts": ["ภาพด้านหน้า ด้านข้าง และด้านบน", "ภาพด้านหน้า ด้านหลัง และด้านข้าง", "ภาพด้านบน ด้านล่าง และด้านข้าง", "ภาพซ้าย ขวา และกลาง"], "explain": "การฉายภาพออร์โทกราฟิกอธิบายรูปทรงด้วยภาพด้านหน้า ภาพด้านข้าง และภาพด้านบน"}], "medium": [{"id": "MC1", "type": "calc", "topic": "A", "q": "เขียนทศนิยมที่แทนด้วย (5×100,000)+(7×1,000)+(9×10)+(8×1/100)+(6×1/1,000)", "solution": ["คำนวณแต่ละพจน์: 5×100,000=500,000; 7×1,000=7,000; 9×10=90; 8×1/100=0.08; 6×1/1,000=0.006", "นำมาบวกกัน: 500,000+7,000+90+0.08+0.006 = 507,090.086"], "answer": "507,090.086"}, {"id": "MC2", "type": "calc", "topic": "A", "q": "หาค่า (−13.98) − (−5.66)", "solution": ["การลบด้วยจำนวนลบเท่ากับการบวกด้วยจำนวนบวก: −13.98 − (−5.66) = −13.98 + 5.66", "เครื่องหมายต่างกัน: นำค่าสัมบูรณ์ที่มากกว่าลบด้วยค่าที่น้อยกว่า (13.98−5.66=8.32) แล้วใช้เครื่องหมายของค่าที่มากกว่า (ลบ)"], "answer": "−8.32"}, {"id": "MC3", "type": "calc", "topic": "A", "q": "หาค่า (−11.44) − 5.88", "solution": ["เขียนใหม่เป็น −11.44 + (−5.88) เครื่องหมายเหมือนกัน (ลบทั้งคู่)", "บวกค่าสัมบูรณ์: 11.44+5.88=17.32 แล้วคงเครื่องหมายลบไว้"], "answer": "−17.32"}, {"id": "MC4", "type": "calc", "topic": "A", "q": "หาค่า (−3.41) + (−5.72)", "solution": ["เครื่องหมายเหมือนกัน (ลบทั้งคู่): บวกค่าสัมบูรณ์", "3.41+5.72=9.13 คงเครื่องหมายลบไว้"], "answer": "−9.13"}, {"id": "MC5", "type": "calc", "topic": "A", "q": "แปลง 1.05 เป็นเศษส่วนอย่างต่ำ", "solution": ["เขียน 1.05 เป็นเศษส่วนโดยมีตัวส่วนเป็น 100: 105/100", "ทำให้เป็นอย่างต่ำโดยหารทั้งเศษและส่วนด้วย ห.ร.ม. คือ 5: 105÷5=21, 100÷5=20"], "answer": "21/20"}, {"id": "MC6", "type": "calc", "topic": "B", "q": "หาค่า 1/4 × 6/7 (ทำให้คำตอบเป็นเศษส่วนอย่างต่ำ)", "solution": ["ตัดตัวประกอบร่วมก่อน: 4 และ 6 มีตัวประกอบร่วมคือ 2 → 4÷2=2, 6÷2=3", "คูณเศษส่วนที่ตัดแล้ว: 1/2 × 3/7 = 3/14"], "answer": "3/14"}, {"id": "MC7", "type": "calc", "topic": "B", "q": "หาค่า 2/3 ÷ 4/9", "solution": ["การหาร ให้คูณด้วยส่วนกลับของเศษส่วนตัวที่สอง: 2/3 × 9/4", "ตัดตัวประกอบร่วม: 2&4 ด้วย 2 และ 3&9 ด้วย 3 จะได้ 1/1 × 3/2 = 3/2"], "answer": "3/2 (หรือ 1½)"}, {"id": "MC8", "type": "calc", "topic": "B", "q": "แปลง −9/5 เป็นทศนิยม", "solution": ["นำ 9 หารด้วย 5: 9÷5=1.8", "ใส่เครื่องหมายลบ: −1.8"], "answer": "−1.8"}, {"id": "MC9", "type": "calc", "topic": "C", "q": "เขียน 0.000000094 ในรูปสัญกรณ์วิทยาศาสตร์", "solution": ["เลื่อนจุดทศนิยมไปทางขวาจนเหลือเลขนัยสำคัญตัวเดียว: 9.4", "นับจำนวนหลักที่เลื่อน: 8 หลัก ดังนั้นเลขชี้กำลังคือ −8"], "answer": "9.4×10⁻⁸"}, {"id": "MC10", "type": "calc", "topic": "C", "q": "อนุภาคฝุ่นมีมวล 0.000000000753 กิโลกรัม จงเขียนในรูปสัญกรณ์วิทยาศาสตร์", "solution": ["เลื่อนจุดทศนิยมไปทางขวาจนเหลือเลขนัยสำคัญตัวเดียว: 7.53", "นับจำนวนหลักที่เลื่อน: 10 หลัก ได้เลขชี้กำลัง −10"], "answer": "7.53×10⁻¹⁰ กก."}, {"id": "MC11", "type": "calc", "topic": "C", "q": "เขียน 2.8×10⁻⁴ ในรูปทศนิยม", "solution": ["เลขชี้กำลังคือ −4 จึงเลื่อนจุดทศนิยมไปทางซ้าย 4 ตำแหน่ง", "2.8 → 0.00028"], "answer": "0.00028"}, {"id": "MC12", "type": "calc", "topic": "D", "q": "ทรงสี่เหลี่ยมมุมฉากมีฐานสี่เหลี่ยมจัตุรัสขนาด 1.5ซม.×1.5ซม. สูง 3ซม. ถ้าตัดตั้งฉากกับฐานสี่เหลี่ยมจัตุรัส ภาพตัดขวางจะเป็นอย่างไร?", "solution": ["การตัดตั้งฉากกับฐานสี่เหลี่ยมจัตุรัสจะตัดผ่านความสูงของทรงสี่เหลี่ยมมุมฉาก", "ทำให้เห็นสี่เหลี่ยมผืนผ้าที่มีความกว้าง = ความยาวด้านของฐาน (1.5ซม.) และความยาว = ความสูงของทรงสี่เหลี่ยม (3ซม.)"], "answer": "สี่เหลี่ยมผืนผ้าขนาด 1.5ซม. × 3ซม."}, {"id": "MC13", "type": "calc", "topic": "D", "q": "ทรงกระบอกวงกลมตรงมีรัศมี 1ซม. สูง 3ซม. ถ้าตัดในแนวตั้งผ่านจุดศูนย์กลาง ภาพตัดขวางจะเป็นอย่างไร?", "solution": ["การตัดในแนวตั้งผ่านจุดศูนย์กลางจะผ่านเส้นผ่านศูนย์กลางเต็มของฐานวงกลมและความสูงเต็ม", "ความกว้าง = เส้นผ่านศูนย์กลาง = 2×1ซม. = 2ซม. ความยาว = ความสูง = 3ซม."], "answer": "สี่เหลี่ยมผืนผ้าขนาด 2ซม. × 3ซม."}, {"id": "MM1", "type": "mc", "topic": "A", "q": "เรียงลำดับต่อไปนี้จากน้อยไปมาก: 1.765, −1.456, −1.82", "opts": ["−1.82, −1.456, 1.765", "−1.456, −1.82, 1.765", "1.765, −1.456, −1.82", "−1.82, 1.765, −1.456"], "explain": "จำนวนลบมาก่อนจำนวนบวกเสมอ ระหว่างจำนวนลบด้วยกัน |−1.82|=1.82 > |−1.456|=1.456 ดังนั้น −1.82 ติดลบมากกว่า (น้อยกว่า) เรียงจากน้อยไปมาก: −1.82, −1.456, 1.765"}, {"id": "MM2", "type": "mc", "topic": "C", "q": "3.7×10¹² อ่านออกเสียงว่าอย่างไร?", "opts": ["3.7 ล้านล้าน", "3.7 พันล้าน", "3.7 ล้าน", "3.7 ส่วนล้านล้าน"], "explain": "10¹² ตรงกับ \"ล้านล้าน\" ในตารางคำอุปสรรค SI ดังนั้น 3.7×10¹² อ่านว่า \"3.7 ล้านล้าน\""}], "hard": [{"id": "HC1", "type": "calc", "topic": "A", "q": "หาผลบวก: (−23.651) + (−17.24)", "solution": ["เครื่องหมายเหมือนกัน (ลบทั้งคู่): บวกค่าสัมบูรณ์", "23.651+17.24 = 40.891 คงเครื่องหมายลบไว้"], "answer": "−40.891"}, {"id": "HC2", "type": "calc", "topic": "A", "q": "หาผลต่าง: (−29.81) − 14.50", "solution": ["เขียนใหม่เป็น −29.81 + (−14.50) เครื่องหมายเหมือนกัน (ลบทั้งคู่)", "บวกค่าสัมบูรณ์: 29.81+14.50=44.31 คงเครื่องหมายลบไว้"], "answer": "−44.31"}, {"id": "HC3", "type": "calc", "topic": "A", "q": "หาค่า (−3.167) − (−12.41)", "solution": ["การลบด้วยจำนวนลบเท่ากับการบวก: −3.167 + 12.41", "เครื่องหมายต่างกัน: นำค่าสัมบูรณ์ที่มากกว่าลบด้วยค่าที่น้อยกว่า (12.41−3.167=9.243) คงเครื่องหมายของค่าที่มากกว่า (บวก)"], "answer": "9.243"}, {"id": "HC4", "type": "calc", "topic": "A", "q": "แปลง 5.16 เป็นเศษส่วนอย่างต่ำ ในรูปจำนวนคละ", "solution": ["เขียน 5.16 เป็นเศษส่วนโดยมีตัวส่วน 100: 516/100", "ทำให้เป็นอย่างต่ำ: ห.ร.ม.(516,100)=4 ดังนั้น 516÷4=129 และ 100÷4=25 ได้ 129/25", "แปลงเป็นจำนวนคละ: 129÷25=5 เศษ 4 ดังนั้น 129/25 = 5 4/25"], "answer": "5 4/25"}, {"id": "HC5", "type": "calc", "topic": "C", "q": "ประชากรโลกในปี 2050 คาดว่ามีประมาณ 9,800,000,000 คน จงเขียนในรูปสัญกรณ์วิทยาศาสตร์ และระบุว่าตรงกับคำอุปสรรค SI ใด", "solution": ["เลื่อนจุดทศนิยมไปทางซ้ายจนเหลือเลขนัยสำคัญตัวเดียว: 9.8 เลื่อนไป 9 ตำแหน่ง → 9.8×10⁹", "ตรวจสอบ 10⁹ ในตารางคำอุปสรรค SI: ตรงกับ \"พันล้าน\" (giga-)"], "answer": "9.8×10⁹; ตรงกับ \"พันล้าน\" (giga-, 10⁹)"}, {"id": "HC6", "type": "calc", "topic": "C", "q": "รัศมีโบร์ของอะตอมไฮโดรเจนเท่ากับ 5.3×10⁻¹¹ เมตร จงเขียนเป็นจำนวนทศนิยมปกติ", "solution": ["เลขชี้กำลังคือ −11 จึงเลื่อนจุดทศนิยมไปทางซ้ายของ 5.3 จำนวน 11 ตำแหน่ง", "จะได้ 0.000000000053 เมตร (มีเลข 0 อยู่ 10 ตัวก่อนถึง 53 โดยจุดทศนิยมเริ่มทันทีหลังเลข 0 ตัวแรก)"], "answer": "0.000000000053 เมตร"}, {"id": "HC7", "type": "calc", "topic": "C", "q": "ความเร็วแสงเท่ากับ 3×10⁸ เมตร/วินาที และมวลของโมเลกุลน้ำประมาณ 2.99×10⁻²³ กรัม เลขชี้กำลังของทั้งสองต่างกันเท่าไร?", "solution": ["ลบเลขชี้กำลัง: 8 − (−23)", "8+23 = 31"], "answer": "31 (ต่างกัน 31 กำลังของ 10)"}, {"id": "HC8", "type": "calc", "topic": "D", "q": "ตารางมองจากด้านบนของโครงสร้างลูกบาศก์แสดงตัวเลข 3, 2, 1 ในแถวหนึ่ง และ 2, 1 ในแถวถัดมา (แต่ละตัวเลข = ความสูง/จำนวนลูกบาศก์ที่ซ้อนกันในตำแหน่งนั้น) จำนวนลูกบาศก์ทั้งหมดในโครงสร้างมีเท่าไร?", "solution": ["จำนวนลูกบาศก์ทั้งหมดเท่ากับผลรวมของตัวเลขทุกตัวในตารางมองจากด้านบนทั้งหมด", "3+2+1+2+1 = 9"], "answer": "9 ก้อน"}, {"id": "HC9", "type": "calc", "topic": "A", "q": "สูตรอาหารต้องการแป้ง 2¾ ถ้วย แต่คุณมีอยู่เพียง 1½ ถ้วย ต้องการแป้งเพิ่มอีกกี่ถ้วย? ให้ตอบทั้งในรูปเศษส่วนและทศนิยม", "solution": ["แปลงทั้งสองจำนวนเป็นเศษเกินโดยมีตัวส่วนร่วมกัน: 2¾=11/4, 1½=6/4", "ลบกัน: 11/4−6/4 = 5/4 = 1¼ ถ้วย", "ในรูปทศนิยม: 5/4 = 1.25 ถ้วย"], "answer": "1¼ ถ้วย = 1.25 ถ้วย"}, {"id": "HM1", "type": "mc", "topic": "B", "q": "1/4×6/7 กับ 2/3÷4/9 ตัวไหนมากกว่ากัน?", "opts": ["2/3÷4/9 (= 3/2 = 1.5)", "1/4×6/7 (= 3/14 ≈ 0.214)", "มีค่าเท่ากัน", "ไม่สามารถเปรียบเทียบได้"], "explain": "1/4×6/7 = 3/14 ≈ 0.214 ส่วน 2/3÷4/9 = 2/3×9/4 = 3/2 = 1.5 เนื่องจาก 1.5 > 0.214 ดังนั้น 2/3÷4/9 มากกว่า"}, {"id": "HM2", "type": "mc", "topic": "C", "q": "เหตุใด 3.71×10²¹·² จึงไม่ถือว่าเป็นสัญกรณ์วิทยาศาสตร์ที่ถูกต้อง ทั้งที่ 3.71 อยู่ระหว่าง 1 กับ 10?", "opts": ["เพราะเลขชี้กำลัง 21.2 ไม่ใช่จำนวนเต็ม", "เพราะ 3.71 ไม่ได้อยู่ระหว่าง 1 กับ 10", "เพราะจำนวนนี้มีขนาดใหญ่เกินไป", "เพราะไม่อนุญาตให้ใช้เลขชี้กำลังเป็นลบ"], "explain": "สัมประสิทธิ์ (3.71) เป็นไปตามเงื่อนไข 1≤A<10 แล้ว แต่เลขชี้กำลังก็ต้องเป็นจำนวนเต็มด้วย — 21.2 เป็นทศนิยม จึงไม่เป็นไปตามนิยาม"}, {"id": "HM3", "type": "mc", "topic": "C", "q": "เหตุใด 45×10³ จึงไม่ถือว่าเป็นสัญกรณ์วิทยาศาสตร์ที่ถูกต้อง?", "opts": ["เพราะสัมประสิทธิ์ 45 ไม่ได้อยู่ระหว่าง 1 กับ 10", "เพราะเลขชี้กำลัง 3 มีค่าน้อยเกินไป", "เพราะ 45 เป็นเลขคู่", "เพราะสัญกรณ์วิทยาศาสตร์ใช้เลขชี้กำลังเป็นบวกไม่ได้"], "explain": "เลขชี้กำลัง (3) เป็นจำนวนเต็มที่ถูกต้อง แต่สัมประสิทธิ์ต้องอยู่ในช่วง 1≤A<10 — 45 มากกว่า 10 มาก จึงไม่เป็นไปตามนิยาม"}, {"id": "HM4", "type": "mc", "topic": "D", "q": "ครึ่งทรงกลม (รัศมี 1.25ซม.) ถูกตัด (ก) ตั้งฉากกับฐานผ่านจุดศูนย์กลาง และ (ข) ขนานกับฐาน จะได้รูปร่างอะไร?", "opts": ["(ก) ครึ่งวงกลม (ข) วงกลม", "(ก) วงกลม (ข) ครึ่งวงกลม", "(ก) สามเหลี่ยม (ข) วงกลม", "(ก) ครึ่งวงกลม (ข) สี่เหลี่ยมจัตุรัส"], "explain": "การตัดลงตรงผ่านจุดศูนย์กลางของโดม (ตั้งฉากกับฐาน) จะแบ่งโดมออกเป็นสองซีก เผยให้เห็นครึ่งวงกลม ส่วนการตัดขนานกับฐานจะตัดขวางโดมในแนวนอน เผยให้เห็นวงกลมเต็มวง"}, {"id": "HM5", "type": "mc", "topic": "D", "q": "ภาพตัดขวางจากการตัดผลส้มผ่านจุดศูนย์กลาง ต่างจากการตัดใกล้ปลายด้านหนึ่งอย่างไร?", "opts": ["ตัดกลางได้วงกลมใหญ่กว่า ตัดปลายได้วงกลมเล็กกว่า", "ตัดกลางได้วงกลมเล็กกว่า ตัดปลายได้วงกลมใหญ่กว่า", "ตัดทั้งสองแบบได้วงกลมขนาดเท่ากัน", "ตัดกลางได้สี่เหลี่ยมจัตุรัส ตัดปลายได้วงกลม"], "explain": "ผลส้มจะกว้างที่สุดตรงกลางและแคบลงไปทางปลายทั้งสองด้าน การตัดผ่านจุดศูนย์กลางจึงเผยให้เห็นภาพตัดขวางวงกลมที่ใหญ่ที่สุด ส่วนการตัดใกล้ปลายจะเผยให้เห็นวงกลมที่เล็กกว่า"}, {"id": "HM6", "type": "mc", "topic": "D", "q": "ในการฉายภาพออร์โทกราฟิก ภาพมองจาก \"ด้านบน\" ของปริซึมสามเหลี่ยมที่วางนอนบนด้านสี่เหลี่ยมผืนผ้า (ปลายสามเหลี่ยมหันไปด้านหน้า/หลัง) จะมีรูปร่างอะไร?", "opts": ["สี่เหลี่ยมผืนผ้า ซึ่งมักมีเส้นสันแบ่งกลาง", "สามเหลี่ยม", "วงกลม", "ห้าเหลี่ยม"], "explain": "เมื่อมองลงมาตรงๆ ที่ปริซึมซึ่งวางนอนอยู่ จะเห็นเส้นรอบรูปสี่เหลี่ยมผืนผ้าเต็มรูป โดยมักมีเส้นสันตรงกลางที่จุดซึ่งด้านลาดทั้งสองมาบรรจบกัน"}]};
+const TOPIC_LABEL = {"A": "ทศนิยม", "B": "เศษส่วน", "C": "สัญกรณ์วิทย์", "D": "เรขาคณิต 3 มิติ"};
+
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+  return a;
+}
+
+function buildShuffled(setKey){
+  const src = PROBLEM_DATA[setKey];
+  const order = shuffleArr(src.map((_,i)=>i));
+  return order.map(idx=>{
+    const item = src[idx];
+    if(item.type === "mc"){
+      const optOrder = shuffleArr(item.opts.map((_,i)=>i));
+      const opts = optOrder.map(oi=>item.opts[oi]);
+      const correctIndex = optOrder.indexOf(0);
+      return { ...item, opts, correctIndex };
+    }
+    return item;
+  });
+}
+
+const state = {};
+function labelLetter(i){ return ["ก","ข","ค","ง"][i]; }
+
+function render(setKey){
+  const panel = document.getElementById("panel-"+setKey);
+  const st = state[setKey];
+  let doneCount = st.revealed.size;
+  let html = '';
+  html += '<div class="toolbar">'
+        + '<div class="counter">ตอบแล้ว/เปิดดูแล้ว: '+doneCount+' / '+st.problems.length+'</div>'
+        + '<button class="reshuffle" onclick="reshuffle(\''+setKey+'\')">สุ่มลำดับใหม่</button>'
+        + '</div>';
+
+  st.problems.forEach((item, qi)=>{
+    const isDone = st.revealed.has(qi);
+    html += '<div class="qcard">';
+    html += '<div class="qnum">ข้อที่ '+(qi+1)+' จาก '+st.problems.length
+          + '<span class="topictag">'+TOPIC_LABEL[item.topic]+'</span>'
+          + '<span class="typetag">'+(item.type==="mc"?"ปรนัย":"คำนวณ")+'</span></div>';
+    html += '<div class="qtext">'+item.q+'</div>';
+
+    if(item.type === "mc"){
+      const answered = st.answers[qi];
+      item.opts.forEach((opt, oi)=>{
+        let cls = 'opt'; let disabled = '';
+        if(answered !== undefined){
+          disabled = 'disabled';
+          if(oi === item.correctIndex) cls += ' correct';
+          else if(oi === answered && answered !== item.correctIndex) cls += ' wrong';
+        }
+        html += '<button class="'+cls+'" '+disabled+' onclick="answerMC(\''+setKey+'\','+qi+','+oi+')">'
+              + labelLetter(oi)+'. '+opt+'</button>';
+      });
+      html += '<div class="explain'+(answered!==undefined?' show':'')+'">'
+            + '<b>'+(answered!==undefined ? (answered===item.correctIndex ? 'ถูกต้อง — ' : 'ยังไม่ถูก — ') : '')+'</b>'
+            + item.explain
+            + '</div>';
+    } else {
+      html += '<div class="worklabel">แสดงวิธีทำ (ไม่บังคับ):</div>';
+      html += '<textarea placeholder="เขียนขั้นตอนของคุณที่นี่..." id="ta-'+setKey+'-'+qi+'"></textarea>';
+      html += '<div><button class="revealbtn" onclick="reveal(\''+setKey+'\','+qi+')">'+(isDone?'ซ่อนเฉลย':'ดูเฉลย')+'</button></div>';
+      html += '<div class="solution'+(isDone?' show':'')+'">';
+      html += '<b>ขั้นตอนการแก้:</b><ol>' + item.solution.map(s=>'<li>'+s+'</li>').join('') + '</ol>';
+      html += '<div class="finalanswer">คำตอบ: '+item.answer+'</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  panel.innerHTML = html;
+}
+
+function reveal(setKey, qi){
+  const st = state[setKey];
+  if(st.revealed.has(qi)) st.revealed.delete(qi);
+  else st.revealed.add(qi);
+  render(setKey);
+}
+
+function answerMC(setKey, qi, oi){
+  const st = state[setKey];
+  if(st.answers[qi] !== undefined) return;
+  st.answers[qi] = oi;
+  st.revealed.add(qi);
+  render(setKey);
+}
+
+function reshuffle(setKey){
+  state[setKey] = { problems: buildShuffled(setKey), revealed: new Set(), answers: {} };
+  render(setKey);
+}
+
+["easy","medium","hard"].forEach(k=>{
+  state[k] = { problems: buildShuffled(k), revealed: new Set(), answers: {} };
+  render(k);
+});
+
+document.querySelectorAll(".setbtn").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".setbtn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-"+btn.dataset.set).classList.add("active");
+  });
+});
+</script>
+</body>
+</html>

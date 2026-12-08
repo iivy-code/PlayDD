@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สสารและความร้อน ม.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly lab teacher, short sentences, the exam's English keywords
+   IDEA: a lab notebook that runs from ice to flame — cold blue on the left, heat orange on the right
+   PICTURE: a live particle box; tap Solid / Liquid / Gas and the particles behave like the real thing
+   COLOUR and TYPE: navy ink #1E2761, ice blue, flame orange accent; Mitr headings + Sarabun body
+   LAYOUT: language switch, hero simulator, chapter links, cards that stack on a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#1E2761,#e9edff);--soft:light-dark(#f2f6fc,#18204a);
+--line:light-dark(#d7def0,#2c3670);--ice:light-dark(#1f8fd0,#5cc2ff);--fire:light-dark(#e2560f,#ff8a4c);
+--ok:light-dark(#137a43,#4fd18b);--bad:light-dark(#c0262d,#ff6b70);--mute:light-dark(#55608a,#aab3dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.eng{display:none}
+html[data-lang=en] .th{display:none}
+html[data-lang=en] .eng{display:revert}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(90deg,light-dark(#e3f3fd,#13224d) 0%,var(--bg) 50%,light-dark(#fff0e6,#3a1d18) 100%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.lead{font-size:19px;color:var(--mute)}
+.fig{position:relative;min-height:320px;border-radius:18px;background:var(--bg);border:2px solid var(--line);overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+.tabs button[aria-pressed=true],.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lang{display:flex;gap:6px;justify-content:flex-end;padding:10px max(5vw,16px) 0;background:light-dark(#e3f3fd,#13224d)}
+.lang button{min-height:40px;padding:6px 16px;font-weight:600}
+#simInfo{min-height:84px;font-size:16px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip{border-inline-start:6px solid var(--fire);background:light-dark(#fff4ec,#2b1c22);padding:14px 18px;border-radius:10px;margin:16px 0}
+.tip.cold{border-color:var(--ice);background:light-dark(#eaf6fd,#16264f)}
+.tip b:first-child{font-family:Mitr,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+.kw{color:var(--ice);font-weight:600}.hot{color:var(--fire);font-weight:700}.cool{color:var(--ice);font-weight:700}
+.formula{font-family:Mitr,sans-serif;font-size:clamp(28px,5vw,40px);text-align:center;padding:10px;border-radius:14px;background:var(--soft);margin:8px 0}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding:8px 0 8px 46px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:var(--fire);color:#fff;display:grid;place-items:center;font-family:Mitr}
+.work{font-variant-numeric:tabular-nums;background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:8px}
+.work div{padding:2px 0}.ans{font-weight:700;color:var(--ok)}
+.svgbox{width:100%;height:auto;display:block}
+.svgbox text{font-family:Sarabun,sans-serif;fill:var(--ink)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;align-items:end}
+label{font-size:15px;color:var(--mute);display:block}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#calcOut{font-family:Mitr,sans-serif;font-size:clamp(24px,4vw,34px);margin-top:12px;color:var(--fire)}
+.q{margin-bottom:18px}.q p{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:8px}.opts button{text-align:start;border-radius:12px}
+.opts button.right{border-color:var(--ok);background:light-dark(#e6f6ec,#123a2a)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#3d1820)}
+.fb{font-size:15px;margin-top:6px;min-height:1em}
+#score{font-family:Mitr,sans-serif;font-size:22px}
+ul.tight{margin:6px 0;padding-inline-start:20px}
+.mt{margin-top:24px}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button[aria-pressed=true]{background:var(--fire);color:#fff;border-color:var(--fire)}
+.ex{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ex>li{counter-increment:e;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.ex>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:Mitr;font-size:15px}
+.ex ol{margin:6px 0 0;padding-inline-start:22px;list-style:lower-alpha}
+.ex details{margin-top:8px}.ex summary{cursor:pointer;color:var(--ice);font-weight:600;min-height:32px}
+.ex .key{background:light-dark(#e6f6ec,#123a2a);border-radius:10px;padding:8px 12px;margin-top:6px}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}.fig{min-height:260px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="lang" role="group" aria-label="Language / ภาษา">
+<a href="index.html" style="margin-inline-end:auto;align-self:center;color:var(--ink);font-weight:600;text-decoration:none"><span class="th">← หน้ารวมวิชา</span><span class="eng">← All subjects</span></a>
+<button data-lang="th" aria-pressed="true">ไทย</button>
+<button data-lang="en" aria-pressed="false">English</button>
+</div>
+
+<header class="band hero">
+<div class="wrap hgrid">
+<div>
+<h1><span class="th">สสาร &amp; ความร้อน<br>อ่านจบ จำได้</span><span class="eng">Matter &amp; Heat<br>Read it. Remember it.</span></h1>
+<p class="lead"><span class="th">สรุปวิทยาศาสตร์ ม.1 บทที่ 4 States of Matter และบทที่ 6 Heat — อธิบายภาษาไทย พร้อมคำภาษาอังกฤษที่ออกสอบ</span><span class="eng">A Grade 7 (M.1) science summary of Chapter 4 States of Matter and Chapter 6 Heat, with the key words that come up in the exam.</span></p>
+<div class="tabs" role="group" aria-label="State">
+<button data-m="solid" aria-pressed="true">Solid<span class="th"> ของแข็ง</span></button>
+<button data-m="liquid" aria-pressed="false">Liquid<span class="th"> ของเหลว</span></button>
+<button data-m="gas" aria-pressed="false">Gas<span class="th"> แก๊ส</span></button>
+<button data-m="plasma" aria-pressed="false">Plasma<span class="th"> พลาสมา</span></button>
+</div>
+<div id="simInfo"></div>
+</div>
+<div class="fig"><canvas id="sim" aria-label="Particle model"></canvas></div>
+</div>
+</header>
+
+<nav class="nav">
+<a href="#states"><span class="th">1. สถานะของสสาร</span><span class="eng">1. States of matter</span></a>
+<a href="#change"><span class="th">2. การเปลี่ยนสถานะ</span><span class="eng">2. Changes of state</span></a>
+<a href="#diffuse"><span class="th">3. การแพร่ + การทดลอง</span><span class="eng">3. Diffusion + experiment</span></a>
+<a href="#heat"><span class="th">4. ความร้อน vs อุณหภูมิ</span><span class="eng">4. Heat vs temperature</span></a>
+<a href="#formula"><span class="th">5. สูตรคำนวณ</span><span class="eng">5. Formulas</span></a>
+<a href="#curve"><span class="th">6. กราฟการให้ความร้อน</span><span class="eng">6. Heating curve</span></a>
+<a href="#flow"><span class="th">7. การถ่ายโอนความร้อน</span><span class="eng">7. Heat flow</span></a>
+<a href="#traps"><span class="th">8. จุดที่เสียคะแนน</span><span class="eng">8. Common mistakes</span></a>
+<a href="#quiz"><span class="th">9. ควิซ</span><span class="eng">9. Quiz</span></a>
+<a href="#practice"><span class="th">10. แบบฝึกหัด 90 ข้อ</span><span class="eng">10. Practice: 90 questions</span></a>
+</nav>
+
+<!-- 1 STATES -->
+<section class="band" id="states"><div class="wrap">
+<div class="th">
+<h2>1. สถานะของสสาร (4 สถานะ)</h2>
+<p><b>Kinetic theory of matter</b> บอกว่า สสาร (<span class="kw">matter</span>) ทุกชนิดประกอบด้วย <b>อนุภาคเล็กๆ จำนวนมาก</b> (<span class="kw">tiny particles</span>) ที่เคลื่อนที่ตลอดเวลา · สสารมี <b>4 สถานะ</b>: ของแข็ง, ของเหลว, แก๊ส และ <b>พลาสมา</b> (ในบทเรียน ม.1 เน้น 3 สถานะแรก)</p>
+<table class="stack">
+<thead><tr><th>หัวข้อ</th><th>Solid ของแข็ง</th><th>Liquid ของเหลว</th><th>Gas แก๊ส</th><th>Plasma พลาสมา</th></tr></thead>
+<tbody>
+<tr><td>แรงยึดเหนี่ยว<br><span class="kw">Binding forces</span></td><td><b>Strong</b> แรงมาก</td><td><b>Weak</b> น้อย</td><td><b>Very weak</b> น้อยมาก</td><td>อิเล็กตรอนหลุดจากอะตอม กลายเป็นอนุภาคมีประจุ (ions + electrons)</td></tr>
+<tr><td>การจัดเรียง<br><span class="kw">Arrangement</span></td><td>Closely packed, orderly ชิดกันเป็นระเบียบ</td><td>Close together ชิดกันแต่ไม่เป็นระเบียบ</td><td>Very far apart ห่างกันมาก</td><td>Very far apart ห่างกันมาก</td></tr>
+<tr><td>ช่องว่าง<br><span class="kw">Space between</span></td><td>Very small</td><td>Small</td><td>Big</td><td>Big</td></tr>
+<tr><td>การเคลื่อนที่<br><span class="kw">Movement</span></td><td><b>Vibrate about fixed positions</b> สั่นอยู่กับที่</td><td>Move freely เคลื่อนที่อิสระ</td><td>Move freely and fast อิสระและเร็ว</td><td>Move very fast เร็วมาก</td></tr>
+<tr><td>พลังงาน<br><span class="kw">Energy content</span></td><td class="cool">Low</td><td>Medium</td><td class="hot">High</td><td class="hot">Very high</td></tr>
+<tr><td>ตัวอย่าง</td><td>Ice, table, sugar</td><td>Water, petrol, mercury</td><td>Steam, air, CO₂</td><td>Sun, stars, lightning, neon signs</td></tr>
+</tbody></table>
+<div class="tip"><b>ทริคจำ "ห้องเรียน 3 ห้อง"</b><br>Solid = นักเรียนนั่งโต๊ะเรียงแถว ขยับได้แค่ <b>ดุ๊กดิ๊กอยู่กับที่</b> (vibrate) · Liquid = เวลาพักในห้อง เดินชนกันไปมาแต่ยังอยู่ใกล้ๆ · Gas = เลิกเรียนแล้ว วิ่งกระจายไปทั่วสนาม</div>
+<div class="tip cold"><b>จำทิศทางเดียว</b> Solid → Liquid → Gas → Plasma: แรงยึด <b>ลดลง</b>, ช่องว่าง <b>มากขึ้น</b>, พลังงาน <b>มากขึ้น</b> — ทุกอย่างเปลี่ยนไปทางเดียวกันหมด</div>
+<div class="card"><h3>สถานะที่ 4: Plasma พลาสมา</h3>
+<ul class="tight"><li>เกิดเมื่อแก๊สได้รับ <b>พลังงานสูงมาก</b> (ร้อนจัด หรือไฟฟ้าแรงสูง) จน <b>อิเล็กตรอนหลุดออกจากอะตอม</b> กลายเป็นแก๊สที่มีประจุไฟฟ้า (ionized gas)</li>
+<li>นำไฟฟ้าได้ และมักเปล่งแสง</li>
+<li>ตัวอย่าง: <b>ดวงอาทิตย์และดาวฤกษ์, ฟ้าผ่า, ป้ายไฟนีออน, แสงเหนือ (aurora)</b></li>
+<li>สสารที่มองเห็นได้ในเอกภพประมาณ <b>99% อยู่ในสถานะพลาสมา</b> แต่บนโลกพบได้น้อย</li></ul>
+<p style="margin:8px 0 0;font-size:15px"><b>ข้อสอบ:</b> ตารางในแบบฝึกหัดบทนี้มี 3 คอลัมน์ (Solid, Liquid, Gas) ให้ตอบตามนั้น ถ้าโจทย์ถาม "สสารมีกี่สถานะ" หรือ "สถานะที่ 4" ให้ตอบ <b>Plasma</b></p></div>
+</div>
+<div class="eng">
+<h2>1. States of matter (four states)</h2>
+<p>The <b>kinetic theory of matter</b> says that all <span class="kw">matter</span> is made up of <b>many tiny particles</b> that are always moving. Matter has <b>four states</b>: solid, liquid, gas and <b>plasma</b> (the M.1 lessons focus on the first three).</p>
+<table class="stack">
+<thead><tr><th>Aspect</th><th>Solid</th><th>Liquid</th><th>Gas</th><th>Plasma</th></tr></thead>
+<tbody>
+<tr><td>Binding forces</td><td><b>Strong</b></td><td><b>Weak</b></td><td><b>Very weak</b></td><td>Electrons are knocked off the atoms, leaving charged particles (ions + electrons)</td></tr>
+<tr><td>Arrangement</td><td>Closely packed and orderly</td><td>Close together, not orderly</td><td>Very far apart</td><td>Very far apart</td></tr>
+<tr><td>Space between particles</td><td>Very small</td><td>Small</td><td>Big</td><td>Big</td></tr>
+<tr><td>Movement</td><td><b>Vibrate about fixed positions</b></td><td>Move freely</td><td>Move freely and fast</td><td>Move very fast</td></tr>
+<tr><td>Energy content</td><td class="cool">Low</td><td>Medium</td><td class="hot">High</td><td class="hot">Very high</td></tr>
+<tr><td>Examples</td><td>Ice, table, sugar</td><td>Water, petrol, mercury</td><td>Steam, air, CO₂</td><td>Sun, stars, lightning, neon signs</td></tr>
+</tbody></table>
+<div class="tip"><b>Memory trick: "three classrooms"</b><br>Solid = students sitting at desks in rows; they can only <b>wiggle in their seats</b> (vibrate) · Liquid = break time in the classroom; everyone walks around and bumps into each other but stays close · Gas = school is out; everyone runs all over the field</div>
+<div class="tip cold"><b>One direction to remember</b> Solid → Liquid → Gas → Plasma: binding forces get <b>weaker</b>, spaces get <b>bigger</b>, energy gets <b>higher</b>. Everything changes the same way.</div>
+<div class="card"><h3>The fourth state: plasma</h3>
+<ul class="tight"><li>Forms when a gas gets <b>a very large amount of energy</b> (extreme heat or high voltage), so <b>electrons are knocked off the atoms</b> and the gas becomes electrically charged (an ionized gas)</li>
+<li>It conducts electricity and usually gives off light</li>
+<li>Examples: <b>the Sun and stars, lightning, neon signs, the aurora</b></li>
+<li>About <b>99% of the visible matter in the universe is plasma</b>, but it is rare on Earth</li></ul>
+<p style="margin:8px 0 0;font-size:15px"><b>In the exam:</b> the tables in this chapter's workbook have three columns (solid, liquid, gas), so answer with those. If a question asks how many states there are, or what the fourth state is, answer <b>plasma</b>.</p></div>
+</div>
+</div></section>
+
+<!-- 2 CHANGES -->
+<section class="band alt" id="change"><div class="wrap">
+<h2><span class="th">2. การเปลี่ยนสถานะ (Changes of State)</span><span class="eng">2. Changes of state</span></h2>
+<div class="grid">
+<div class="card">
+<svg class="svgbox" viewBox="0 0 420 300" role="img" aria-label="Changes of state diagram">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect x="160" y="14" width="100" height="40" rx="10" fill="#e2560f"/><text x="210" y="40" text-anchor="middle" style="fill:#fff;font-weight:700">Gas</text>
+<rect x="10" y="236" width="100" height="40" rx="10" fill="#1f8fd0"/><text x="60" y="262" text-anchor="middle" style="fill:#fff;font-weight:700">Solid</text>
+<rect x="310" y="236" width="100" height="40" rx="10" fill="#4a5cb8"/><text x="360" y="262" text-anchor="middle" style="fill:#fff;font-weight:700">Liquid</text>
+<line x1="112" y1="248" x2="308" y2="248" stroke="#e2560f" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="308" y1="266" x2="112" y2="266" stroke="#1f8fd0" stroke-width="3" marker-end="url(#ah)"/>
+<text x="210" y="240" text-anchor="middle" font-size="14">Melting<tspan class="th"> หลอมเหลว</tspan></text>
+<text x="210" y="290" text-anchor="middle" font-size="14">Freezing<tspan class="th"> แข็งตัว</tspan></text>
+<line x1="56" y1="232" x2="166" y2="58" stroke="#e2560f" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="180" y1="58" x2="72" y2="232" stroke="#1f8fd0" stroke-width="3" marker-end="url(#ah)"/>
+<text x="20" y="130" font-size="14">Sublimation</text><text class="th" x="20" y="148" font-size="13">ระเหิด</text>
+<text x="130" y="175" font-size="14">Deposition</text><text class="th" x="130" y="193" font-size="13">ระเหิดกลับ</text>
+<line x1="350" y1="232" x2="246" y2="58" stroke="#e2560f" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="260" y1="58" x2="364" y2="232" stroke="#1f8fd0" stroke-width="3" marker-end="url(#ah)"/>
+<text x="270" y="104" text-anchor="end" font-size="13">Boiling /</text><text x="262" y="122" text-anchor="end" font-size="13">Evaporation</text>
+<text x="332" y="160" font-size="13">Condensation</text><text class="th" x="340" y="178" font-size="13">ควบแน่น</text>
+</svg>
+<p style="font-size:15px;margin:4px 0 0"><span class="th"><span class="hot">ลูกศรส้ม = Heat added</span> · <span class="cool">ลูกศรฟ้า = Heat removed</span></span><span class="eng"><span class="hot">Orange arrow = heat added</span> · <span class="cool">Blue arrow = heat removed</span></span></p>
+</div>
+<div class="card th">
+<h3>ทริคจำ "ขึ้นบันได = ใช้แรง"</h3>
+<p>เรียงสถานะเป็นบันได: <b>Solid (ล่าง) → Liquid → Gas (บน)</b></p>
+<ul class="tight">
+<li><span class="hot">ขึ้นบันได</span> ต้องใช้พลังงาน = <b>Heat added</b>: Melting, Evaporation/Boiling, Sublimation</li>
+<li><span class="cool">ลงบันได</span> ปล่อยพลังงานออก = <b>Heat removed</b>: Freezing, Condensation, Deposition</li>
+</ul>
+<p><b>ข้ามขั้น</b> (Solid ↔ Gas โดยไม่เป็นของเหลว): ขึ้น = <b>Sublimation</b>, ลง = <b>Deposition</b></p>
+<div class="tip cold" style="margin-bottom:0"><b>อ่านโจทย์ลูกศร</b> ดูที่ <b>หัวลูกศร</b> เสมอ หัวลูกศรชี้ไปที่สถานะไหน = กลายเป็นสถานะนั้น แล้วค่อยตั้งชื่อ</div>
+</div>
+<div class="card eng">
+<h3>Memory trick: "climbing stairs takes energy"</h3>
+<p>Put the states on a staircase: <b>Solid (bottom) → Liquid → Gas (top)</b></p>
+<ul class="tight">
+<li><span class="hot">Going up</span> needs energy = <b>heat added</b>: melting, evaporation/boiling, sublimation</li>
+<li><span class="cool">Going down</span> gives energy out = <b>heat removed</b>: freezing, condensation, deposition</li>
+</ul>
+<p><b>Skipping a step</b> (solid ↔ gas without becoming a liquid): up = <b>sublimation</b>, down = <b>deposition</b></p>
+<div class="tip cold" style="margin-bottom:0"><b>Reading arrow questions</b> Always look at the <b>arrowhead</b>. The state it points to is the new state. Then name the process.</div>
+</div>
+</div>
+<div class="th">
+<h3 class="mt">ตัวอย่างในชีวิตจริง (ออกสอบบ่อย)</h3>
+<table class="stack">
+<thead><tr><th>สถานการณ์</th><th>กระบวนการ</th><th>เปลี่ยนจาก</th><th>Heat</th></tr></thead>
+<tbody>
+<tr><td>น้ำแข็งละลายเมื่อโดนความร้อน</td><td>Melting</td><td>Solid → Liquid</td><td class="hot">Added</td></tr>
+<tr><td>ทำน้ำแข็งก้อนในช่องฟรีซ / น้ำกลายเป็นน้ำแข็งในน้ำแข็ง+เกลือ</td><td>Freezing</td><td>Liquid → Solid</td><td class="cool">Removed</td></tr>
+<tr><td>ต้มน้ำจนเดือดเกิดไอน้ำ (100 °C)</td><td>Boiling</td><td>Liquid → Gas</td><td class="hot">Added</td></tr>
+<tr><td>ผ้าเปียกแห้งเมื่อตากแดด / แอลกอฮอล์ระเหย</td><td>Evaporation</td><td>Liquid → Gas</td><td class="hot">Added</td></tr>
+<tr><td>หยดน้ำเกาะกระจกเมื่อเป่าลม / ไอน้ำโดนกระเบื้องเย็น</td><td>Condensation</td><td>Gas → Liquid</td><td class="cool">Removed</td></tr>
+<tr><td>ลูกเหม็นหายไปเอง / ไอโอดีนกลายเป็นไอเมื่อให้ความร้อน</td><td>Sublimation</td><td>Solid → Gas</td><td class="hot">Added</td></tr>
+<tr><td>น้ำค้างแข็ง (frost) เกาะบนหญ้าในวันหนาวจัด</td><td>Deposition</td><td>Gas → Solid</td><td class="cool">Removed</td></tr>
+</tbody></table>
+<div class="tip"><b>Boiling vs Evaporation ต่างกันยังไง</b><br>Boiling = เกิดที่ <b>จุดเดือด</b> เท่านั้น เกิดทั่วทั้งของเหลว (มีฟองปุดๆ) · Evaporation = เกิดได้ <b>ทุกอุณหภูมิ</b> เกิดแค่ที่ผิวหน้า ค่อยๆ หายไป</div>
+<div class="tip cold"><b>Gas ↔ Plasma</b> แก๊สได้รับพลังงานสูงมาก → กลายเป็นพลาสมา เรียกว่า <b>Ionization</b> (Heat/energy added) · พลาสมาเย็นลง อิเล็กตรอนกลับเข้าอะตอม → กลับเป็นแก๊ส เรียกว่า <b>Recombination</b> (energy removed) · ส่วนนี้เป็นความรู้เสริม ไม่อยู่ในแผนภาพของแบบฝึกหัด</div>
+</div>
+<div class="eng">
+<h3 class="mt">Everyday examples (often in the exam)</h3>
+<table class="stack">
+<thead><tr><th>Situation</th><th>Process</th><th>Change</th><th>Heat</th></tr></thead>
+<tbody>
+<tr><td>Ice melts when it is heated</td><td>Melting</td><td>Solid → Liquid</td><td class="hot">Added</td></tr>
+<tr><td>Making ice cubes in a freezer / water turns to frost in ice + salt</td><td>Freezing</td><td>Liquid → Solid</td><td class="cool">Removed</td></tr>
+<tr><td>Water is heated to 100 °C and steam forms</td><td>Boiling</td><td>Liquid → Gas</td><td class="hot">Added</td></tr>
+<tr><td>A wet towel dries in the Sun / alcohol vaporizes</td><td>Evaporation</td><td>Liquid → Gas</td><td class="hot">Added</td></tr>
+<tr><td>Droplets form on a mirror when we blow on it / steam touches a cool tile</td><td>Condensation</td><td>Gas → Liquid</td><td class="cool">Removed</td></tr>
+<tr><td>Mothballs disappear / iodine crystals give off fumes when heated</td><td>Sublimation</td><td>Solid → Gas</td><td class="hot">Added</td></tr>
+<tr><td>Frost forms on grass on a very cold morning</td><td>Deposition</td><td>Gas → Solid</td><td class="cool">Removed</td></tr>
+</tbody></table>
+<div class="tip"><b>Boiling vs evaporation</b><br>Boiling happens only at the <b>boiling point</b>, all through the liquid (you see bubbles) · Evaporation happens at <b>any temperature</b>, only at the surface, slowly</div>
+<div class="tip cold"><b>Gas ↔ plasma</b> A gas given a very large amount of energy becomes a plasma: this is <b>ionization</b> (energy added) · When a plasma cools, electrons rejoin the atoms and it turns back into a gas: this is <b>recombination</b> (energy removed) · This is extra knowledge; it is not in the workbook diagram.</div>
+</div>
+</div></section>
+
+<!-- 3 DIFFUSION -->
+<section class="band" id="diffuse"><div class="wrap">
+<div class="th">
+<h2>3. การแพร่ (Diffusion) และการทดลอง</h2>
+<p><b>Diffusion</b> = อนุภาคเคลื่อนที่จากบริเวณที่มีมาก ไปบริเวณที่มีน้อย โดยแทรกไปตาม <b>ช่องว่าง (spaces)</b> ระหว่างอนุภาค</p>
+<div class="grid">
+<div class="card"><h3>กาแฟละลายในน้ำ</h3>อนุภาคของ <b>solid</b> (ผงกาแฟ) เคลื่อนที่เข้าไปใน <b>spaces</b> ระหว่างอนุภาคของ <b>liquid</b> (น้ำ)</div>
+<div class="card"><h3>หมึกแดงในน้ำ</h3>อนุภาคของเหลว <b>move</b> ได้ หมึกกับน้ำจึง <b>mixing</b> กันเอง โดยไม่ต้องคน</div>
+<div class="card"><h3>ได้กลิ่นไก่ทอด</h3>เรา <b>smell</b> ได้เพราะอนุภาคแก๊ส <b>diffuse</b> ผ่านอากาศมาถึงจมูก</div>
+</div>
+<h3 class="mt">การทดลอง: ด่างทับทิมในเจล (A) กับในน้ำ (B)</h3>
+<table class="stack">
+<thead><tr><th>คำถาม</th><th>คำตอบที่ได้คะแนนเต็ม</th></tr></thead>
+<tbody>
+<tr><td>ผลการทดลอง</td><td>เจล (solid) ใช้ 12 ชั่วโมง · น้ำ (liquid) ใช้ 40 นาที</td></tr>
+<tr><td>Hypothesis</td><td>Potassium permanganate diffuses faster in a liquid than in a solid.<br>ด่างทับทิมแพร่ในของเหลวได้เร็วกว่าในของแข็ง</td></tr>
+<tr><td>Manipulated variable (ตัวแปรต้น)</td><td>Type of medium (gel / water) ชนิดของตัวกลาง</td></tr>
+<tr><td>Responding variable (ตัวแปรตาม)</td><td>Time taken for the colour to spread เวลาที่สีแพร่ทั่วหลอด</td></tr>
+<tr><td>Constant variables (ตัวแปรควบคุม)</td><td>Size of the crystal, size of the test tube, temperature ขนาดผลึก, ขนาดหลอด, อุณหภูมิ</td></tr>
+<tr><td>Conclusion</td><td>The spaces between particles in a liquid are bigger than in a solid. ช่องว่างระหว่างอนุภาคของเหลวมากกว่าของแข็ง</td></tr>
+<tr><td>ทำไมใช้ด่างทับทิม</td><td>It has a purple colour, so it is easy to see. มีสีม่วง สังเกตการแพร่ได้ง่าย</td></tr>
+</tbody></table>
+<div class="tip cold"><b>ทริคตัวแปร "เปลี่ยน – วัด – คุม"</b><br><b>Manipulated</b> = สิ่งที่เรา <b>เปลี่ยน</b> · <b>Responding</b> = สิ่งที่เรา <b>วัด</b> ผล · <b>Constant</b> = สิ่งที่ <b>คุม</b> ให้เท่ากัน (ตอบเป็นรายการ อย่างน้อย 2 อย่าง)</div>
+</div>
+<div class="eng">
+<h2>3. Diffusion and the experiment</h2>
+<p><b>Diffusion</b> = particles move from a place where there are many to a place where there are few, moving into the <b>spaces</b> between other particles.</p>
+<div class="grid">
+<div class="card"><h3>Coffee in water</h3>Particles of the <b>solid</b> (coffee powder) move into the <b>spaces</b> between the particles of the <b>liquid</b> (water).</div>
+<div class="card"><h3>Red ink in water</h3>Liquid particles <b>move</b>, so the ink and water end up <b>mixing</b> without stirring.</div>
+<div class="card"><h3>Smelling fried chicken</h3>We can <b>smell</b> it because gas particles <b>diffuse</b> through the air to our nose.</div>
+</div>
+<h3 class="mt">Experiment: potassium permanganate in gel (A) and in water (B)</h3>
+<table class="stack">
+<thead><tr><th>Question</th><th>Full-mark answer</th></tr></thead>
+<tbody>
+<tr><td>Results</td><td>Gel (solid): 12 hours · Water (liquid): 40 minutes</td></tr>
+<tr><td>Hypothesis</td><td>Potassium permanganate diffuses faster in a liquid than in a solid.</td></tr>
+<tr><td>Manipulated variable</td><td>Type of medium (gel / water)</td></tr>
+<tr><td>Responding variable</td><td>Time taken for the colour to spread all over the test tube</td></tr>
+<tr><td>Constant variables</td><td>Size of the crystal, size of the test tube, temperature</td></tr>
+<tr><td>Conclusion</td><td>The spaces between particles in a liquid are bigger than the spaces between particles in a solid.</td></tr>
+<tr><td>Why potassium permanganate?</td><td>It has a purple colour, so it is easy to see it spread.</td></tr>
+</tbody></table>
+<div class="tip cold"><b>Variables trick: "change – measure – keep"</b><br><b>Manipulated</b> = what we <b>change</b> · <b>Responding</b> = what we <b>measure</b> · <b>Constant</b> = what we <b>keep</b> the same (list at least two)</div>
+</div>
+</div></section>
+
+<!-- 4 HEAT VS TEMP -->
+<section class="band alt" id="heat"><div class="wrap">
+<div class="th">
+<h2>4. ความร้อน vs อุณหภูมิ</h2>
+<table class="stack">
+<thead><tr><th>หัวข้อ</th><th>Heat ความร้อน</th><th>Temperature อุณหภูมิ</th></tr></thead>
+<tbody>
+<tr><td>คืออะไร</td><td>A form of <b>energy</b> รูปแบบหนึ่งของพลังงาน</td><td>Degree of hotness or coldness ระดับความร้อน-เย็น</td></tr>
+<tr><td>ทำงานได้ไหม</td><td>Can do work</td><td>Cannot do work</td></tr>
+<tr><td>หน่วย</td><td><b>Joule (J)</b></td><td><b>°C</b> หรือ <b>Kelvin (K)</b></td></tr>
+<tr><td>พฤติกรรม</td><td>Transfers from <b>hot → cold</b></td><td>Increases when heated, decreases when cooled</td></tr>
+</tbody></table>
+<div class="tip"><b>ทริค</b> ความร้อน = "เงิน" ที่โอนไปมาได้ (หน่วย J) · อุณหภูมิ = "ตัวเลขบนป้าย" ที่บอกว่าร้อนแค่ไหน (หน่วย °C) — แก้วน้ำร้อนกับหม้อน้ำร้อนอุณหภูมิเท่ากันได้ แต่หม้อมีความร้อนมากกว่า</div>
+<p><b>ผลของความร้อนต่อสสาร</b> 1) ขยายตัวเมื่อร้อน หดตัวเมื่อเย็น 2) อุณหภูมิเปลี่ยน 3) สถานะเปลี่ยน · <b>ความร้อนเกิดได้จาก</b> การดัดโลหะไปมา, ปฏิกิริยาเคมี (เช่น ผสมโซเดียมไฮดรอกไซด์กับน้ำ หลอดทดลองจะอุ่น), การชน (ตอกตะปู ทั้งค้อนและตะปูร้อน)</p>
+<div class="grid">
+<div class="card"><h3>ประโยชน์ของความร้อน (Uses of heat)</h3><ul class="tight"><li>Cook food ทำอาหาร</li><li>Dry clothes ตากผ้า</li><li>Boil water ต้มน้ำ</li><li>Produce steam to generate electricity ผลิตไอน้ำปั่นไฟฟ้า</li><li>Dry food for preservation ตากแห้งถนอมอาหาร</li><li>Warm ourselves ให้ความอบอุ่น</li></ul></div>
+<div class="card"><h3>ปริมาณความร้อนในวัตถุขึ้นกับ 3 อย่าง</h3><ol class="tight"><li><b>Type of material</b> ชนิดของวัสดุ (ค่า c ต่างกัน)</li><li><b>Mass</b> มวล (มวลมาก เก็บความร้อนได้มาก)</li><li><b>Temperature</b> อุณหภูมิ</li></ol><p style="margin:6px 0 0;font-size:15px">ในหนังสือเขียน <b>Q = mcθ</b> ก็คือสูตรเดียวกับ Q = mcΔT (θ "ทีตา" = อุณหภูมิที่เปลี่ยน) · วัดอุณหภูมิด้วย <b>thermometer</b></p></div>
+</div>
+</div>
+<div class="eng">
+<h2>4. Heat vs temperature</h2>
+<table class="stack">
+<thead><tr><th>Aspect</th><th>Heat</th><th>Temperature</th></tr></thead>
+<tbody>
+<tr><td>What is it?</td><td>A form of <b>energy</b></td><td>The degree of hotness or coldness of an object</td></tr>
+<tr><td>Can it do work?</td><td>Can do work</td><td>Cannot do work</td></tr>
+<tr><td>Unit</td><td><b>Joule (J)</b></td><td><b>°C</b> or <b>Kelvin (K)</b></td></tr>
+<tr><td>Behaviour</td><td>Transfers from a <b>hot area to a cold area</b></td><td>Increases when heated, decreases when cooled</td></tr>
+</tbody></table>
+<div class="tip"><b>Trick</b> Heat is like <b>money</b> that can be transferred (unit J) · Temperature is like the <b>number on a sign</b> that tells how hot something is (unit °C). A cup and a pot of hot water can have the same temperature, but the pot holds more heat.</div>
+<p><b>Effects of heat on matter:</b> 1) expands when heated, contracts when cooled 2) temperature changes 3) state changes · <b>Heat can also be produced by</b> bending metal back and forth, chemical reactions (mixing solid sodium hydroxide with water makes the test tube warm), and collisions (hammering a nail makes the hammer and nail hot)</p>
+<div class="grid">
+<div class="card"><h3>Uses of heat in daily life</h3><ul class="tight"><li>Cook food</li><li>Dry clothes</li><li>Boil water</li><li>Produce steam to generate electricity</li><li>Dry food for preservation</li><li>Warm ourselves</li></ul></div>
+<div class="card"><h3>The heat an object can contain depends on</h3><ol class="tight"><li><b>Type of material</b> (different c values)</li><li><b>Mass</b> (more mass holds more heat)</li><li><b>Temperature</b></li></ol><p style="margin:6px 0 0;font-size:15px">The workbook writes <b>Q = mcθ</b>. It is the same formula as Q = mcΔT (θ, "theta", = change in temperature) · Temperature is measured with a <b>thermometer</b>.</p></div>
+</div>
+</div>
+</div></section>
+
+<!-- 5 FORMULAS -->
+<section class="band" id="formula"><div class="wrap">
+<h2><span class="th">5. สูตรคำนวณ (หัวใจของบทนี้)</span><span class="eng">5. Formulas (the heart of this chapter)</span></h2>
+<div class="grid">
+<div class="card"><h3><span class="th">อุณหภูมิเปลี่ยน (ยังไม่เปลี่ยนสถานะ)</span><span class="eng">Temperature changes (no change of state)</span></h3><div class="formula">Q = m c ΔT</div>
+<span class="th">Q = ความร้อน (J) · m = มวล · c = ความจุความร้อนจำเพาะ · ΔT = T<sub>ปลาย</sub> − T<sub>ต้น</sub></span>
+<span class="eng">Q = heat (J) · m = mass · c = specific heat capacity · ΔT = T<sub>final</sub> − T<sub>initial</sub></span></div>
+<div class="card"><h3><span class="th">สถานะเปลี่ยน (อุณหภูมิคงที่)</span><span class="eng">State changes (temperature stays the same)</span></h3><div class="formula">Q = m L</div>
+<span class="th">L<sub>f</sub> = latent heat of <b>fusion</b> (ละลาย/แข็งตัว) · L<sub>v</sub> = latent heat of <b>vaporization</b> (เดือด/ควบแน่น)</span>
+<span class="eng">L<sub>f</sub> = specific latent heat of <b>fusion</b> (melting/freezing) · L<sub>v</sub> = specific latent heat of <b>vaporization</b> (boiling/condensing)</span></div>
+</div>
+<div class="tip th"><b>ทริคจำ "มะ-ขาม-เต" = m c ΔT</b> และ <b>"มะ-ลิ" = m L</b> · ถ้าโจทย์มีคำว่า "turns into / becomes solid / steam at 100 °C" แปลว่าเปลี่ยนสถานะ → ใช้ mL</div>
+<div class="tip eng"><b>Trick: "MCAT" = m c ΔT</b> and <b>"ML" = m L</b> · If the question says "turns into", "becomes solid" or "steam at 100 °C", the state is changing → use mL</div>
+<h3><span class="th">4 ขั้นตอน ทำทุกข้อ ไม่พลาด</span><span class="eng">4 steps for every calculation</span></h3>
+<ol class="steps th">
+<li><b>เขียนสิ่งที่โจทย์ให้</b> m = ?, c = ?, T ต้น, T ปลาย, Q = ?</li>
+<li><b>เช็คหน่วยให้ตรงกัน</b> ถ้า c เป็น J/kg°C ต้องใช้ m เป็น <b>kg</b> · ถ้า c เป็น J/g°C ใช้ m เป็น <b>g</b> (1 kg = 1,000 g)</li>
+<li><b>แทนค่าในสูตร</b> ถ้าหาตัวอื่นที่ไม่ใช่ Q ให้ย้ายข้าง เช่น m = Q ÷ (c × ΔT)</li>
+<li><b>ตอบพร้อมหน่วย</b> Q ใส่ J · อุณหภูมิใส่ °C · มวลใส่ kg หรือ g</li>
+</ol>
+<ol class="steps eng">
+<li><b>Write down what you are given:</b> m = ?, c = ?, initial T, final T, Q = ?</li>
+<li><b>Match the units:</b> if c is in J/kg°C, m must be in <b>kg</b> · if c is in J/g°C, m must be in <b>g</b> (1 kg = 1,000 g)</li>
+<li><b>Substitute into the formula.</b> If you are finding something other than Q, rearrange first, e.g. m = Q ÷ (c × ΔT)</li>
+<li><b>Answer with the unit:</b> Q in J · temperature in °C · mass in kg or g</li>
+</ol>
+<div class="grid">
+<div class="card"><h3><span class="th">ตัวอย่าง 1: หา Q</span><span class="eng">Example 1: find Q</span></h3><span class="th">น้ำ 750 g จาก 30 °C เป็น 90 °C (c = 4.2 J/g°C)</span><span class="eng">750 g of water from 30 °C to 90 °C (c = 4.2 J/g°C)</span>
+<div class="work"><div>ΔT = 90 − 30 = 60 °C</div><div>Q = 750 × 4.2 × 60</div><div class="ans">Q = 189,000 J</div></div></div>
+<div class="card"><h3><span class="th">ตัวอย่าง 2: หาอุณหภูมิสุดท้าย</span><span class="eng">Example 2: find the final temperature</span></h3><span class="th">น้ำ 1 kg ที่ 15 °C ถูก <b>ดึงความร้อนออก</b> 29,400 J (c = 4.2 J/g°C)</span><span class="eng">1 kg of water at 15 °C has 29,400 J of heat <b>removed</b> (c = 4.2 J/g°C)</span>
+<div class="work"><div>m = 1 kg = 1,000 g</div><div>ΔT = 29,400 ÷ (1,000 × 4.2) = 7 °C</div><div><span class="th">เอาความร้อนออก → อุณหภูมิ <b>ลด</b>: 15 − 7</span><span class="eng">Heat removed → temperature <b>falls</b>: 15 − 7</span></div><div class="ans">T = 8 °C</div></div></div>
+<div class="card"><h3><span class="th">ตัวอย่าง 3: หามวล</span><span class="eng">Example 3: find the mass</span></h3><span class="th">ให้ความร้อน 63,000 J รูปปั้นร้อนจาก 16 → 95 °C (c = 3,500 J/kg°C)</span><span class="eng">63,000 J heats a statue from 16 → 95 °C (c = 3,500 J/kg°C)</span>
+<div class="work"><div>ΔT = 95 − 16 = 79 °C</div><div>m = 63,000 ÷ (3,500 × 79)</div><div class="ans">m ≈ 0.23 kg</div></div></div>
+<div class="card"><h3><span class="th">ตัวอย่าง 4: สองขั้นตอน (ข้อยาก)</span><span class="eng">Example 4: two steps (hard)</span></h3><span class="th">ซุป 0.5 kg ที่ 75 °C แช่ช่องฟรีซจนเป็นของแข็งที่ 0 °C</span><span class="eng">0.5 kg of soup at 75 °C is frozen into a solid at 0 °C</span> (c = 4,800 J/kg°C, L<sub>f</sub> = 3.5×10⁵ J/kg)
+<div class="work"><div><span class="th">ขั้น 1 เย็นลง 75 → 0 °C:</span><span class="eng">Step 1, cool 75 → 0 °C:</span> Q₁ = 0.5 × 4,800 × 75 = 180,000 J</div><div><span class="th">ขั้น 2 แข็งตัวที่ 0 °C:</span><span class="eng">Step 2, freeze at 0 °C:</span> Q₂ = 0.5 × 350,000 = 175,000 J</div><div class="ans"><span class="th">รวม</span><span class="eng">Total</span> Q = 355,000 J</div></div>
+<p style="font-size:15px;margin:8px 0 0"><span class="th">ใช้ <b>m ตัวเดิม</b> (0.5 kg) ทั้งสองขั้น และบวกเลขเป็นค่าบวกทั้งคู่ เพราะโจทย์ถาม "ปริมาณความร้อนที่ต้องดึงออก"</span><span class="eng">Use the <b>same m</b> (0.5 kg) in both steps and add both as positive numbers, because the question asks for the amount of heat that must be removed.</span></p></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3><span class="th">เครื่องคิดเลข Q = mcΔT (ลองตรวจคำตอบเอง)</span><span class="eng">Q = mcΔT calculator (check your own answers)</span></h3>
+<div class="calc">
+<div><label for="cm"><span class="th">มวล m</span><span class="eng">Mass m</span></label><input id="cm" type="number" inputmode="decimal" value="2"></div>
+<div><label for="cc"><span class="th">c (หน่วยต้องเข้ากับ m)</span><span class="eng">c (units must match m)</span></label><input id="cc" type="number" inputmode="decimal" value="4200"></div>
+<div><label for="t1"><span class="th">T ต้น (°C)</span><span class="eng">Initial T (°C)</span></label><input id="t1" type="number" inputmode="decimal" value="25"></div>
+<div><label for="t2"><span class="th">T ปลาย (°C)</span><span class="eng">Final T (°C)</span></label><input id="t2" type="number" inputmode="decimal" value="35"></div>
+</div>
+<div id="calcOut" aria-live="polite"></div>
+</div>
+</div></section>
+
+<!-- 6 CURVE -->
+<section class="band alt" id="curve"><div class="wrap">
+<h2><span class="th">6. กราฟการให้ความร้อนแก่น้ำแข็ง</span><span class="eng">6. Heating curve of ice</span></h2>
+<div class="card">
+<svg class="svgbox" viewBox="0 0 620 300" role="img" aria-label="Temperature against time">
+<line x1="60" y1="260" x2="600" y2="260" stroke="#8a93b8" stroke-width="2"/>
+<line x1="60" y1="20" x2="60" y2="260" stroke="#8a93b8" stroke-width="2"/>
+<line x1="60" y1="200" x2="600" y2="200" stroke-dasharray="4 5" stroke="#8a93b8"/>
+<line x1="60" y1="80" x2="600" y2="80" stroke-dasharray="4 5" stroke="#8a93b8"/>
+<text x="54" y="205" text-anchor="end" font-size="14">0 °C</text><text x="54" y="85" text-anchor="end" font-size="14">100 °C</text>
+<text class="th" x="330" y="292" text-anchor="middle" font-size="14">เวลา (time) →</text><text class="eng" x="330" y="292" text-anchor="middle" font-size="14">Time →</text>
+<polyline points="70,250 130,200 250,200 330,80 490,80 580,30" fill="none" stroke="#e2560f" stroke-width="4" stroke-linejoin="round"/>
+<g font-size="15" font-weight="700"><text x="64" y="244">A</text><text x="126" y="192">B</text><text x="246" y="192">C</text><text x="326" y="72">D</text><text x="486" y="72">E</text><text x="584" y="28">F</text></g>
+<g font-size="13"><text class="th" x="190" y="222" text-anchor="middle">กำลังละลาย</text><text class="eng" x="190" y="222" text-anchor="middle">melting</text><text class="th" x="410" y="102" text-anchor="middle">กำลังเดือด</text><text class="eng" x="410" y="102" text-anchor="middle">boiling</text></g>
+</svg>
+</div>
+<div class="th">
+<table class="stack" style="margin-top:16px">
+<thead><tr><th>ช่วง</th><th>เกิดอะไรขึ้น</th><th>สถานะ</th><th>อุณหภูมิ</th></tr></thead>
+<tbody>
+<tr><td>AB</td><td>Temperature of ice increases</td><td>Solid</td><td>เพิ่มขึ้น</td></tr>
+<tr><td>BC</td><td>Ice is melting</td><td>Solid + Liquid</td><td class="cool">คงที่ 0 °C (melting point)</td></tr>
+<tr><td>CD</td><td>Temperature of water increases</td><td>Liquid</td><td>เพิ่มขึ้น</td></tr>
+<tr><td>DE</td><td>Water is boiling</td><td>Liquid + Gas</td><td class="hot">คงที่ 100 °C (boiling point)</td></tr>
+<tr><td>EF</td><td>Temperature of steam increases</td><td>Gas</td><td>เพิ่มขึ้น</td></tr>
+</tbody></table>
+<div class="tip"><b>ทำไมช่วง BC และ DE อุณหภูมิไม่เพิ่ม ทั้งที่ยังให้ความร้อน</b><br>เพราะความร้อนทั้งหมดถูกใช้ไป <b>ทำลายแรงยึดเหนี่ยวระหว่างอนุภาค</b> เพื่อเปลี่ยนสถานะ (เรียกว่า <b>latent heat</b> ความร้อนแฝง) ไม่ได้ใช้เพิ่มอุณหภูมิ<br><i>The heat is used to break the bonds between particles to change the state, not to raise the temperature.</i></div>
+<div class="grid">
+<div class="card"><h3>Specific latent heat of fusion</h3>The amount of heat needed to change <b>1 kg</b> of a solid into a liquid <b>without a change in temperature</b>.<br>ความร้อนที่ทำให้ของแข็ง 1 kg กลายเป็นของเหลว โดยอุณหภูมิไม่เปลี่ยน</div>
+<div class="card"><h3>Specific latent heat of vaporization</h3>The amount of heat needed to change <b>1 kg</b> of a liquid into a gas <b>without a change in temperature</b>.<br>ความร้อนที่ทำให้ของเหลว 1 kg กลายเป็นแก๊ส โดยอุณหภูมิไม่เปลี่ยน</div>
+</div>
+<p><b>ตัวอย่าง</b> เปลี่ยนน้ำ 2.5 kg ที่ 100 °C เป็นไอน้ำ (L<sub>v</sub> = 2.26×10⁶ J/kg): Q = 2.5 × 2.26×10⁶ = <b>5.65×10⁶ J</b></p>
+</div>
+<div class="eng">
+<table class="stack" style="margin-top:16px">
+<thead><tr><th>Stage</th><th>What is happening</th><th>State</th><th>Temperature</th></tr></thead>
+<tbody>
+<tr><td>AB</td><td>The temperature of the ice increases</td><td>Solid</td><td>Rising</td></tr>
+<tr><td>BC</td><td>The ice is melting</td><td>Solid + Liquid</td><td class="cool">Constant at 0 °C (melting point)</td></tr>
+<tr><td>CD</td><td>The temperature of the water increases</td><td>Liquid</td><td>Rising</td></tr>
+<tr><td>DE</td><td>The water is boiling</td><td>Liquid + Gas</td><td class="hot">Constant at 100 °C (boiling point)</td></tr>
+<tr><td>EF</td><td>The temperature of the steam increases</td><td>Gas</td><td>Rising</td></tr>
+</tbody></table>
+<div class="tip"><b>Why doesn't the temperature rise during BC and DE, even though heat is still supplied?</b><br>The heat is used to <b>break the bonds between particles</b> to change the state (this is <b>latent heat</b>), not to raise the temperature.</div>
+<div class="grid">
+<div class="card"><h3>Specific latent heat of fusion</h3>The amount of heat needed to change <b>1 kg</b> of a solid into a liquid <b>without a change in temperature</b>.</div>
+<div class="card"><h3>Specific latent heat of vaporization</h3>The amount of heat needed to change <b>1 kg</b> of a liquid into a gas <b>without a change in temperature</b>.</div>
+</div>
+<p><b>Example:</b> changing 2.5 kg of water at 100 °C into steam (L<sub>v</sub> = 2.26×10⁶ J/kg): Q = 2.5 × 2.26×10⁶ = <b>5.65×10⁶ J</b></p>
+</div>
+</div></section>
+
+<!-- 7 FLOW -->
+<section class="band" id="flow"><div class="wrap">
+<div class="th">
+<h2>7. การถ่ายโอนความร้อน (Heat Flow)</h2>
+<div class="grid">
+<div class="card"><h3>Conduction การนำ</h3>ส่งต่อผ่านอนุภาคที่ <b>สั่น</b> ชนกันต่อๆ ไป · เร็วสุดในของแข็ง > ของเหลว > แก๊ส<br><i>ตัวอย่าง: จับช้อนโลหะในน้ำร้อนแล้วด้ามร้อน</i></div>
+<div class="card"><h3>Convection การพา</h3>อนุภาค <b>เคลื่อนที่พา</b> ความร้อนไปด้วย · เกิดเฉพาะ <b>ของไหล</b> (ของเหลว, แก๊ส)<br><i>ตัวอย่าง: ต้มน้ำ, ลมบก ลมทะเล</i></div>
+<div class="card"><h3>Radiation การแผ่รังสี</h3>ส่งเป็น <b>คลื่นแม่เหล็กไฟฟ้า</b> ไม่ต้องใช้ตัวกลาง ผ่าน <b>สุญญากาศ</b> ได้<br><i>ตัวอย่าง: ดวงอาทิตย์ทำให้โลกอุ่น</i></div>
+</div>
+<div class="tip cold"><b>ทริค 3 วิธี</b> Conduction = <b>ส่งต่อมือ</b> (ส่งของแถวเดียวแต่คนไม่ขยับ) · Convection = <b>ถือไปเอง</b> (คนเดินถือของไปเลย) · Radiation = <b>โยนข้ามไป</b> (ไม่ต้องมีใครอยู่ระหว่างทาง)</div>
+<div class="grid">
+<div class="card"><h3>Sea breeze ลมทะเล (กลางวัน)</h3>พื้นดินร้อนเร็วกว่าทะเล → อากาศเหนือดินร้อน <b>ลอยขึ้น</b> → อากาศเย็นจากทะเล <b>พัดเข้าฝั่ง</b></div>
+<div class="card"><h3>Land breeze ลมบก (กลางคืน)</h3>พื้นดินเย็นเร็วกว่าทะเล → อากาศเหนือทะเลอุ่นกว่า ลอยขึ้น → อากาศเย็นจากฝั่ง <b>พัดออกทะเล</b></div>
+</div>
+<h3 class="mt">Thermal equilibrium สมดุลความร้อน</h3>
+<p>วัตถุ 2 ชิ้นที่สัมผัสกันจะอยู่ในสมดุลความร้อน เมื่อ <b>อุณหภูมิเท่ากัน</b> และ <b>ไม่มีการถ่ายโอนความร้อนสุทธิ</b> ระหว่างกัน</p>
+<div class="card"><b>ตัวอย่าง:</b> เอาขวดน้ำเย็นแช่ในกะละมังน้ำอุ่น
+<ul class="tight"><li>ความร้อนในน้ำอุ่น → <b>ไหลเข้าสู่</b> ขวดน้ำเย็น (ร้อน → เย็นเสมอ)</li><li>น้ำเย็นในขวดจะ <b>อุ่นขึ้น</b> ส่วนน้ำในกะละมังจะ <b>เย็นลง</b></li><li>สุดท้ายทั้งสองมีอุณหภูมิ <b>เท่ากัน</b> = ถึงสมดุลความร้อน</li></ul></div>
+</div>
+<div class="eng">
+<h2>7. Heat flow</h2>
+<div class="grid">
+<div class="card"><h3>Conduction</h3>Heat passes through <b>vibrating particles</b> that knock into each other · fastest in solids, then liquids, then gases<br><i>Example: a metal spoon in hot water gets hot at the handle</i></div>
+<div class="card"><h3>Convection</h3>Heat is <b>carried by moving particles</b> · happens only in <b>fluids</b> (liquids and gases)<br><i>Example: boiling water, sea and land breezes</i></div>
+<div class="card"><h3>Radiation</h3>Heat travels as <b>electromagnetic waves</b>; it does not need a medium and can cross a <b>vacuum</b><br><i>Example: the Sun warming the Earth</i></div>
+</div>
+<div class="tip cold"><b>Trick for the three ways</b> Conduction = <b>pass it along</b> (people in a line pass a parcel but stay still) · Convection = <b>carry it yourself</b> (a person walks with the parcel) · Radiation = <b>throw it across</b> (nobody needs to be in between)</div>
+<div class="grid">
+<div class="card"><h3>Sea breeze (daytime)</h3>Land heats up faster than the sea → warm air over the land <b>rises</b> → cool air from the sea <b>blows onto the land</b></div>
+<div class="card"><h3>Land breeze (night)</h3>Land cools down faster than the sea → warmer air over the sea rises → cool air from the land <b>blows out to sea</b></div>
+</div>
+<h3 class="mt">Thermal equilibrium</h3>
+<p>Two objects in contact are in thermal equilibrium when their <b>temperatures are the same</b> and there is <b>no net heat transfer</b> between them.</p>
+<div class="card"><b>Example:</b> a bottle of cold water is put into a basin of warm water
+<ul class="tight"><li>Heat in the warm water <b>flows into</b> the cold bottle (always hot → cold)</li><li>The cold water <b>warms up</b> and the basin water <b>cools down</b></li><li>In the end both reach the <b>same temperature</b> = thermal equilibrium</li></ul></div>
+</div>
+</div></section>
+
+<!-- 8 TRAPS -->
+<section class="band alt" id="traps"><div class="wrap">
+<div class="th">
+<h2>8. จุดที่มักเสียคะแนน</h2>
+<div class="grid">
+<div class="card"><h3>การเคลื่อนที่ของ Solid</h3>ตอบแค่ "fixed position" ไม่พอ ต้องเขียนเต็มว่า <b>"vibrate about their fixed positions"</b></div>
+<div class="card"><h3>การเคลื่อนที่ของ Gas</h3>ตอบ <b>"move freely and fast / randomly"</b> ให้ต่างจาก liquid ชัดเจน</div>
+<div class="card"><h3>นิยาม latent heat</h3>อย่าตอบแค่ "solid to liquid" ต้องมีครบ 3 ส่วน: <b>heat needed + 1 kg + no temperature change</b></div>
+<div class="card"><h3>หน่วยไม่ตรงกัน</h3>c เป็น J/<b>kg</b>°C แต่มวลให้มาเป็น <b>g</b> → ต้องแปลงก่อน (750 g = 0.75 kg)</div>
+<div class="card"><h3>ความร้อนออก = อุณหภูมิลด</h3>โจทย์ "removed / placed in refrigerator" → T ปลาย = T ต้น − ΔT</div>
+<div class="card"><h3>โจทย์ 2 ขั้น</h3>เย็นลง + แข็งตัว ต้องคิด Q₁ (mcΔT) และ Q₂ (mL) แล้ว <b>บวกกัน</b> · ตรวจเลขสุดท้ายอีกรอบ</div>
+</div>
+</div>
+<div class="eng">
+<h2>8. Where marks are often lost</h2>
+<div class="grid">
+<div class="card"><h3>Movement of solid particles</h3>"Fixed position" alone is not enough. Write the full answer: <b>"vibrate about their fixed positions"</b></div>
+<div class="card"><h3>Movement of gas particles</h3>Write <b>"move freely and fast / randomly"</b> so it is clearly different from a liquid</div>
+<div class="card"><h3>Defining latent heat</h3>Don't just write "solid to liquid". Include all three parts: <b>heat needed + 1 kg + no change in temperature</b></div>
+<div class="card"><h3>Units don't match</h3>c is in J/<b>kg</b>°C but the mass is given in <b>g</b> → convert first (750 g = 0.75 kg)</div>
+<div class="card"><h3>Heat removed = temperature falls</h3>"Removed" or "placed in a refrigerator" → final T = initial T − ΔT</div>
+<div class="card"><h3>Two-step questions</h3>Cooling + freezing: work out Q₁ (mcΔT) and Q₂ (mL), then <b>add them</b> · check the final addition again</div>
+</div>
+</div>
+</div></section>
+
+<!-- 9 QUIZ -->
+<section class="band" id="quiz"><div class="wrap">
+<h2><span class="th">9. ควิซทบทวน 13 ข้อ</span><span class="eng">9. Review quiz: 13 questions</span></h2>
+<p><span class="th">แตะคำตอบที่คิดว่าถูก จะเฉลยทันที</span><span class="eng">Tap the answer you think is right to see the answer straight away</span> · <span id="score"></span></p>
+<div id="qs"></div>
+<button id="reset"><span class="th">เริ่มทำใหม่</span><span class="eng">Start again</span></button>
+</div></section>
+
+<section class="band alt" id="practice"><div class="wrap">
+<h2>10. Exam practice (English)</h2>
+<p><span class="th">แบบฝึกหัดภาษาอังกฤษ 3 ระดับ ระดับละ 30 ข้อ ทำในกระดาษก่อน แล้วค่อยกด "Show answer" ตรวจทีละข้อ</span><span class="eng">Three levels, 30 questions each. Write your answer first, then tap "Show answer" to check.</span></p>
+<div class="lv" role="group" aria-label="Level">
+<button data-lv="0" aria-pressed="true">Easy (30)</button>
+<button data-lv="1" aria-pressed="false">Medium (30)</button>
+<button data-lv="2" aria-pressed="false">Hard (30)</button>
+<button id="allAns" aria-pressed="false">Show all answers</button>
+</div>
+<p id="lvNote" style="font-size:15px;color:var(--mute)"></p>
+<ol class="ex" id="exList"></ol>
+</div></section>
+
+<footer><span class="th">สรุปจาก Science Workbook Focus Smart+ ม.1 บทที่ 4 และ 6</span><span class="eng">Summary based on Science Workbook Focus Smart+ M.1, Chapters 4 and 6</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bi=(t,e)=>`<span class="th">${t}</span><span class="eng">${e}</span>`;
+/* ---------- language ---------- */
+function setLang(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+document.title=l==='en'?'Matter and Heat M.1':'สสารและความร้อน ม.1';
+document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+try{localStorage.setItem('m1lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let start='th';try{start=localStorage.getItem('m1lang')||'th'}catch(e){}
+if(location.hash==='#en')start='en';setLang(start);
+/* ---------- particle simulator ---------- */
+const cv=$('#sim'),ctx=cv.getContext('2d');let W=0,H=0,mode='solid',N=36,P=[];
+const info={
+solid:bi('<b>Solid:</b> แรงยึดแข็งแรง อนุภาคชิดกันเป็นระเบียบ <b>สั่นอยู่กับที่</b> (vibrate about fixed positions) · พลังงานต่ำ','<b>Solid:</b> strong binding forces; particles are closely packed in order and <b>vibrate about fixed positions</b> · low energy'),
+liquid:bi('<b>Liquid:</b> แรงยึดน้อยลง อนุภาคยังชิดกันแต่ <b>เคลื่อนที่ไปมาได้อิสระ</b> ไหลได้ เปลี่ยนรูปตามภาชนะ · พลังงานปานกลาง','<b>Liquid:</b> weaker binding forces; particles stay close but <b>move freely</b>, so a liquid flows and takes the shape of its container · medium energy'),
+plasma:bi('<b>Plasma:</b> แก๊สที่ได้พลังงานสูงมากจน <b>อิเล็กตรอน (จุดเล็กสีเหลือง) หลุดออกจากอะตอม</b> อนุภาคมีประจุ วิ่งเร็วมาก · พลังงานสูงมาก เช่น ดวงอาทิตย์ ฟ้าผ่า','<b>Plasma:</b> a gas with so much energy that <b>electrons (small yellow dots) are knocked off the atoms</b>; charged particles move very fast · very high energy, e.g. the Sun, lightning'),
+gas:bi('<b>Gas:</b> แรงยึดน้อยมาก อนุภาค <b>อยู่ห่างกันมาก วิ่งเร็ว</b> ไปทั่วภาชนะ · พลังงานสูง','<b>Gas:</b> very weak binding forces; particles are <b>very far apart and move fast</b> all over the container · high energy')};
+const col={solid:'#1f8fd0',liquid:'#4a5cb8',gas:'#e2560f',plasma:'#8e44d9'};
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);layout()}
+function rad(){return Math.max(7,Math.min(W,H)/26)}
+function layout(){const r=rad(),cols=6,rows=6,gx=(W-cols*2.1*r)/2+r,gy=H-rows*2.1*r-r*.5+r;
+if(!P.length)for(let i=0;i<N;i++)P.push({x:W/2,y:H/2,vx:0,vy:0});
+P.forEach((p,i)=>{p.hx=gx+(i%cols)*2.1*r;p.hy=gy+Math.floor(i/cols)*2.1*r})}
+function setMode(m){mode=m;$('#simInfo').innerHTML=info[m];
+document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+P.forEach(p=>{const s=m==='plasma'?4.6:m==='gas'?3.2:m==='liquid'?1:0;const a=Math.random()*6.28;p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s})}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let t=0;
+function step(){t+=1;const r=rad();ctx.clearRect(0,0,W,H);
+const top=mode==='liquid'?H*.42:r;
+P.forEach((p,i)=>{
+if(mode==='solid'){p.x+=(p.hx+Math.sin(t*.25+i)*r*.18-p.x)*.15;p.y+=(p.hy+Math.cos(t*.3+i*1.7)*r*.18-p.y)*.15}
+else{if(mode==='liquid'){p.vy+=.05;p.vx+=(Math.random()-.5)*.4;p.vy+=(Math.random()-.5)*.4;p.vx*=.96;p.vy*=.96}
+p.x+=p.vx;p.y+=p.vy;
+if(p.x<r){p.x=r;p.vx=Math.abs(p.vx)}if(p.x>W-r){p.x=W-r;p.vx=-Math.abs(p.vx)}
+if(p.y<top){p.y=top;p.vy=Math.abs(p.vy)}if(p.y>H-r){p.y=H-r;p.vy=-Math.abs(p.vy)*(mode==='liquid'?.5:1)}}});
+if(mode==='liquid'){for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=2*r;if(d<m){const k=(m-d)/2/d;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k}}}
+const show=mode==='gas'?10:mode==='plasma'?30:N;
+for(let i=0;i<show;i++){const p=P[i];if(mode==='plasma'&&i>=12){ctx.beginPath();ctx.arc(p.x,p.y,r*.3,0,6.283);ctx.fillStyle='#ffd23f';ctx.fill();continue}ctx.beginPath();ctx.arc(p.x,p.y,r*.92,0,6.283);ctx.fillStyle=col[mode];ctx.fill();
+ctx.beginPath();ctx.arc(p.x-r*.3,p.y-r*.3,r*.28,0,6.283);ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill()}
+if(!still)requestAnimationFrame(step)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.m);if(still)step()}));
+size();setMode('solid');step();
+/* ---------- calculator ---------- */
+function calc(){const m=+$('#cm').value,c=+$('#cc').value,a=+$('#t1').value,b=+$('#t2').value;const dT=b-a,Q=m*c*dT;
+if(isFinite(Q))$('#calcOut').textContent=`ΔT = ${dT} °C  →  Q = ${Q.toLocaleString('en-US',{maximumFractionDigits:2})} J`;
+else $('#calcOut').innerHTML=bi('กรอกตัวเลขให้ครบ','Fill in all the numbers')}
+['#cm','#cc','#t1','#t2'].forEach(s=>$(s).addEventListener('input',calc));calc();
+/* ---------- quiz: [th question, en question, th options, en options, answer, th why, en why] ---------- */
+const Q=[
+['อนุภาคของ Solid เคลื่อนที่อย่างไร','How do the particles in a solid move?',['เคลื่อนที่อิสระ','สั่นอยู่กับที่ (vibrate about fixed positions)','วิ่งเร็วมากไปทั่วภาชนะ','ไม่เคลื่อนที่เลย'],['They move freely','They vibrate about fixed positions','They move very fast all over the container','They do not move at all'],1,'ของแข็งสั่นอยู่กับที่ ไม่ได้หยุดนิ่ง','Solid particles vibrate in place; they are never completely still.'],
+['สถานะใดมีพลังงาน (energy content) สูงที่สุด','Which state has the highest energy content?',['Solid','Liquid','Gas','เท่ากันหมด'],['Solid','Liquid','Gas','They are all the same'],2,'Solid ต่ำ → Liquid กลาง → Gas สูง','Solid low → liquid medium → gas high.'],
+['ลูกเหม็นหายไปเองในตู้เสื้อผ้า คือกระบวนการใด','Mothballs disappear in a wardrobe. Which process is this?',['Evaporation','Melting','Sublimation','Deposition'],['Evaporation','Melting','Sublimation','Deposition'],2,'ของแข็ง → แก๊ส โดยไม่เป็นของเหลว = ระเหิด','Solid → gas without becoming a liquid = sublimation.'],
+['หยดน้ำเกาะกระจกเมื่อเป่าลมใส่ คือ','Water droplets form on a mirror when we blow on it. This is…',['Condensation','Evaporation','Freezing','Boiling'],['Condensation','Evaporation','Freezing','Boiling'],0,'ไอน้ำ (gas) โดนผิวเย็น กลายเป็นของเหลว','Water vapour (gas) touches a cool surface and becomes a liquid.'],
+['กระบวนการใด "ปล่อย" ความร้อนออก (heat removed)','Which process happens when heat is removed?',['Melting','Boiling','Sublimation','Freezing'],['Melting','Boiling','Sublimation','Freezing'],3,'ลงบันได (Liquid → Solid) = ปล่อยความร้อน','Going down the stairs (liquid → solid) = heat removed.'],
+['หน่วยของความร้อน (heat) คือ','What is the unit of heat?',['°C','Kelvin','Joule (J)','kg'],['°C','Kelvin','Joule (J)','kg'],2,'Heat = พลังงาน หน่วย J · °C และ K เป็นหน่วยอุณหภูมิ','Heat is energy, measured in J · °C and K are units of temperature.'],
+['น้ำ 2 kg จาก 25 °C เป็น 35 °C (c = 4,200 J/kg°C) ใช้ความร้อนเท่าไร','How much heat raises 2 kg of water from 25 °C to 35 °C? (c = 4,200 J/kg°C)',['8,400 J','84,000 J','840,000 J','42,000 J'],['8,400 J','84,000 J','840,000 J','42,000 J'],1,'Q = 2 × 4,200 × 10 = 84,000 J','Q = 2 × 4,200 × 10 = 84,000 J'],
+['ช่วงที่น้ำแข็งกำลังละลาย อุณหภูมิเป็นอย่างไร','While ice is melting, what happens to the temperature?',['เพิ่มขึ้นเรื่อยๆ','ลดลง','คงที่ที่ 0 °C','คงที่ที่ 100 °C'],['It keeps rising','It falls','It stays at 0 °C','It stays at 100 °C'],2,'ความร้อนถูกใช้ทำลายแรงยึด จึงไม่เพิ่มอุณหภูมิ','The heat is used to break the bonds, so the temperature does not rise.'],
+['ถ้าโจทย์ให้ L และถามความร้อนเพื่อเปลี่ยนสถานะ ใช้สูตรใด','A question gives L and asks for the heat to change state. Which formula?',['Q = mcΔT','Q = mL','Q = m ÷ L','Q = cΔT'],['Q = mcΔT','Q = mL','Q = m ÷ L','Q = cΔT'],1,'เปลี่ยนสถานะ → Q = mL','Change of state → Q = mL'],
+['การถ่ายโอนความร้อนแบบใดผ่านสุญญากาศได้','Which type of heat transfer can travel through a vacuum?',['Conduction','Convection','Radiation','ไม่มีแบบใดเลย'],['Conduction','Convection','Radiation','None of them'],2,'Radiation เป็นคลื่นแม่เหล็กไฟฟ้า ไม่ต้องใช้ตัวกลาง','Radiation is electromagnetic waves and needs no medium.'],
+['ลมทะเล (sea breeze) เกิดเวลาใด','When does a sea breeze happen?',['กลางวัน','กลางคืน','เฉพาะหน้าหนาว','เฉพาะตอนฝนตก'],['During the day','At night','Only in winter','Only when it rains'],0,'กลางวันดินร้อนเร็วกว่าทะเล ลมเย็นจากทะเลพัดเข้าฝั่ง','In the day the land heats faster, so cool air from the sea blows onto the land.'],
+['ด่างทับทิมแพร่ในน้ำเร็วกว่าในเจล แสดงว่า','Potassium permanganate spreads faster in water than in gel. This shows that…',['อนุภาคของแข็งมีช่องว่างมากกว่า','ช่องว่างระหว่างอนุภาคของเหลวมากกว่าของแข็ง','น้ำมีสีม่วง','เจลร้อนกว่าน้ำ'],['solid particles have more space between them','the spaces between liquid particles are bigger than in a solid','water is purple','the gel is hotter than the water'],1,'ช่องว่างมาก อนุภาคแทรกตัวได้เร็วกว่า','Bigger spaces let the particles move in faster.'],
+['ข้อใดเป็นตัวอย่างของสถานะพลาสมา','Which of these is an example of plasma?',['ไอน้ำจากกาต้มน้ำ','ฟ้าผ่า','ปรอท','น้ำแข็งแห้ง'],['Steam from a kettle','Lightning','Mercury','Dry ice'],1,'ฟ้าผ่าคือแก๊สที่ถูกไฟฟ้าแรงสูงทำให้อิเล็กตรอนหลุด = พลาสมา','Lightning is gas whose electrons are knocked off by high voltage = plasma.']];
+let done={},right=0;
+function showScore(){const n=Object.keys(done).length,all=n===Q.length;
+$('#score').innerHTML=bi(`คะแนน ${right} / ${Q.length}`+(all?(right>=11?' — เก่งมาก พร้อมสอบ':' — ทวนหัวข้อที่ผิดอีกรอบนะ'):''),`Score ${right} / ${Q.length}`+(all?(right>=11?' — great work, you are ready':' — review the topics you missed'):''))}
+function render(){done={};right=0;showScore();
+$('#qs').innerHTML=Q.map((q,i)=>`<div class="q card"><p>${i+1}. ${bi(q[0],q[1])}</p><div class="opts">${q[2].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o===q[3][j]?o:bi(o,q[3][j])}</button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('')}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o;if(done[i])return;done[i]=1;
+const q=Q[i],ok=j===q[4];if(ok)right++;b.classList.add(ok?'right':'wrong');
+b.parentNode.children[q[4]].classList.add('right');
+$('#fb'+i).innerHTML=(ok?'<b style="color:var(--ok)">'+bi('ถูกต้อง!','Correct!')+'</b> ':'<b style="color:var(--bad)">'+bi('ยังไม่ใช่','Not quite.')+'</b> ')+bi(q[5],q[6]);
+showScore()});
+$('#reset').addEventListener('click',render);render();
+/* ---------- practice ---------- */
+const EX=[[{"q": "Matter is made up of many tiny ______.", "o": null, "a": "particles"}, {"q": "In which state do particles vibrate about their fixed positions?", "o": ["Gas", "Liquid", "Solid", "Plasma"], "a": "(c) Solid"}, {"q": "In which state are the binding forces between particles <b>very weak</b>?", "o": ["Solid", "Liquid", "Gas", "Ice"], "a": "(c) Gas"}, {"q": "Particles that are closely packed and orderly arranged belong to a ______.", "o": null, "a": "solid"}, {"q": "Which of these is a liquid at room temperature?", "o": ["Sugar", "Petrol", "Steam", "Carbon dioxide"], "a": "(b) Petrol"}, {"q": "Which of these is a gas?", "o": ["Mercury", "Table", "Air", "Ice"], "a": "(c) Air"}, {"q": "What is the fourth state of matter?", "o": null, "a": "Plasma"}, {"q": "Which of these is an example of plasma?", "o": ["Lightning", "Water", "Wood", "Sand"], "a": "(a) Lightning"}, {"q": "A solid changes into a liquid. Name this process.", "o": null, "a": "Melting"}, {"q": "A liquid changes into a solid. Name this process.", "o": null, "a": "Freezing"}, {"q": "A gas changes into a liquid. Name this process.", "o": null, "a": "Condensation"}, {"q": "A solid changes directly into a gas. Name this process.", "o": null, "a": "Sublimation"}, {"q": "A gas changes directly into a solid. Name this process.", "o": null, "a": "Deposition"}, {"q": "Is heat added or removed during melting?", "o": null, "a": "Added"}, {"q": "Is heat added or removed during freezing?", "o": null, "a": "Removed"}, {"q": "What is the unit of heat?", "o": ["Degree Celsius (°C)", "Kelvin (K)", "Joule (J)", "Kilogram (kg)"], "a": "(c) Joule (J)"}, {"q": "Give the two units of temperature.", "o": null, "a": "Degree Celsius (°C) and Kelvin (K)"}, {"q": "Which instrument is used to measure temperature?", "o": null, "a": "A thermometer"}, {"q": "Heat always flows from a ______ area to a ______ area.", "o": null, "a": "hot → cold"}, {"q": "True or false: Temperature can do work.", "o": null, "a": "False. Heat can do work; temperature cannot."}, {"q": "What is the melting point of pure ice?", "o": null, "a": "0 °C"}, {"q": "What is the boiling point of pure water?", "o": null, "a": "100 °C"}, {"q": "Which state has the highest energy content: solid, liquid or gas?", "o": null, "a": "Gas"}, {"q": "Which type of heat transfer can travel through a vacuum?", "o": ["Conduction", "Convection", "Radiation", "Diffusion"], "a": "(c) Radiation"}, {"q": "Conduction happens fastest in ______.", "o": ["solids", "liquids", "gases", "a vacuum"], "a": "(a) solids"}, {"q": "Convection happens only in ______.", "o": null, "a": "fluids (liquids and gases)"}, {"q": "Does a sea breeze blow during the day or at night?", "o": null, "a": "During the day"}, {"q": "Give one use of heat in daily life.", "o": null, "a": "Any one: cooking food, drying clothes, boiling water, producing steam to generate electricity, drying food for preservation, keeping ourselves warm"}, {"q": "Mothballs slowly disappear in a wardrobe. Which process is this?", "o": null, "a": "Sublimation"}, {"q": "You smell fried chicken from a stall far away. Gas particles ______ through the air.", "o": ["freeze", "diffuse", "condense", "melt"], "a": "(b) diffuse"}], [{"q": "Compare the space between particles in a solid, a liquid and a gas.", "o": null, "a": "Solid: very small · Liquid: small · Gas: big"}, {"q": "Explain why a liquid can flow but a solid cannot.", "o": null, "a": "In a liquid the binding forces are weak and the particles can move freely, so it flows. In a solid the forces are strong and the particles only vibrate about fixed positions."}, {"q": "Explain why a gas can be compressed easily but a solid cannot.", "o": null, "a": "The spaces between gas particles are big, so they can be pushed closer together. Solid particles are already very close together."}, {"q": "Instant coffee powder dissolves and mixes with water. Explain this using the kinetic theory of matter.", "o": null, "a": "The particles of the solid (coffee) move into the spaces between the particles of the liquid (water)."}, {"q": "State two differences between boiling and evaporation.", "o": null, "a": "Boiling happens only at the boiling point; evaporation happens at any temperature. Boiling happens throughout the liquid (bubbles); evaporation happens only at the surface."}, {"q": "Water droplets form on the outside of a glass of iced water. Name the process and say whether heat is added or removed.", "o": null, "a": "Condensation; heat is removed (water vapour in the air is cooled by the cold glass)."}, {"q": "Frost forms on grass on a very cold morning (water vapour → ice). Name the process and say whether heat is added or removed.", "o": null, "a": "Deposition; heat is removed."}, {"q": "Iodine crystals are heated and purple fumes appear. State (i) the process (ii) the change in state (iii) heat added or removed.", "o": null, "a": "(i) Sublimation (ii) solid → gas (iii) added"}, {"q": "A wet towel dries in the Sun. State (i) the process (ii) the change in state (iii) heat added or removed.", "o": null, "a": "(i) Evaporation (ii) liquid → gas (iii) added"}, {"q": "List all the changes of state that need heat to be added.", "o": null, "a": "Melting, evaporation/boiling, sublimation"}, {"q": "State three differences between heat and temperature.", "o": null, "a": "Any three: heat is a form of energy, temperature is the degree of hotness or coldness · heat can do work, temperature cannot · heat is measured in joules, temperature in °C or K · heat transfers from hot to cold, temperature rises when heated and falls when cooled"}, {"q": "Cup A has 100 g of water at 80 °C. Pot B has 500 g of water at 80 °C. Which has the higher temperature? Which contains more heat?", "o": null, "a": "Same temperature (80 °C). Pot B contains more heat because it has a bigger mass."}, {"q": "State three factors that affect the quantity of heat an object can contain.", "o": null, "a": "The type of material, the mass, and the temperature of the object"}, {"q": "Calculate the heat needed to raise 2 kg of water from 20 °C to 70 °C. [c = 4,200 J/kg°C]", "o": null, "a": "ΔT = 50 °C · Q = 2 × 4,200 × 50 = <b>420,000 J</b>"}, {"q": "Calculate the heat needed to raise 500 g of water from 25 °C to 45 °C. [c = 4.2 J/g°C]", "o": null, "a": "ΔT = 20 °C · Q = 500 × 4.2 × 20 = <b>42,000 J</b>"}, {"q": "Calculate the heat needed to raise 3 kg of aluminium from 30 °C to 80 °C. [c = 900 J/kg°C]", "o": null, "a": "ΔT = 50 °C · Q = 3 × 900 × 50 = <b>135,000 J</b>"}, {"q": "How much heat is needed to melt 2 kg of ice at 0 °C? [L<sub>f</sub> = 3.36 × 10<sup>5</sup> J/kg]", "o": null, "a": "Q = mL = 2 × 3.36 × 10<sup>5</sup> = <b>6.72 × 10<sup>5</sup> J</b> (672,000 J)"}, {"q": "How much heat is needed to change 0.5 kg of water at 100 °C into steam at 100 °C? [L<sub>v</sub> = 2.26 × 10<sup>6</sup> J/kg]", "o": null, "a": "Q = mL = 0.5 × 2.26 × 10<sup>6</sup> = <b>1.13 × 10<sup>6</sup> J</b>"}, {"q": "Convert: (a) 750 g into kg (b) 2.5 kg into g", "o": null, "a": "(a) 0.75 kg (b) 2,500 g"}, {"q": "A metal spoon is left in hot soup. Why does the handle get hot?", "o": null, "a": "Conduction: heat passes along the spoon through vibrating particles that knock into their neighbours."}, {"q": "Explain how a sea breeze forms.", "o": null, "a": "In the day the land heats up faster than the sea. Warm air over the land rises, and cooler air from the sea moves in to take its place."}, {"q": "Explain how a land breeze forms.", "o": null, "a": "At night the land cools faster than the sea. Warmer air over the sea rises, and cooler air from the land moves out to the sea."}, {"q": "How does heat from the Sun reach the Earth? Explain.", "o": null, "a": "By radiation. It travels as electromagnetic waves, which need no medium and can cross the vacuum of space."}, {"q": "Water in a pot is heated from the bottom. How does the heat spread through all the water?", "o": null, "a": "Convection: water at the bottom gets warm and rises; cooler water sinks to take its place, forming a convection current."}, {"q": "Ake puts a bottle of cold water into a basin of warm water. (a) Which way does heat flow? (b) What will eventually happen?", "o": null, "a": "(a) From the warm water in the basin into the cold water in the bottle. (b) Both reach the same temperature (thermal equilibrium)."}, {"q": "Define thermal equilibrium.", "o": null, "a": "Two objects in contact are in thermal equilibrium when their temperatures are the same and there is no net heat transfer between them."}, {"q": "Besides burning fuel, give three ways that heat can be produced.", "o": null, "a": "Bending metal back and forth, chemical reactions (e.g. sodium hydroxide + water), collision (hammering a nail)"}, {"q": "During melting, what happens to the temperature of ice? Explain why.", "o": null, "a": "It stays the same (0 °C). The heat is used to break the bonds between particles to change the state, not to raise the temperature."}, {"q": "A student compares how fast 5 g of sugar dissolves in 100 ml of hot water and in 100 ml of cold water. Name the manipulated, responding and constant variables.", "o": null, "a": "Manipulated: temperature of the water · Responding: time taken for the sugar to dissolve · Constant: mass/type of sugar, volume of water"}, {"q": "Red ink is dropped into water and spreads out without stirring. Explain why.", "o": null, "a": "Liquid particles move freely, so the ink particles diffuse into the spaces between water particles and they mix."}], [{"q": "120 g of water at 19 °C absorbs 24,000 J of heat. Calculate its final temperature. [c = 4.2 J/g°C]", "o": null, "a": "ΔT = Q ÷ (mc) = 24,000 ÷ (120 × 4.2) = 47.6 °C · Final T = 19 + 47.6 = <b>66.6 °C</b>"}, {"q": "1 kg of water at 15 °C is placed in a refrigerator and 29,400 J of heat is removed. What is its final temperature? [c = 4.2 J/g°C]", "o": null, "a": "m = 1,000 g · ΔT = 29,400 ÷ (1,000 × 4.2) = 7 °C · Heat removed, so T falls: 15 − 7 = <b>8 °C</b>"}, {"q": "63,000 J of heat raises a statue from 16 °C to 95 °C. The specific heat capacity is 3,500 J/kg°C. Find the mass.", "o": null, "a": "ΔT = 79 °C · m = 63,000 ÷ (3,500 × 79) = <b>0.23 kg</b>"}, {"q": "A 2 kg metal block absorbs 36,000 J and its temperature rises from 20 °C to 40 °C. Calculate its specific heat capacity.", "o": null, "a": "c = Q ÷ (mΔT) = 36,000 ÷ (2 × 20) = <b>900 J/kg°C</b>"}, {"q": "0.5 kg of soup at 75 °C is put in a freezer and becomes solid at 0 °C. Calculate the total heat removed. [c = 4,800 J/kg°C; L<sub>f</sub> = 3.5 × 10<sup>5</sup> J/kg]", "o": null, "a": "Q₁ = 0.5 × 4,800 × 75 = 180,000 J · Q₂ = 0.5 × 3.5 × 10<sup>5</sup> = 175,000 J · Total = <b>355,000 J</b>"}, {"q": "Calculate the heat needed to change 0.2 kg of ice at 0 °C into water at 30 °C. [L<sub>f</sub> = 3.36 × 10<sup>5</sup> J/kg; c<sub>water</sub> = 4,200 J/kg°C]", "o": null, "a": "Melt: 0.2 × 3.36 × 10<sup>5</sup> = 67,200 J · Warm: 0.2 × 4,200 × 30 = 25,200 J · Total = <b>92,400 J</b>"}, {"q": "Calculate the heat needed to change 1 kg of water at 80 °C into steam at 100 °C. [c = 4,200 J/kg°C; L<sub>v</sub> = 2.26 × 10<sup>6</sup> J/kg]", "o": null, "a": "Warm: 1 × 4,200 × 20 = 84,000 J · Boil: 1 × 2.26 × 10<sup>6</sup> = 2,260,000 J · Total = <b>2,344,000 J</b> (2.344 × 10<sup>6</sup> J)"}, {"q": "1.68 × 10<sup>5</sup> J of heat is supplied to ice at 0 °C. What mass of ice melts? [L<sub>f</sub> = 3.36 × 10<sup>5</sup> J/kg]", "o": null, "a": "m = Q ÷ L = 1.68 × 10<sup>5</sup> ÷ 3.36 × 10<sup>5</sup> = <b>0.5 kg</b>"}, {"q": "4.52 × 10<sup>6</sup> J is supplied to water boiling at 100 °C. What mass of water turns into steam? [L<sub>v</sub> = 2.26 × 10<sup>6</sup> J/kg]", "o": null, "a": "m = 4.52 × 10<sup>6</sup> ÷ 2.26 × 10<sup>6</sup> = <b>2 kg</b>"}, {"q": "Blocks A and B have the same mass and receive the same amount of heat. c<sub>A</sub> = 400 J/kg°C, c<sub>B</sub> = 900 J/kg°C. Which block's temperature rises more? By how many times?", "o": null, "a": "Block A (smaller c). ΔT<sub>A</sub> ÷ ΔT<sub>B</sub> = 900 ÷ 400 = <b>2.25 times</b>"}, {"q": "0.3 kg of water cools from 90 °C to 30 °C. How much heat does it give out? [c = 4,200 J/kg°C]", "o": null, "a": "Q = 0.3 × 4,200 × 60 = <b>75,600 J</b>"}, {"q": "2 kg of water at 25 °C absorbs 168,000 J. Find the final temperature. [c = 4,200 J/kg°C]", "o": null, "a": "ΔT = 168,000 ÷ (2 × 4,200) = 20 °C · Final T = <b>45 °C</b>"}, {"q": "Calculate the heat needed to raise 250 g of copper from 20 °C to 120 °C. [c = 0.39 J/g°C]", "o": null, "a": "Q = 250 × 0.39 × 100 = <b>9,750 J</b>"}, {"q": "A student writes: Q = 0.75 kg × 4.2 J/g°C × 60 °C = 189 J. Find the mistake and give the correct answer.", "o": null, "a": "The units do not match: c is per gram, so the mass must be in grams (750 g). Q = 750 × 4.2 × 60 = <b>189,000 J</b>"}, {"q": "On a heating curve of ice → steam with stages AB, BC, CD, DE, EF: (a) In which stages are two states present? (b) In which stage is the latent heat of vaporization absorbed?", "o": null, "a": "(a) BC (solid + liquid) and DE (liquid + gas) (b) DE"}, {"q": "Explain why a burn from steam at 100 °C is more serious than a burn from water at 100 °C.", "o": null, "a": "When steam touches the skin it condenses and releases its latent heat of vaporization, and then the water also cools and releases more heat. So the skin receives much more heat."}, {"q": "Explain why sweating helps to cool the body.", "o": null, "a": "Sweat evaporates. Evaporation needs heat, which it takes from the skin, so the body cools down."}, {"q": "Name the process and state heat added/removed: (i) liquid → gas at any temperature, at the surface (ii) gas → solid (iii) solid → liquid (iv) gas → liquid", "o": null, "a": "(i) Evaporation, added (ii) Deposition, removed (iii) Melting, added (iv) Condensation, removed"}, {"q": "Potassium permanganate takes 12 hours to spread in gel (A) and 40 minutes in water (B). Write (a) a hypothesis (b) the manipulated, responding and constant variables (c) a conclusion.", "o": null, "a": "(a) Potassium permanganate diffuses faster in a liquid than in a solid. (b) Manipulated: type of medium · Responding: time taken for the colour to spread · Constant: size of crystal, size of test tube, temperature (c) The spaces between particles in a liquid are bigger than in a solid."}, {"q": "The water experiment (B) is repeated using hot water. Will the time be shorter or longer? Explain.", "o": null, "a": "Shorter. Hot water particles have more energy and move faster, so diffusion is faster."}, {"q": "Why does diffusion happen faster in a gas than in a liquid?", "o": null, "a": "Gas particles have bigger spaces between them and move faster, so other particles can spread through them more quickly."}, {"q": "Mercury melts at −39 °C and boils at 357 °C. What is its state at (a) 25 °C (b) −50 °C (c) 400 °C?", "o": null, "a": "(a) Liquid (b) Solid (c) Gas"}, {"q": "Substance X melts at 80 °C and boils at 218 °C. What is its state at (a) 25 °C (b) 100 °C (c) 250 °C?", "o": null, "a": "(a) Solid (b) Liquid (c) Gas"}, {"q": "Use the kinetic theory to explain why a solid expands when it is heated.", "o": null, "a": "The particles gain energy and vibrate more strongly, so they push further apart and the solid takes up more space."}, {"q": "Why are small gaps left between sections of railway track?", "o": null, "a": "In hot weather the metal expands. The gaps give it room to expand so the track does not bend."}, {"q": "A vacuum flask keeps drinks hot. How does it reduce heat loss by (a) conduction and convection (b) radiation?", "o": null, "a": "(a) The vacuum between the walls has no particles, so heat cannot be conducted or convected across it (the stopper also stops convection). (b) The shiny silvered walls reflect radiation back."}, {"q": "Object A at 70 °C touches object B at 20 °C in an insulated box. Describe what happens until the end.", "o": null, "a": "Heat flows from A to B. A cools down and B warms up until both have the same temperature. Then there is no net heat transfer: they are in thermal equilibrium."}, {"q": "Calculate the heat needed to change 0.1 kg of ice at −10 °C into water at 0 °C. [c<sub>ice</sub> = 2,100 J/kg°C; L<sub>f</sub> = 3.36 × 10<sup>5</sup> J/kg]", "o": null, "a": "Warm ice: 0.1 × 2,100 × 10 = 2,100 J · Melt: 0.1 × 3.36 × 10<sup>5</sup> = 33,600 J · Total = <b>35,700 J</b>"}, {"q": "A kettle heats 1.5 kg of water from 20 °C to 100 °C. [c = 4,200 J/kg°C] (a) How much heat is needed? (b) The kettle supplies 2,000 J every second. How long does it take?", "o": null, "a": "(a) Q = 1.5 × 4,200 × 80 = <b>504,000 J</b> (b) 504,000 ÷ 2,000 = <b>252 s</b> (4.2 minutes)"}, {"q": "Ice cream melts faster on a hot day (35 °C) than on a cool day (20 °C). Explain using heat flow.", "o": null, "a": "Heat flows from the warmer air into the ice cream. On a hot day the temperature difference is bigger, so heat flows into it faster and it melts faster."}]];
+const notes=['Easy: key words, names of processes, units and simple facts.','Medium: explaining with particle theory, daily-life situations and one-step calculations.','Hard: multi-step calculations, rearranging formulas, experiments and explaining with reasons.'];
+let lv=0,all=false;
+function drawEx(){$('#lvNote').textContent=notes[lv];
+$('#exList').innerHTML=EX[lv].map(x=>`<li><div>${x.q}</div>${x.o?`<ol>${x.o.map(o=>`<li>${o}</li>`).join('')}</ol>`:''}<details${all?' open':''}><summary>Show answer</summary><div class="key">${x.a}</div></details></li>`).join('')}
+document.querySelectorAll('.lv button[data-lv]').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;document.querySelectorAll('.lv button[data-lv]').forEach(c=>c.setAttribute('aria-pressed',c===b));drawEx()}));
+$('#allAns').addEventListener('click',e=>{all=!all;e.currentTarget.setAttribute('aria-pressed',all);e.currentTarget.textContent=all?'Hide all answers':'Show all answers';drawEx()});
+drawEx();
+}
+</script>
+</body>
+</html>

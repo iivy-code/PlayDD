@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ศิลปะ ม.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly art teacher, short Thai sentences with the English terms the book uses
+   IDEA: an artist's studio notebook — clay, chisel and poster sketches
+   PICTURE: a relief viewer; tap low / high / round relief and see the front and the side of the same sculpture
+   COLOUR and TYPE: navy ink #1E2761, clay terracotta, art purple accent; Mitr headings + Sarabun body
+   LAYOUT: back link, hero viewer, chapter links, cards and tables that stack on a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#1E2761,#e9edff);--soft:light-dark(#f5f2fb,#1b1d4a);
+--line:light-dark(#ddd6ec,#33377a);--clay:light-dark(#b8643c,#e08a5e);--art:light-dark(#7b35c9,#b98cf0);
+--ok:light-dark(#137a43,#4fd18b);--mute:light-dark(#5a5f86,#aab0dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.5vw,48px)}h2{font-size:clamp(25px,4vw,33px)}h3{font-size:20px}
+a{color:var(--art)}
+.top{display:flex;justify-content:space-between;padding:10px max(5vw,16px) 0;background:light-dark(#f3ecfb,#1b1d4a)}
+.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(120deg,light-dark(#f3ecfb,#1b1d4a),var(--bg) 60%,light-dark(#fbefe7,#3a2120))}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:center}
+.lead{font-size:19px;color:var(--mute)}
+.viewer{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vgrid figure{margin:0;text-align:center;font-size:15px;color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#rinfo{min-height:96px;font-size:16px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip{border-inline-start:6px solid var(--clay);background:light-dark(#fbf0e9,#2e1f26);padding:14px 18px;border-radius:10px;margin:16px 0}
+.tip.p{border-color:var(--art);background:light-dark(#f3ecfb,#221d52)}
+.tip b:first-child{font-family:Mitr,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+.kw{color:var(--art);font-weight:600}.c{color:var(--clay);font-weight:700}
+.ill{width:100%;height:auto;display:block;color:var(--ink)}
+.ill text{font-family:Sarabun,sans-serif;fill:currentColor}
+.pic{max-width:230px;margin:0 auto 10px}
+.pic.w{max-width:420px}
+.cap{font-size:15px;color:var(--mute);text-align:center;margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;font-family:Mitr;margin-bottom:6px}
+.steps.flow li::before{background:var(--art)}
+ul.t{margin:6px 0;padding-inline-start:20px}
+.mt{margin-top:24px}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button[aria-pressed=true]{background:var(--art);color:#fff;border-color:var(--art)}
+.ex{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ex>li{counter-increment:e;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.ex>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:Mitr;font-size:15px}
+.ex details{margin-top:8px}.ex summary{cursor:pointer;color:var(--art);font-weight:600;min-height:32px}
+.ex .key{background:light-dark(#e6f6ec,#123a2a);border-radius:10px;padding:8px 12px;margin-top:6px}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><a href="index.html">← หน้ารวมวิชา</a><span style="color:var(--mute);font-size:15px">ศิลปะ ม.1</span></div>
+
+<header class="band hero">
+<div class="wrap hgrid">
+<div>
+<h1><span style="white-space:nowrap">ประติมากรรม</span> <span style="white-space:nowrap">สื่อผสม</span><br>และการออกแบบ</h1>
+<p class="lead">สรุปศิลปะ ม.1 เรื่องงานปั้น งานสื่อผสม ศิลปะแนวจัดวาง และการออกแบบรูปภาพ สัญลักษณ์ งานกราฟิก พร้อมทริคช่วยจำและแบบฝึกหัด</p>
+<p style="margin:0;font-weight:600">ลองกดดู: ประติมากรรม 3 ประเภท มองจากด้านหน้าและด้านข้างต่างกันอย่างไร</p>
+<div class="tabs" role="group" aria-label="ประเภทประติมากรรม">
+<button data-r="low" aria-pressed="true">นูนต่ำ</button>
+<button data-r="high" aria-pressed="false">นูนสูง</button>
+<button data-r="round" aria-pressed="false">ลอยตัว</button>
+</div>
+<div id="rinfo" aria-live="polite"></div>
+</div>
+<div class="viewer">
+<div class="vgrid">
+<figure><svg class="ill" viewBox="0 0 160 190" id="vFront" aria-label="มองด้านหน้า"></svg><figcaption>มองด้านหน้า</figcaption></figure>
+<figure><svg class="ill" viewBox="0 0 160 190" id="vSide" aria-label="มองด้านข้าง"></svg><figcaption>มองด้านข้าง</figcaption></figure>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="nav">
+<a href="#what">1. ประติมากรรมคืออะไร</a><a href="#thai">2. ประติมากรรมไทย</a><a href="#types">3. 3 ประเภท</a><a href="#tech">4. เทคนิค</a><a href="#mixed">5. สื่อผสม & จัดวาง</a><a href="#unity">6. เอกภาพ</a><a href="#design">7. การออกแบบ</a><a href="#logo">8. สัญลักษณ์ & โลโก้</a><a href="#graphic">9. งานกราฟิก</a><a href="#practice">10. แบบฝึกหัด</a>
+</nav>
+
+<!-- 1 -->
+<section class="band" id="what"><div class="wrap">
+<h2>1. ประติมากรรม (Sculpture) คืออะไร</h2>
+<div class="grid">
+<div class="card">
+<svg class="ill pic" viewBox="0 0 260 160" aria-hidden="true">
+<rect x="14" y="50" width="80" height="80" fill="#f3ecfb" stroke="#7b35c9" stroke-width="2.5"/>
+<text x="54" y="148" text-anchor="middle" font-size="13">กว้าง</text><text x="6" y="94" font-size="13" text-anchor="middle" transform="rotate(-90 6 94)">ยาว</text>
+<text x="54" y="40" text-anchor="middle" font-size="14" font-weight="700">2 มิติ</text>
+<polygon points="140,70 210,70 210,140 140,140" fill="#e8b393" stroke="#b8643c" stroke-width="2.5"/>
+<polygon points="140,70 166,48 236,48 210,70" fill="#f2cdb6" stroke="#b8643c" stroke-width="2.5"/>
+<polygon points="210,70 236,48 236,118 210,140" fill="#c97a52" stroke="#b8643c" stroke-width="2.5"/>
+<text x="175" y="156" text-anchor="middle" font-size="13">กว้าง</text><text x="130" y="108" font-size="13" text-anchor="middle" transform="rotate(-90 130 108)">ยาว</text><text x="244" y="140" font-size="13">หนา</text>
+<text x="188" y="34" text-anchor="middle" font-size="14" font-weight="700">3 มิติ</text>
+</svg>
+<p class="cap">ภาพวาดมี 2 มิติ · ประติมากรรมมี 3 มิติ จับต้องได้ มีความหนา</p>
+</div>
+<div class="card">
+<p style="margin-top:0"><b>ประติมากรรม</b> เป็นงานทัศนศิลป์ประเภทหนึ่ง ที่แสดงความรู้สึกจากการสังเกตสิ่งรอบตัว หรือจากความคิดจินตนาการ สร้างเป็นผลงาน <b>3 มิติ</b> คือมี <b>ความกว้าง ความยาว และความหนา</b></p>
+<p style="margin-bottom:0">สร้างได้โดย <b>การปั้น การแกะสลัก การหล่อ</b> หรือ <b>นำส่วนย่อยมาประกอบกัน</b></p>
+</div>
+</div>
+<div class="tip p"><b>ทริคจำ</b> ประติมากรรม = "<b>จับได้ เดินดูได้ มีความหนา</b>" ต่างจากภาพวาดที่แบนอยู่บนกระดาษ</div>
+<p><b>ตัวอย่างในหนังสือ:</b> 'ตะวันอ้อมข้าว' ของฉายนภา (เลปาจารย์) ทำจากทองแดง · รูปสลักเดวิด (David) ของไมเคิลแองเจโล แกะสลักจากหิน</p>
+<p><b>ประโยชน์:</b> งานประติมากรรมทำให้เกิด <b>สุนทรียภาพทางการมองเห็นและการสัมผัส</b> รูปทรงเหมือนจริง ใช้ตกแต่งสถานที่ เป็นรูปเคารพ และเป็นอนุสาวรีย์รำลึกบุคคลสำคัญ</p>
+</div></section>
+
+<!-- 2 -->
+<section class="band alt" id="thai"><div class="wrap">
+<h2>2. วิวัฒนาการของประติมากรรมในประเทศไทย (2 แนวทาง)</h2>
+<div class="grid">
+<div class="card"><h3>1. แบบประเพณี</h3>
+<p style="margin-top:0">เนื้อหาเกี่ยวกับ <b>พระพุทธศาสนา พระมหากษัตริย์ และคติความเชื่อของไทย</b> ลักษณะผลงานแตกต่างตามค่านิยมและอุดมคติของแต่ละสมัย แบ่งเป็น 2 ประเภท</p>
+<p><b>1.1 รูปเคารพ</b> เช่น พระพุทธรูป ทวารบาล พญานาค กินรี ทำจากไม้แกะสลัก ปูนปั้น ดินเผา ทองสำริด</p>
+<p style="margin-bottom:0"><b>1.2 ประติมากรรมตกแต่ง</b> ตกแต่งสถาปัตยกรรม เช่น <b>ลายหน้าบัน คันทวย บัวหัวเสา</b></p></div>
+<div class="card"><h3>2. แบบร่วมสมัย</h3>
+<p style="margin-top:0">ได้รับ <b>อิทธิพลจากอารยธรรมตะวันตก</b> เกิดแนวคิดใหม่ แสดงออก <b>อย่างอิสระ</b> ตามทัศนะและแนวคิดส่วนตัว รวมทั้งเทคนิคการสร้างสรรค์</p>
+<p style="margin-bottom:0"><b>ตัวอย่าง:</b> 'โลกุตระ' ชลูด นิ่มเสมอ (ไฟเบอร์กลาส) · 'แม่กับลูก' เขียน ยิ้มศิริ (สำริด)</p></div>
+</div>
+<div class="card mt">
+<h3>ประติมากรรมตกแต่งอยู่ตรงไหนของอาคาร</h3>
+<svg class="ill pic w" viewBox="0 0 420 230" aria-label="ตำแหน่งหน้าบัน คันทวย บัวหัวเสา">
+<polygon points="110,96 210,20 310,96" fill="#f6d9a8" stroke="#b8643c" stroke-width="3"/>
+<polygon points="140,88 210,36 280,88" fill="none" stroke="#b8643c" stroke-width="1.5"/>
+<g fill="#b8643c"><circle cx="210" cy="64" r="7"/><circle cx="190" cy="76" r="4"/><circle cx="230" cy="76" r="4"/><circle cx="210" cy="46" r="3"/></g>
+<path d="M90 100L110 92H310L330 100" fill="none" stroke="#7a3f22" stroke-width="5"/>
+<rect x="130" y="128" width="16" height="96" fill="#efe6d8" stroke="#8a6a4a" stroke-width="2"/><rect x="274" y="128" width="16" height="96" fill="#efe6d8" stroke="#8a6a4a" stroke-width="2"/>
+<g fill="#e7a24a" stroke="#8a6a4a" stroke-width="1.5"><path d="M124 128q4-14 14-14q10 0 14 14z"/><path d="M268 128q4-14 14-14q10 0 14 14z"/></g>
+<rect x="120" y="100" width="180" height="14" fill="#7a3f22"/>
+<path d="M130 150q-26-8-30-48" fill="none" stroke="#c9852a" stroke-width="6" stroke-linecap="round"/><path d="M290 150q26-8 30-48" fill="none" stroke="#c9852a" stroke-width="6" stroke-linecap="round"/>
+<g stroke="#5a5f86" stroke-width="1.5"><path d="M250 50L350 30"/><path d="M100 130L40 150"/><path d="M292 118L318 150"/></g>
+<g font-size="15" font-weight="700"><text x="354" y="34">หน้าบัน</text><text x="6" y="160">คันทวย</text><text x="314" y="168">บัวหัวเสา</text></g>
+</svg>
+<p class="cap">ภาพจำลองอาคารไทย: <b>หน้าบัน</b> = จั่วสามเหลี่ยมหน้าอาคาร · <b>คันทวย</b> = ไม้ค้ำใต้ชายคา · <b>บัวหัวเสา</b> = ลายกลีบบัวบนยอดเสา</p>
+</div>
+<div class="tip"><b>ทริคจำ</b> แบบประเพณี = "<b>พุทธ-กษัตริย์-ความเชื่อ</b>" · รูปเคารพ = <b>ไว้กราบไหว้</b> · ตกแต่ง = <b>ติดอยู่กับอาคาร</b> จำ 3 ตำแหน่งว่า "<b>หน้า-คัน-บัว</b>" · ร่วมสมัย = <b>ตะวันตก + อิสระ</b></div>
+</div></section>
+
+<!-- 3 -->
+<section class="band" id="types"><div class="wrap">
+<h2>3. ประเภทของงานประติมากรรม (3 ประเภท)</h2>
+<table class="stack">
+<thead><tr><th>ประเภท</th><th>ลักษณะ</th><th>มองเห็น</th><th>ตัวอย่าง</th></tr></thead>
+<tbody>
+<tr><td><b>นูนต่ำ</b><br><span class="kw">Bas Relief</span></td><td>นูนขึ้นจากพื้นหลัง <b>เพียงเล็กน้อย</b> อาศัยแสงเงาช่วยให้เห็นสูงต่ำ</td><td>ด้านหน้าชัด ด้านข้างไม่ชัด</td><td>รูปบน <b>เหรียญ</b> ต่างๆ</td></tr>
+<tr><td><b>นูนสูง</b><br><span class="kw">High Relief</span></td><td>นูนขึ้นจากพื้นหลัง <b>มากขึ้น</b> แสดงความตื้น-ลึกใกล้เคียงความจริง</td><td>นูนยื่นสูงกว่านูนต่ำ</td><td>ประติมากรรมที่ <b>ฐานอนุสาวรีย์ประชาธิปไตย</b> (ศาสตราจารย์ศิลป์ พีระศรี)</td></tr>
+<tr><td><b>ลอยตัว</b><br><span class="kw">Round Relief</span></td><td>ไม่ติดพื้นหลัง มี <b>ฐาน</b> ให้ตั้งกับพื้นได้</td><td><b>ได้ทุกด้านโดยรอบ</b></td><td><b>อนุสาวรีย์</b>ต่างๆ <b>พระประธานในโบสถ์</b> พระบรมราชานุสาวรีย์สมเด็จพระนเรศวรฯ (พิษณุโลก)</td></tr>
+</tbody></table>
+<div class="tip p"><b>ทริคจำ "โผล่แค่ไหน"</b><br>นูนต่ำ = <b>โผล่นิดเดียว</b> แบบเหรียญ · นูนสูง = <b>โผล่ครึ่งตัว</b> แบบฐานอนุสาวรีย์ · ลอยตัว = <b>ออกมาทั้งตัว เดินดูรอบได้</b> แบบอนุสาวรีย์และพระประธาน</div>
+</div></section>
+
+<!-- 4 -->
+<section class="band alt" id="tech"><div class="wrap">
+<h2>4. ลักษณะ (เทคนิค) ของงานประติมากรรม</h2>
+<div class="tip"><b>ทริคจำ 4 เทคนิคหลัก = "เพิ่ม – ลด – เท – ต่อ"</b><br>ปั้น = <b>เพิ่ม</b> (พอกวัสดุเข้าไป) · แกะสลัก = <b>ลด</b> (สกัดออก) · หล่อ = <b>เท</b> (เทวัสดุเหลวลงแม่พิมพ์) · เชื่อม = <b>ต่อ</b> (ต่อแผ่นโลหะ)</div>
+<div class="g4">
+<div class="card">
+<svg class="ill pic" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="96" rx="52" ry="9" fill="#d9c3a5"/><path d="M50 92q-6-30 14-46q16-14 32 0q20 16 14 46z" fill="#b8643c"/><g stroke="#7b35c9" stroke-width="3" stroke-linecap="round"><path d="M18 56h22M29 45v22"/><path d="M120 50h22M131 39v22"/></g></svg>
+<h3>การปั้น <span class="kw">Modelling</span></h3>
+นำวัสดุที่ <b>อ่อนนิ่ม เปลี่ยนรูปทรงได้</b> เช่น <b>ดินน้ำมัน ดินเหนียว ขี้ผึ้ง</b> มาทำให้เป็นรูปทรงตามต้องการ อาจใช้อุปกรณ์ช่วย<br><i>ตัวอย่าง: 'มาลินี พีระศรี' ศาสตราจารย์ศิลป์ พีระศรี</i></div>
+<div class="card">
+<svg class="ill pic" viewBox="0 0 160 110" aria-hidden="true"><path d="M30 100V40h70v60z" fill="#e3c08f" stroke="#8a6a4a" stroke-width="2"/><path d="M100 40l-24 24 24 18z" fill="var(--bg)" stroke="#8a6a4a" stroke-width="2"/><rect x="104" y="30" width="34" height="9" rx="2" fill="#8a93b8" transform="rotate(-35 104 30)"/><rect x="126" y="6" width="10" height="26" rx="3" fill="#7a5a43" transform="rotate(-35 126 6)"/><g fill="#e3c08f"><rect x="112" y="64" width="6" height="4" transform="rotate(20 112 64)"/><rect x="122" y="76" width="5" height="4"/><rect x="108" y="82" width="4" height="3"/></g><path d="M8 70h16" stroke="#7b35c9" stroke-width="3" stroke-linecap="round"/></svg>
+<h3>การแกะสลัก <span class="kw">Carving</span></h3>
+<b>สกัดเอาส่วนย่อย</b> ของวัสดุที่เนื้อไม่แข็งมากออกจากส่วนรวม เช่น <b>ไม้เนื้ออ่อน ปูนปลาสเตอร์</b> ให้เหลือเฉพาะส่วนที่ต้องการ<br>เครื่องมือ: <b>ค้อน สิ่ว</b></div>
+<div class="card">
+<svg class="ill pic" viewBox="0 0 160 110" aria-hidden="true"><path d="M14 20h40l-6 14H20z" fill="#8a93b8"/><path d="M48 32q10 8 10 22" stroke="#e2860f" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="40" y="56" width="40" height="44" rx="4" fill="#cfd4e6" stroke="#5a5f86" stroke-width="2"/><path d="M52 60h16v36H52z" fill="#e2860f" opacity=".85"/><g fill="#c9852a"><path d="M100 98v-26q0-8 6-8q6 0 6 8v26z"/><path d="M120 98v-26q0-8 6-8q6 0 6 8v26z"/><path d="M140 98v-26q0-8 6-8q6 0 6 8v26z"/></g></svg>
+<h3>การหล่อ <span class="kw">Casting</span></h3>
+ใช้ <b>แม่พิมพ์</b> มี 2 ประเภท: <b>แม่พิมพ์ทุบ</b> และ <b>แม่พิมพ์ชิ้น</b> ได้งาน <b>เหมือนต้นแบบและจำนวนมาก</b> แม่พิมพ์ทำจากปูนปลาสเตอร์ ยาง หรือดินน้ำมัน แล้ว <b>หล่อด้วยวัสดุที่เหลว</b><br><i>ตัวอย่าง: 'เชื่อมั่น' เสาวภา วิเชียรเขตต์</i></div>
+<div class="card">
+<svg class="ill pic" viewBox="0 0 160 110" aria-hidden="true"><path d="M30 96L60 20l14 6-24 70z" fill="#d1632e"/><path d="M84 96l10-72 16 2-8 70z" fill="#e07a3c"/><path d="M60 60h30" stroke="#5a5f86" stroke-width="4"/><g stroke="#ffc233" stroke-width="2.5" stroke-linecap="round"><path d="M75 60l-8-10M75 60l10-10M75 60l-12 2M75 60l12 4M75 60l-4 12"/></g><rect x="110" y="44" width="34" height="8" rx="3" fill="#5a5f86" transform="rotate(30 110 44)"/></svg>
+<h3>การเชื่อม <span class="kw">Welding</span></h3>
+ใช้ <b>แผ่นโลหะ</b> เช่น แผ่นเหล็ก สเตนเลส ทองเหลือง มา <b>ตัดและดัด</b> ตามแบบร่าง แล้ว <b>เชื่อมต่อประกอบ</b> เป็นผลงาน</div>
+</div>
+
+<h3 class="mt">ขั้นตอนการปั้นรูปลอยตัว (4 ขั้น)</h3>
+<ol class="steps">
+<li><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="40" ry="7" fill="#d9c3a5"/><path d="M60 78V14M44 30h32M46 48h28" stroke="#8a6a4a" stroke-width="4" stroke-linecap="round"/><path d="M60 22l-10 10M60 40l10 8" stroke="#a87d55" stroke-width="2"/></svg><b>ทำโครง</b> เพื่อให้ดินเหนียวยึดเกาะเป็นรูปทรงตามต้องการ</li>
+<li><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="40" ry="7" fill="#d9c3a5"/><path d="M60 78V50" stroke="#8a6a4a" stroke-width="4"/><path d="M38 50q-4-34 22-38q26 4 22 38z" fill="#9aa0b5"/></svg><b>พอกวัสดุ</b> ลงบนโครงให้ได้รูปคร่าวๆ ตามต้องการ</li>
+<li><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="40" ry="7" fill="#d9c3a5"/><path d="M42 76q0-18 18-20q18 2 18 20z" fill="#9aa0b5"/><ellipse cx="60" cy="34" rx="16" ry="20" fill="#9aa0b5"/><path d="M84 18l-14 16" stroke="#5a5f86" stroke-width="4" stroke-linecap="round"/></svg><b>ใช้อุปกรณ์ตกแต่ง</b> รูปปั้นให้ได้รูปทรง</li>
+<li><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="40" ry="7" fill="#d9c3a5"/><path d="M40 76q0-18 20-20q20 2 20 20z" fill="#b6bccf"/><ellipse cx="60" cy="34" rx="16" ry="20" fill="#b6bccf"/><g fill="#5a5f86"><circle cx="54" cy="32" r="2"/><circle cx="66" cy="32" r="2"/></g><path d="M55 44q5 3 10 0" stroke="#5a5f86" stroke-width="2" fill="none"/><path d="M44 24q16-14 32 0" stroke="#5a5f86" stroke-width="3" fill="none"/></svg><b>เก็บรายละเอียด</b> ให้ผลงานเสร็จสมบูรณ์</li>
+</ol>
+<div class="tip p"><b>ทริคจำขั้นตอนปั้น "โครง-พอก-แต่ง-เก็บ"</b> เหมือนสร้างบ้าน: ตั้งเสาเข็มก่อน (โครง) แล้วก่ออิฐ (พอก) ฉาบปูน (แต่ง) ทาสี (เก็บรายละเอียด)</div>
+
+<div class="grid mt">
+<div class="card"><h3>ฝึกเลียนแบบการเชื่อมแบบง่ายๆ (3 ขั้น)</h3>
+<ol class="t" style="padding-inline-start:22px"><li>กำหนดแนวเรื่อง สังเกตรูปทรงจากธรรมชาติ แล้ว <b>ร่างภาพแบบด้วยดินสอ</b> ตัดทอนรายละเอียดออก</li><li><b>ตัดกระดาษแข็ง</b> ตามแบบสเก็ตช์ นำมาประกอบด้วย <b>กาวลาเท็กซ์</b></li><li><b>พ่นสี หรือระบายสี</b> ตามจินตนาการ</li></ol></div>
+<div class="card"><h3>การสร้างสรรค์แบบสื่อผสม <span class="kw">Mixed Media</span></h3>
+ใช้ <b>วัสดุมากกว่า 1 ประเภท</b> ในผลงานชิ้นเดียว เช่น กระดาษ ไม้ โลหะ สร้างความผสมผสานกลมกลืนอย่างอิสระ<br><i>ตัวอย่าง: 'กิโมโน 2' วิโชค มุกดามณี · 'สองขุย' มณเฑียร บุญมา ใช้ข้าวสาร กระสอบ ฟางข้าว เขาควาย และม้านั่งไม้</i></div>
+</div>
+</div></section>
+
+<!-- 5 -->
+<section class="band" id="mixed"><div class="wrap">
+<h2>5. ศิลปะสื่อผสม และศิลปะแนวจัดวาง</h2>
+<div class="grid">
+<div class="card"><h3>ศิลปะสื่อผสม <span class="kw">Mixed Media Art</span></h3>ผสมผสานวัสดุต่างๆ ทั้ง <b>2 มิติ และ 3 มิติ</b> อาจใช้สื่อทางเทคโนโลยีร่วมด้วย</div>
+<div class="card"><h3>ศิลปะแนวจัดวาง <span class="kw">Installation Art</span></h3>พัฒนามาจากศิลปะสื่อผสม สร้างสรรค์ผลงานให้ <b>สัมพันธ์กับพื้นที่</b> ผู้ชมเดินเข้าไปอยู่ในงานได้</div>
+</div>
+<div class="card mt">
+<svg class="ill pic w" viewBox="0 0 420 200" aria-label="ศิลปะแนวจัดวางในห้อง">
+<path d="M40 20L120 60V180M120 60H300M300 60L380 20M300 60V180M120 180H300M120 180L40 200M300 180L380 200" fill="none" stroke="#8a93b8" stroke-width="2"/>
+<g fill="#7b35c9"><rect x="150" y="80" width="18" height="18"/><rect x="190" y="80" width="18" height="18"/><rect x="230" y="80" width="18" height="18"/></g>
+<g stroke="#b8643c" stroke-width="4" stroke-linecap="round"><path d="M159 104v58"/><path d="M199 104v58"/><path d="M239 104v58"/></g>
+<g fill="#5a5f86"><ellipse cx="159" cy="168" rx="12" ry="5"/><ellipse cx="199" cy="168" rx="12" ry="5"/><ellipse cx="239" cy="168" rx="12" ry="5"/></g>
+<g fill="#e7a24a"><circle cx="80" cy="186" r="6"/><circle cx="96" cy="190" r="5"/><circle cx="330" cy="188" r="6"/></g>
+<circle cx="350" cy="120" r="9" fill="#5a5f86"/><path d="M350 129v34M350 163l-8 22M350 163l8 22M350 140l-12 12M350 140l12 10" stroke="#5a5f86" stroke-width="4" stroke-linecap="round"/>
+<text x="210" y="40" text-anchor="middle" font-size="14">ผลงานจัดวางทั้งห้อง ผู้ชมเดินเข้าไปชมได้</text>
+</svg>
+</div>
+<h3 class="mt">รูปแบบของศิลปะแนวจัดวาง (5 รูปแบบ)</h3>
+<table class="stack">
+<thead><tr><th>รูปแบบ</th><th>ภาษาอังกฤษ</th><th>ตัวอย่างในหนังสือ</th></tr></thead>
+<tbody>
+<tr><td>1. จากวัสดุเหลือใช้</td><td>Found Object</td><td>'กินเพื่ออยู่หรืออยู่เพื่อกิน' ถนอมจิตร์ ชุ่มวงศ์ (วัสดุที่ทิ้งแล้ว)</td></tr>
+<tr><td>2. จากวัสดุสำเร็จ</td><td>Ready Made</td><td>'ไม้ไผ่' สุโรจนา เศรษฐบุตร</td></tr>
+<tr><td>3. ประติมากรรมสื่อผสม</td><td>Mixed Media Sculpture</td><td>'ฤดูกาลแห่งความทรงจำ'</td></tr>
+<tr><td>4. จากจิตรกรรม ประติมากรรม และอื่นๆ</td><td>Painting, Sculpture and Other Media</td><td>'มั่ง มี ศรี สุข'</td></tr>
+<tr><td>5. จากการใช้สื่อสมัยใหม่</td><td>Computer, Video and Other</td><td>'หนีเสือปะจระเข้' กมล เผ่าสวัสดิ์</td></tr>
+</tbody></table>
+<div class="tip"><b>ทริคจำ 5 รูปแบบ "เหลือ – สำเร็จ – ปั้นผสม – วาดผสม – จอ"</b><br>ของเหลือใช้ · ของสำเร็จรูป · ประติมากรรมสื่อผสม · จิตรกรรม+ประติมากรรม · คอมพิวเตอร์/วิดีโอ</div>
+<div class="tip p"><b>ความต่างที่ออกสอบ</b> Found Object = ของ <b>ที่ทิ้งแล้ว เหลือใช้</b> · Ready Made = ของ <b>สำเร็จรูปที่มีอยู่แล้ว</b> นำมาจัดวางใหม่</div>
+</div></section>
+
+<!-- 6 -->
+<section class="band alt" id="unity"><div class="wrap">
+<h2>6. การสร้างสรรค์งานประติมากรรม: เอกภาพและความกลมกลืน</h2>
+<p>งานประติมากรรม 3 มิติ ทำให้ผู้ชมรับรู้เรื่องราวของผลงาน แม้จะมีความหลากหลายของวัสดุ เทคนิค เนื้อหา และรูปลักษณะ แต่ต้องมี <b>ความเป็นอันหนึ่งอันเดียวกัน</b> ด้วยการจัดระเบียบหรือประสานส่วนต่างๆ</p>
+<div class="grid">
+<div class="card"><h3>เอกภาพ <span class="kw">Unity</span></h3>ส่วนต่างๆ ของผลงาน <b>รวมเป็นหนึ่งเดียว</b> ดูเป็นชิ้นเดียวกัน ไม่แตกกระจาย</div>
+<div class="card"><h3>ความกลมกลืน <span class="kw">Harmony</span></h3>ส่วนต่างๆ <b>เข้ากันได้ดี</b> ไม่ขัดแย้งกัน เช่น เส้นโค้งที่ล้อกัน สีโทนเดียวกัน</div>
+<div class="card"><h3>การสื่อถึงเรื่องราว</h3>ผลงานต้อง <b>สื่อความหมาย</b> หรือเรื่องราวให้ผู้ชมเข้าใจ</div>
+</div>
+<div class="grid mt">
+<div class="card"><h3>'สัมพันธภาพ' ศราวุธ ดวงจำปา</h3><b>เชื่อมโลหะ</b> · ประสานเส้นและรูปทรงของแผ่นเหล็กที่ขนาดต่างกัน เน้น <b>ความกลมกลืนของเส้นโค้ง</b> เงา และลวดลาย แสดงเรื่องราวของสัมพันธภาพแบบนามธรรม</div>
+<div class="card"><h3>'โครงการและสัญลักษณ์ในสภาวการณ์ใหม่' วิโชค มุกดามณี</h3><b>ศิลปะแนวจัดวาง</b> ใช้ไม้ หวาย พลาสติก อะลูมิเนียม และเชือก · พิจารณาถึงพื้นที่ว่างในห้อง วางโครงร่างแล้วใส่วัสดุ เน้นเรื่องราวของวัตถุและสีสันในโลกสมัยใหม่</div>
+</div>
+</div></section>
+
+<!-- 7 -->
+<section class="band" id="design"><div class="wrap">
+<h2>7. การออกแบบ (Design)</h2>
+<p><b>ความหมาย:</b> การออกแบบ คือ การสร้างสรรค์สิ่งใหม่ หรือปรับปรุงของเดิมให้ดีขึ้น โดย <b>การคิดวางแผน รวบรวมองค์ประกอบทั้งหลายเข้าด้วยกันอย่างเป็นระบบ</b> ให้มีประสิทธิภาพทั้ง <b>ประโยชน์ใช้สอย</b> และ <b>ความงาม</b></p>
+<div class="grid">
+<div class="card"><h3>จุดมุ่งหมาย 1: เพื่อประโยชน์</h3>ใช้สอยและติดต่อสื่อสาร เช่น ที่อยู่อาศัย เครื่องนุ่งห่ม ยานพาหนะ เครื่องมือเครื่องใช้ งานโฆษณา โปสเตอร์ หนังสือ</div>
+<div class="card"><h3>จุดมุ่งหมาย 2: เพื่อความงาม</h3>ทำให้ผู้พบเห็นเกิดความสุข เพลิดเพลิน เช่น จิตรกรรม ประติมากรรม</div>
+<div class="card"><h3>ทั้งสองอย่าง</h3>บางงานต้องทั้งใช้ได้และสวย เช่น <b>การออกแบบอาคาร งานตกแต่งภายใน งานจัดสวน</b></div>
+</div>
+<div class="tip"><b>ทริคจำ</b> การออกแบบที่ดี = "<b>ใช้ดี + ดูดี</b>" (ประโยชน์ + ความงาม)</div>
+
+<h3 class="mt">การออกแบบรูปภาพ: หลัก 3 ข้อ</h3>
+<ol class="steps flow">
+<li><b>เรื่องและแนวความคิด</b> ที่มาของความคิด อาจได้จากสิ่งแวดล้อมทางธรรมชาติ หรือจินตนาการ ขึ้นกับหัวข้อที่กำหนด</li>
+<li><b>ทัศนธาตุและเทคนิควิธีการ</b> ใช้ <b>จุด เส้น รูปร่าง รูปทรง สี น้ำหนัก พื้นผิว</b> และเทคนิคต่างๆ</li>
+<li><b>องค์ประกอบศิลป์</b> นำหลักองค์ประกอบมาใช้ ให้งานมีความงาม มีคุณค่า และสัมฤทธิ์ผลต่อผู้ชม</li>
+</ol>
+<div class="tip p"><b>ทริคจำ "เรื่อง – ธาตุ – องค์"</b> คิดเรื่องก่อน เลือกทัศนธาตุ แล้วจัดองค์ประกอบ</div>
+
+<h3 class="mt">แรงบันดาลใจจากธรรมชาติ</h3>
+<div class="card">
+<svg class="ill pic w" viewBox="0 0 420 150" aria-label="ตัดทอนดอกบัวเป็นสัญลักษณ์">
+<g transform="translate(70 75)"><path d="M0 50q-40-20-30-60q10-20 30-36q20 16 30 36q10 40-30 60z" fill="#f7c6d6" stroke="#d27a9a" stroke-width="2"/><path d="M0 50q-14-30 0-80q14 50 0 80z" fill="#fbe2ea" stroke="#d27a9a" stroke-width="1.5"/><path d="M0 50v24" stroke="#5f9e5f" stroke-width="5"/></g>
+<path d="M140 75h60" stroke="#8a93b8" stroke-width="3" marker-end="url(#mk)"/>
+<defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a93b8"/></marker></defs>
+<text x="170" y="64" text-anchor="middle" font-size="13">ตัดทอน</text>
+<rect x="230" y="22" width="110" height="110" rx="16" fill="#3d2d8f"/>
+<path d="M285 112q-34-18-26-52q8-18 26-32q18 14 26 32q8 34-26 52z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M285 112q-10-30 0-70" fill="none" stroke="#fff" stroke-width="5"/>
+</svg>
+<p class="cap">ดอกตูมจริงมีรายละเอียดมาก นักออกแบบ <b>ตัดทอนรายละเอียด</b> เหลือเส้นสำคัญ จึงจำง่ายและพิมพ์ได้ทุกขนาด (ภาพนี้เป็นตัวอย่างวิธีคิด ไม่ใช่ตราจริง)</p>
+</div>
+<p><b>ตัวอย่างในหนังสือ:</b> ตราธนาคารกรุงเทพ ได้แรงบันดาลใจจาก <b>ดอกบัว</b> · ตราธนาคารไทยพาณิชย์ ได้แรงบันดาลใจจาก <b>ใบโพธิ์</b></p>
+
+<h3 class="mt">ประโยชน์ของการออกแบบ (4 ข้อ)</h3>
+<ol class="t" style="padding-inline-start:22px">
+<li>ช่วย <b>สื่อสารความคิด</b> นำแนวคิดที่เป็นนามธรรมมาเสนอเป็นรูปธรรม</li>
+<li>ทำให้ <b>มองเห็นภาพรวม</b> ของชิ้นงานร่วมกัน ระหว่างนักออกแบบกับบุคคลอื่นที่เกี่ยวข้อง</li>
+<li>ช่วย <b>แก้ไขปัญหา</b> และได้ผลงานใหม่ที่ตอบสนองการใช้งานได้ดีขึ้น</li>
+<li>ช่วยให้ <b>กำหนดวิธีการทำงาน</b> การคัดเลือกวัสดุ และการสร้างชิ้นงานได้อย่างสะดวก รวดเร็ว</li>
+</ol>
+<div class="tip"><b>ทริคจำ "สื่อ – เห็น – แก้ – เร็ว"</b></div>
+</div></section>
+
+<!-- 8 -->
+<section class="band alt" id="logo"><div class="wrap">
+<h2>8. การออกแบบภาพสัญลักษณ์และโลโก้</h2>
+<p><b>สัญลักษณ์</b> คือ การออกแบบเพื่อสื่อความหมาย อาจเป็นเครื่องหมายที่ทำให้ผู้พบเห็น <b>เข้าใจร่วมกันได้โดยไม่ต้องมีตัวอักษรกำกับ</b> เช่น ป้ายจราจร ป้ายหน้าห้องน้ำ</p>
+<div class="grid">
+<div class="card"><svg class="ill pic" viewBox="0 0 220 100" aria-hidden="true"><circle cx="55" cy="50" r="40" fill="#d63a3a"/><rect x="25" y="42" width="60" height="16" rx="3" fill="#fff"/><rect x="120" y="10" width="90" height="80" rx="8" fill="#2f5fb3"/><g fill="#fff"><circle cx="145" cy="26" r="6"/><path d="M137 36h16v26h-4v20h-8V62h-4z"/><circle cx="185" cy="26" r="6"/><path d="M185 34l12 32h-6v16h-12V66h-6z"/></g><path d="M165 20v62" stroke="#fff" stroke-width="2"/></svg><p class="cap">ป้ายห้ามเข้า · ป้ายห้องน้ำชาย-หญิง เข้าใจได้ทันทีไม่ต้องอ่าน</p></div>
+</div>
+<h3 class="mt">โลโก้มี 3 ประเภท</h3>
+<div class="grid">
+<div class="card"><svg class="ill pic" viewBox="0 0 160 100" aria-hidden="true"><circle cx="66" cy="40" r="24" fill="#7b35c9" opacity=".85"/><circle cx="94" cy="40" r="24" fill="#e7a24a" opacity=".85"/><circle cx="80" cy="64" r="24" fill="#2e9e5b" opacity=".85"/></svg>
+<h3>1. Symbols</h3>โลโก้ที่ใช้ <b>ภาพกราฟิกอย่างเดียว</b><br><i>ตัวอย่างในหนังสือ: โลโก้อินสตาแกรม (Instagram) ซึ่งเป็นรูปกล้องโดยไม่มีตัวอักษร</i></div>
+<div class="card"><svg class="ill pic" viewBox="0 0 160 100" aria-hidden="true"><g font-family="Mitr,sans-serif" font-size="34" font-weight="600"><text x="14" y="62" style="fill:#d63a3a">A</text><text x="40" y="62" style="fill:#2f5fb3">r</text><text x="56" y="62" style="fill:#e7a24a">t</text><text x="72" y="62" style="fill:#2e9e5b">K</text><text x="96" y="62" style="fill:#7b35c9">i</text><text x="106" y="62" style="fill:#d63a3a">d</text><text x="128" y="62" style="fill:#2f5fb3">s</text></g></svg>
+<h3>2. Word Mark</h3>โลโก้ที่ใช้ <b>ตัวอักษรอย่างเดียว</b><br><i>ตัวอย่างในหนังสือ: โลโก้กูเกิล (Google), KidsArts</i></div>
+<div class="card"><svg class="ill pic" viewBox="0 0 160 100" aria-hidden="true"><circle cx="40" cy="50" r="28" fill="#b8643c"/><path d="M24 48h32q-2 14-16 14t-16-14z" fill="#fff"/><path d="M30 40q4-8 0-14M40 40q4-8 0-14M50 40q4-8 0-14" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="78" y="48" font-family="Mitr,sans-serif" font-size="18" font-weight="600" fill="currentColor">ร้านอิ่ม</text><text x="78" y="68" font-size="11">NOODLE BAR</text></svg>
+<h3>3. Combination Mark</h3><b>ภาพกราฟิก + ตัวอักษร</b> ผสมกัน<br><i>ตัวอย่างในหนังสือ: โลโก้ร้านค้า ร้านอาหาร</i></div>
+</div>
+<p class="cap" style="text-align:start">ภาพโลโก้ในหน้านี้วาดขึ้นใหม่เพื่อเป็นตัวอย่าง ไม่ใช่โลโก้จริง</p>
+<div class="tip p"><b>ทริคจำ "ภาพล้วน – ตัวล้วน – ภาพ+ตัว"</b> Symbols = ภาพล้วน · Word Mark = ตัว (Word = คำ) ล้วน · Combination = ผสม (Combine = รวมกัน)</div>
+</div></section>
+
+<!-- 9 -->
+<section class="band" id="graphic"><div class="wrap">
+<h2>9. การออกแบบกราฟิก (Graphic Design)</h2>
+<p>คำว่า <b>กราฟิก</b> มาจากภาษากรีก <b>Graphikos</b> แปลว่า "การวาดเขียน" หรือ <b>Graphein</b> แปลว่า "การเขียน" · กราฟิกคือ <b>รูปแบบการสื่อสารผ่านทางสัญลักษณ์</b> ระหว่างผู้ส่งสารกับผู้รับสาร เช่น โลโก้ โฆษณา เว็บไซต์ โปสเตอร์ ปกหนังสือ บรรจุภัณฑ์</p>
+<h3 class="mt">ขั้นตอนการออกแบบงานกราฟิก (5 ขั้น)</h3>
+<ol class="steps flow">
+<li><b>จัดหมวดหมู่จินตนาการ</b> ผู้ออกแบบมีหลายความคิด ต้องจัดระเบียบความคิดก่อน</li>
+<li><b>ร่างภาพ (Sketch Design)</b> ถ่ายทอดความคิดออกมาเป็นรูปธรรมอย่างคร่าวๆ</li>
+<li><b>ตัดสินใจเลือกรูปแบบ</b> คัดจากภาพร่างให้เหลือแบบเดียว</li>
+<li><b>พัฒนาการออกแบบ</b> ปรับปรุงรูปแบบที่เลือกแล้ว</li>
+<li><b>สร้างภาพตัวต้นฉบับ</b> ที่สมบูรณ์ พร้อมนำไปใช้ เช่น พิมพ์ ถ่าย</li>
+</ol>
+<div class="tip"><b>ทริคจำ 5 ขั้น "จัด – ร่าง – เลือก – พัฒนา – ต้นฉบับ"</b> คิดให้เป็นระเบียบ → วาดหลายแบบ → เลือก 1 → ทำให้ดีขึ้น → ทำฉบับจริง</div>
+
+<h3 class="mt">กราฟิกในงานหนังสือ</h3>
+<div class="grid">
+<div class="card"><svg class="ill pic" viewBox="0 0 140 180" aria-hidden="true"><rect x="20" y="8" width="100" height="164" rx="4" fill="#1E2761"/><rect x="30" y="20" width="80" height="22" rx="2" fill="#e7a24a"/><rect x="30" y="52" width="80" height="80" rx="4" fill="#7b9fe0"/><circle cx="70" cy="86" r="18" fill="#ffd06b"/><rect x="20" y="140" width="100" height="10" fill="#d63a3a"/><circle cx="100" cy="160" r="7" fill="#fff"/></svg>
+<h3>ปกหนังสือ</h3>เป็น <b>ส่วนแรกที่ดึงดูดความสนใจ</b> ต้องออกแบบให้สวยงามน่าสนใจ ตัวอักษรหัวเรื่องเห็นชัด มีตัวอักษร ภาพ โลโก้ แถบสี จัดวางตามหลักองค์ประกอบ</div>
+<div class="card"><svg class="ill pic" viewBox="0 0 140 180" aria-hidden="true"><rect x="20" y="8" width="100" height="164" rx="4" fill="#fff" stroke="#8a93b8" stroke-width="2"/><rect x="30" y="20" width="70" height="12" rx="2" fill="#1E2761"/><rect x="30" y="40" width="44" height="7" rx="2" fill="#7b35c9"/><g fill="#c9cfe3"><rect x="30" y="54" width="80" height="4"/><rect x="30" y="62" width="80" height="4"/><rect x="30" y="70" width="60" height="4"/></g><rect x="30" y="82" width="80" height="54" rx="3" fill="#9fc7ee"/><path d="M34 132l22-26 16 18 12-12 22 20z" fill="#5f9e5f"/><g fill="#c9cfe3"><rect x="30" y="144" width="80" height="4"/><rect x="30" y="152" width="70" height="4"/></g></svg>
+<h3>หน้าหนังสือ (2 ส่วน)</h3><b>1. ตัวอักษร</b> หัวข้อหลักใหญ่และเด่นกว่าหัวข้อย่อย<br><b>2. ภาพประกอบ</b> ชัดเจน สวยงาม อาจเป็นภาพถ่ายหรือภาพวาด ทำให้น่าสนใจและเนื้อหาสมบูรณ์ขึ้น</div>
+</div>
+
+<h3 class="mt">กราฟิกในงานโฆษณา</h3>
+<p>การออกแบบกราฟิกในงานโฆษณาเป็น <b>การสื่อสารระหว่างผู้ผลิตกับผู้บริโภค</b></p>
+<div class="grid">
+<div class="card"><h3>โปสเตอร์ภาพยนตร์</h3>ต้อง <b>สะดุดตา ดึงดูดความสนใจ</b> บอกเนื้อหาของภาพยนตร์ และ <b>ชักชวนให้คนอยากดู</b></div>
+<div class="card"><svg class="ill pic" viewBox="0 0 160 120" aria-hidden="true"><rect x="10" y="6" width="140" height="108" rx="8" fill="#9fd3f2"/><circle cx="112" cy="70" r="26" fill="#ffb02e"/><path d="M112 44v52M86 70h52M94 52l36 36M130 52l-36 36" stroke="#ffd98a" stroke-width="2"/><rect x="44" y="30" width="34" height="74" rx="10" fill="#ff8c1a"/><rect x="52" y="20" width="18" height="12" rx="3" fill="#2e9e5b"/><rect x="48" y="54" width="26" height="22" rx="4" fill="#fff"/><g fill="#fff" opacity=".8"><circle cx="34" cy="40" r="4"/><circle cx="90" cy="30" r="3"/><circle cx="30" cy="90" r="3"/></g></svg>
+<h3>โปสเตอร์สินค้า: สิ่งที่ควรมี</h3>
+<ul class="t"><li>รูปภาพที่ <b>สื่อถึงคุณสมบัติ</b> ของสินค้า</li><li><b>เข้าถึงกลุ่มเป้าหมาย</b></li><li><b>เน้นจุดเด่น</b> ของสินค้า</li><li><b>สีสันสะดุดตา แต่ไม่เกินความจริง</b></li><li>มี <b>เอกลักษณ์เฉพาะตัว</b></li><li>สินค้าสัมพันธ์กับเหตุการณ์หรือองค์ประกอบในภาพ เช่น ภาพส้มกับน้ำส้มกระเซ็น</li></ul></div>
+</div>
+<div class="grid mt">
+<div class="card"><h3>ตัวหนังสือในงานศิลปะ</h3>ตัวหนังสือเป็นองค์ประกอบที่ช่วย <b>สื่อความหมาย</b> ในงานศิลปะ ปัจจุบันตัวหนังสือถูกนำมาใช้ในงานศิลปะมากขึ้น เช่น ป้ายไฟนีออนเป็นข้อความรูปเกลียว 'Window or Wall Sign' ของ Bruce Nauman และภาพพิมพ์ตัวอักษร 'Millenovecentosettanta' ของ Alighiero Boetti</div>
+<div class="card"><h3>อาชีพ: นักออกแบบกราฟิก (Graphic Designer)</h3>หรือ <b>นักออกแบบนิเทศศิลป์</b> ใช้ทักษะความคิดสร้างสรรค์ ถ่ายทอดความคิดผ่าน <b>ภาพและตัวอักษร</b> ให้สื่อสารตรงกลุ่มเป้าหมาย เช่น โฆษณา บรรจุภัณฑ์ สื่อสิ่งพิมพ์</div>
+<div class="card"><h3>รักษ์โลก</h3>โฆษณาสินค้าผ่าน <b>โซเชียลมีเดีย</b> แทนโปสเตอร์กระดาษ ช่วย <b>ลดการใช้กระดาษและการพิมพ์</b> จึงช่วยรักษาสิ่งแวดล้อม</div>
+</div>
+</div></section>
+
+<!-- 10 -->
+<section class="band alt" id="practice"><div class="wrap">
+<h2>10. แบบฝึกหัดเตรียมสอบ</h2>
+<p>3 ระดับ ระดับละ 20 ข้อ เขียนคำตอบในกระดาษก่อน แล้วกด "ดูเฉลย" ทีละข้อ</p>
+<div class="lv" role="group" aria-label="ระดับ">
+<button data-lv="0" aria-pressed="true">ง่าย (20)</button>
+<button data-lv="1" aria-pressed="false">กลาง (20)</button>
+<button data-lv="2" aria-pressed="false">ยาก (20)</button>
+<button id="allAns" aria-pressed="false">เปิดเฉลยทั้งหมด</button>
+</div>
+<p id="lvNote" style="font-size:15px;color:var(--mute)"></p>
+<ol class="ex" id="exList"></ol>
+</div></section>
+
+<footer>สรุปจากหนังสือเรียนศิลปะ ม.1 หน่วยงานประติมากรรม สื่อผสม และการออกแบบรูปภาพ สัญลักษณ์ งานกราฟิก</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- relief viewer ---------- */
+const R={
+low:{t:'<b>นูนต่ำ (Bas Relief)</b> นูนจากพื้นหลังนิดเดียว มองด้านหน้าเห็นชัด แต่ <b>มองด้านข้างแทบไม่เห็นความนูน</b> ต้องอาศัยแสงเงาช่วย · ตัวอย่าง: รูปบนเหรียญ',d:5,free:false},
+high:{t:'<b>นูนสูง (High Relief)</b> นูนออกมาจากพื้นหลัง <b>มากขึ้น</b> มองด้านข้างเห็นตื้น-ลึกชัด แต่ด้านหลังยังติดพื้น · ตัวอย่าง: ประติมากรรมที่ฐานอนุสาวรีย์ประชาธิปไตย',d:26,free:false},
+round:{t:'<b>ลอยตัว (Round Relief)</b> <b>ไม่มีพื้นหลัง</b> มีฐานตั้งพื้น เดินดูได้ <b>รอบทุกด้าน</b> · ตัวอย่าง: อนุสาวรีย์ พระประธานในโบสถ์',d:44,free:true}};
+const fig='<circle cx="80" cy="54" r="17"/><path d="M58 150V92q0-20 22-20q22 0 22 20v58z"/>';
+function drawR(k){const r=R[k];$('#rinfo').innerHTML=r.t;
+document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
+const slab=r.free?'':'<rect x="18" y="20" width="124" height="140" rx="6" fill="#e6dccd" stroke="#b9a587" stroke-width="2"/>';
+const shade=k==='low'?'.55':k==='high'?'.85':'1';
+$('#vFront').innerHTML=slab+(r.free?'<rect x="44" y="150" width="72" height="16" rx="3" fill="#8a6a4a"/>':'')+`<g fill="#b8643c" opacity="${shade}">${fig}</g>`;
+const wallX=40, w=r.d;
+let side='';
+if(!r.free) side+=`<rect x="${wallX-14}" y="20" width="14" height="140" fill="#e6dccd" stroke="#b9a587" stroke-width="2"/>`;
+const x0=r.free?58:wallX;
+side+=`<g fill="#b8643c"><ellipse cx="${x0+w/2}" cy="54" rx="${Math.max(w/2,2.5)}" ry="17"/><rect x="${x0}" y="74" width="${w}" height="76" rx="${Math.min(w/2,10)}"/></g>`;
+if(r.free) side+='<rect x="44" y="150" width="72" height="16" rx="3" fill="#8a6a4a"/>';
+side+=`<path d="M${x0} 172h${w}" stroke="#7b35c9" stroke-width="3"/><text x="${x0+w/2}" y="186" text-anchor="middle" font-size="12">ความหนา</text>`;
+$('#vSide').innerHTML=side}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>drawR(b.dataset.r)));
+drawR('low');
+/* ---------- practice ---------- */
+const EX=[
+[
+["ประติมากรรมเป็นงานกี่มิติ มีอะไรบ้าง","3 มิติ คือ ความกว้าง ความยาว และความหนา"],
+["ประติมากรรม ภาษาอังกฤษคือคำว่าอะไร","Sculpture"],
+["ประติมากรรมที่มองเห็นได้รอบทุกด้าน เรียกว่าประเภทใด","ลอยตัว (Round Relief)"],
+["รูปบนเหรียญจัดเป็นประติมากรรมประเภทใด","นูนต่ำ (Bas Relief)"],
+["ประติมากรรมที่ฐานอนุสาวรีย์ประชาธิปไตยเป็นประเภทใด","นูนสูง (High Relief)"],
+["การปั้น ภาษาอังกฤษคือคำว่าอะไร","Modelling"],
+["การแกะสลัก ภาษาอังกฤษคือคำว่าอะไร","Carving"],
+["การหล่อ ภาษาอังกฤษคือคำว่าอะไร","Casting"],
+["การเชื่อม ภาษาอังกฤษคือคำว่าอะไร","Welding"],
+["ยกตัวอย่างวัสดุที่ใช้ปั้น 3 อย่าง","ดินน้ำมัน ดินเหนียว ขี้ผึ้ง"],
+["เครื่องมือที่ใช้แกะสลักมีอะไรบ้าง","ค้อน สิ่ว"],
+["แม่พิมพ์ในงานหล่อมีกี่ประเภท อะไรบ้าง","2 ประเภท คือ แม่พิมพ์ทุบ และแม่พิมพ์ชิ้น"],
+["วิวัฒนาการของประติมากรรมไทยมีกี่แนวทาง อะไรบ้าง","2 แนวทาง คือ แบบประเพณี และแบบร่วมสมัย"],
+["พระพุทธรูปจัดเป็นประติมากรรมไทยแบบประเพณีประเภทใด","ประติมากรรมรูปเคารพ"],
+["ลายหน้าบัน คันทวย บัวหัวเสา จัดเป็นประติมากรรมประเภทใด","ประติมากรรมตกแต่ง (ตกแต่งสถาปัตยกรรม)"],
+["Installation Art ภาษาไทยเรียกว่าอะไร","ศิลปะแนวจัดวาง"],
+["Mixed Media Art ภาษาไทยเรียกว่าอะไร","ศิลปะสื่อผสม"],
+["โลโก้กูเกิล (Google) เป็นโลโก้ประเภทใด","Word Mark (ใช้ตัวอักษร)"],
+["โลโก้ที่ใช้ภาพกราฟิกอย่างเดียว เรียกว่าประเภทใด","Symbols"],
+["จุดมุ่งหมายของการออกแบบมี 2 ข้อ อะไรบ้าง","เพื่อประโยชน์ใช้สอย และเพื่อความงาม"]
+],[
+["อธิบายความแตกต่างของประติมากรรมนูนต่ำ นูนสูง และลอยตัว","นูนต่ำ: นูนจากพื้นหลังเล็กน้อย เห็นด้านหน้าชัด ด้านข้างไม่ชัด · นูนสูง: นูนจากพื้นหลังมากขึ้น ตื้น-ลึกใกล้ความจริง · ลอยตัว: ไม่มีพื้นหลัง มีฐาน มองเห็นได้รอบด้าน"],
+["การปั้นกับการแกะสลักต่างกันอย่างไร","การปั้นเป็นการ <b>เพิ่ม</b> พอกวัสดุอ่อนนิ่มให้เป็นรูปทรง · การแกะสลักเป็นการ <b>ลด</b> สกัดส่วนที่ไม่ต้องการออก ให้เหลือส่วนที่ต้องการ"],
+["ถ้าต้องการผลงานที่เหมือนต้นแบบหลายชิ้น ควรใช้เทคนิคใด เพราะอะไร","การหล่อ เพราะใช้แม่พิมพ์ ได้งานที่มีลักษณะเหมือนต้นแบบและจำนวนมาก"],
+["เรียงขั้นตอนการปั้นรูปลอยตัว 4 ขั้น","1) ทำโครง 2) พอกวัสดุลงบนโครง 3) ใช้อุปกรณ์ตกแต่งรูปปั้น 4) เก็บรายละเอียดให้เสร็จสมบูรณ์"],
+["ทำไมต้องทำโครงก่อนปั้นรูปลอยตัว","เพื่อช่วยให้วัสดุ เช่น ดินเหนียว ยึดเกาะเป็นรูปทรงตามต้องการ ไม่ยุบหรือพังลง"],
+["ประติมากรรมไทยแบบประเพณีมีเนื้อหาเกี่ยวกับเรื่องใด","พระพุทธศาสนา พระมหากษัตริย์ และเรื่องราวจากคติความเชื่อของไทย"],
+["ประติมากรรมไทยร่วมสมัยต่างจากแบบประเพณีอย่างไร","ได้รับอิทธิพลจากอารยธรรมตะวันตก มีแนวคิดใหม่ แสดงออกอย่างอิสระตามทัศนะและแนวคิดส่วนตัว รวมทั้งเทคนิคใหม่ๆ"],
+["ยกตัวอย่างประติมากรรมรูปเคารพ 3 อย่าง และวัสดุที่ใช้","พระพุทธรูป ทวารบาล พญานาค กินรี · ใช้ไม้แกะสลัก ปูนปั้น ดินเผา ทองสำริด"],
+["ศิลปะแนวจัดวางคืออะไร ต่างจากศิลปะสื่อผสมอย่างไร","ศิลปะแนวจัดวางพัฒนามาจากศิลปะสื่อผสม เน้นสร้างผลงานให้สัมพันธ์กับพื้นที่ · ศิลปะสื่อผสมเน้นการผสมวัสดุหลายชนิดทั้ง 2 และ 3 มิติในผลงาน"],
+["Found Object กับ Ready Made ต่างกันอย่างไร","Found Object ใช้วัสดุเหลือใช้ที่ทิ้งแล้ว · Ready Made ใช้วัสดุสำเร็จรูปที่มีอยู่แล้วมาจัดวาง"],
+["ผลงาน 'สองขุย' ของมณเฑียร บุญมา ใช้เทคนิคใด และใช้วัสดุอะไรบ้าง","สื่อผสม ใช้ข้าวสาร กระสอบ ฟางข้าว เขาควาย และม้านั่งไม้"],
+["การออกแบบหมายถึงอะไร","การสร้างสรรค์สิ่งใหม่หรือปรับปรุงของเดิมให้ดีขึ้น โดยการคิดวางแผนรวบรวมองค์ประกอบทั้งหลายอย่างเป็นระบบ ให้มีทั้งประโยชน์ใช้สอยและความงาม"],
+["ยกตัวอย่างงานออกแบบที่ต้องมีทั้งประโยชน์และความงาม 3 อย่าง","การออกแบบอาคาร งานตกแต่งภายใน งานจัดสวน"],
+["หลักการออกแบบรูปภาพมี 3 ข้อ อะไรบ้าง","1) เรื่องและแนวความคิด 2) ทัศนธาตุและเทคนิควิธีการ 3) องค์ประกอบศิลป์"],
+["ทัศนธาตุที่ใช้ในการออกแบบมีอะไรบ้าง","จุด เส้น รูปร่าง รูปทรง สี น้ำหนัก พื้นผิว"],
+["สัญลักษณ์คืออะไร ยกตัวอย่าง 2 อย่าง","เครื่องหมายที่ทำให้ผู้พบเห็นเข้าใจร่วมกันได้โดยไม่ต้องมีตัวอักษรกำกับ เช่น ป้ายจราจร ป้ายหน้าห้องน้ำ"],
+["Combination Mark คืออะไร","โลโก้ที่ผสมกันระหว่างภาพกราฟิกกับตัวอักษร เช่น โลโก้ร้านอาหารที่มีรูปและชื่อร้าน"],
+["ขั้นตอนการออกแบบงานกราฟิกมี 5 ขั้น อะไรบ้าง","1) จัดหมวดหมู่จินตนาการ 2) ร่างภาพ (Sketch Design) 3) ตัดสินใจเลือกรูปแบบ 4) พัฒนาการออกแบบ 5) สร้างภาพตัวต้นฉบับ"],
+["หน้าหนังสือประกอบด้วย 2 ส่วนสำคัญ อะไรบ้าง","ส่วนที่เป็นตัวอักษร (หัวข้อหลักเด่นกว่าหัวข้อย่อย) และส่วนที่เป็นภาพประกอบ"],
+["คำว่า กราฟิก มาจากภาษาใด แปลว่าอะไร","ภาษากรีก Graphikos แปลว่า การวาดเขียน หรือ Graphein แปลว่า การเขียน"]
+],[
+["ตราธนาคารกรุงเทพ และตราธนาคารไทยพาณิชย์ ได้แรงบันดาลใจจากอะไร นักออกแบบทำอย่างไรกับสิ่งนั้น","กรุงเทพ: ดอกบัว · ไทยพาณิชย์: ใบโพธิ์ · นักออกแบบนำรูปทรงจากธรรมชาติมาตัดทอนรายละเอียดให้เรียบง่าย จำง่าย แต่ยังสื่อความหมายได้"],
+["ต้องการทำพระพุทธรูปองค์เล็ก 100 องค์ที่เหมือนกันทุกองค์ ควรใช้เทคนิคใด อธิบายขั้นตอนคร่าวๆ","การหล่อ: ปั้นหรือแกะต้นแบบ → ทำแม่พิมพ์ (ปูนปลาสเตอร์ ยาง ดินน้ำมัน) → เทวัสดุเหลวลงแม่พิมพ์ → ได้งานเหมือนต้นแบบหลายชิ้น"],
+["มีไม้เนื้ออ่อนและสิ่ว ควรสร้างงานด้วยเทคนิคใด เป็นการเพิ่มหรือลดวัสดุ","การแกะสลัก เป็นการลดวัสดุ คือสกัดส่วนที่ไม่ต้องการออก เหลือเฉพาะส่วนที่ต้องการ"],
+["จัดประเภท: (ก) ป้ายห้องน้ำชาย-หญิง (ข) โลโก้อินสตาแกรม (ค) โลโก้ร้านไก่ทอดที่มีรูปไก่และชื่อร้าน","(ก) สัญลักษณ์ (ข) Symbols (ค) Combination Mark"],
+["โปสเตอร์สินค้าที่ดีควรมีอะไรบ้าง (บอกอย่างน้อย 5 ข้อ)","รูปภาพสื่อคุณสมบัติสินค้า · เข้าถึงกลุ่มเป้าหมาย · เน้นจุดเด่นสินค้า · สีสันสะดุดตาแต่ไม่เกินจริง · มีเอกลักษณ์เฉพาะตัว · สินค้าสัมพันธ์กับเหตุการณ์หรือองค์ประกอบในภาพ"],
+["โปสเตอร์ภาพยนตร์ต้องทำหน้าที่อะไรบ้าง","สะดุดตา ดึงดูดความสนใจ บอกเนื้อหาของภาพยนตร์ และชักชวนให้ผู้ชมอยากไปดู"],
+["บอกประโยชน์ของการออกแบบ 4 ข้อ","1) สื่อสารความคิด นำนามธรรมมาเป็นรูปธรรม 2) มองเห็นภาพรวมของงานร่วมกัน 3) แก้ไขปัญหาและได้ผลงานใหม่ที่ใช้งานได้ดี 4) กำหนดวิธีทำงาน เลือกวัสดุ และสร้างงานได้สะดวกรวดเร็ว"],
+["เอกภาพ (Unity) กับความกลมกลืน (Harmony) ในงานประติมากรรมต่างกันอย่างไร","เอกภาพ = ทุกส่วนรวมเป็นหนึ่งเดียว ดูเป็นชิ้นเดียวกัน · ความกลมกลืน = แต่ละส่วนเข้ากันได้ดี ไม่ขัดแย้งกัน เช่น เส้นโค้งล้อกัน"],
+["ผลงาน 'สัมพันธภาพ' ของศราวุธ ดวงจำปา ใช้เทคนิคใด และเน้นอะไร","การเชื่อมโลหะ (แผ่นเหล็ก) เน้นความกลมกลืนของเส้นโค้ง รูปทรงที่ต่างขนาด เงาและลวดลาย"],
+["อธิบายการฝึกเลียนแบบงานเชื่อมด้วยกระดาษแข็ง 3 ขั้นตอน","1) กำหนดแนวเรื่อง สังเกตรูปทรงธรรมชาติ ร่างแบบด้วยดินสอ ตัดทอนรายละเอียด 2) ตัดกระดาษแข็งตามแบบ ประกอบด้วยกาวลาเท็กซ์ 3) พ่นสีหรือระบายสีตามจินตนาการ"],
+["ทำไมปกหนังสือต้องออกแบบให้ดึงดูด และควรมีองค์ประกอบอะไร","เพราะเป็นส่วนแรกที่ผู้อ่านเห็น ทำให้อยากหยิบอ่าน · ควรมีตัวอักษรหัวเรื่องที่ชัด ภาพ โลโก้ แถบสี จัดวางตามหลักองค์ประกอบ"],
+["การโฆษณาผ่านโซเชียลมีเดียช่วยรักษาสิ่งแวดล้อมอย่างไร","ลดการใช้กระดาษและการพิมพ์โปสเตอร์ จึงลดขยะและการใช้ทรัพยากร"],
+["นักออกแบบกราฟิกทำงานอะไร ต้องมีทักษะอะไร","ออกแบบสื่อ เช่น โฆษณา บรรจุภัณฑ์ สื่อสิ่งพิมพ์ ต้องมีความคิดสร้างสรรค์ และถ่ายทอดความคิดผ่านภาพและตัวอักษรให้ตรงกลุ่มเป้าหมาย"],
+["บอกรูปแบบของศิลปะแนวจัดวางทั้ง 5 รูปแบบ","1) วัสดุเหลือใช้ (Found Object) 2) วัสดุสำเร็จ (Ready Made) 3) ประติมากรรมสื่อผสม (Mixed Media Sculpture) 4) จิตรกรรม ประติมากรรม และอื่นๆ 5) สื่อสมัยใหม่ (Computer, Video and Other)"],
+["เปรียบเทียบประติมากรรมรูปเคารพกับประติมากรรมตกแต่ง ด้านจุดประสงค์และตำแหน่ง","รูปเคารพ: สร้างเพื่อกราบไหว้บูชา ตั้งเป็นองค์ เช่น พระพุทธรูป · ตกแต่ง: สร้างเพื่อความงามของอาคาร อยู่บนสถาปัตยกรรม เช่น หน้าบัน คันทวย บัวหัวเสา"],
+["ทำไมประติมากรรมนูนต่ำต้องอาศัยแสงเงา","เพราะนูนจากพื้นหลังเพียงเล็กน้อย แสงเงาช่วยให้เห็นความสูง-ต่ำของรูป ถ้าไม่มีเงาจะมองเห็นรูปไม่ชัด"],
+["ถ้าจะออกแบบโปสเตอร์งานกีฬาสีของโรงเรียน จงอธิบายสิ่งที่ทำตามขั้นตอนการออกแบบกราฟิก 5 ขั้น","1) รวบรวมและจัดระเบียบไอเดีย เช่น สีประจำคณะ กีฬา วันที่ 2) ร่างภาพหลายแบบ 3) เลือกแบบที่ดีที่สุด 1 แบบ 4) ปรับปรุงสี ตัวอักษร ภาพ 5) ทำต้นฉบับจริงพร้อมพิมพ์หรือโพสต์"],
+["ทำไมการตัดทอนรายละเอียดจึงสำคัญในการออกแบบสัญลักษณ์","สัญลักษณ์ที่เรียบง่ายเข้าใจและจำได้เร็ว มองเห็นชัดทั้งขนาดเล็กและใหญ่ และสื่อสารได้โดยไม่ต้องใช้ตัวอักษร"],
+["ถ้าจะออกแบบโลโก้ให้สินค้าในท้องถิ่น (เช่น ขนมไทย) ควรเลือกโลโก้ประเภทใด เพราะอะไร","ตัวอย่างคำตอบ: Combination Mark เพราะมีทั้งภาพที่จำง่าย (เช่น ใบตอง) และชื่อสินค้าที่อ่านได้ ทำให้ลูกค้ารู้จักทั้งภาพและชื่อ (ตอบประเภทอื่นได้ถ้าให้เหตุผลถูกต้อง)"],
+["งาน 3 มิติที่ใช้ดินเหนียวปั้น แล้วนำไปทำแม่พิมพ์และหล่อเป็นสำริด ใช้เทคนิคใดบ้าง และได้ประติมากรรมประเภทใดถ้ามองได้รอบด้าน","ใช้การปั้น (Modelling) ทำต้นแบบ และการหล่อ (Casting) ทำชิ้นงานจริง · เป็นประติมากรรมแบบลอยตัว (Round Relief)"]
+]];
+const notes=['ระดับง่าย: คำศัพท์ ชื่อเทคนิค ประเภท และตัวอย่างพื้นฐาน','ระดับกลาง: อธิบายความแตกต่าง เรียงขั้นตอน และให้ความหมาย','ระดับยาก: วิเคราะห์ เลือกเทคนิคให้เหมาะ เปรียบเทียบ และนำไปใช้ออกแบบจริง'];
+let lv=0,all=false;
+function drawEx(){$('#lvNote').textContent=notes[lv];
+$('#exList').innerHTML=EX[lv].map(x=>`<li><div>${x[0]}</div><details${all?' open':''}><summary>ดูเฉลย</summary><div class="key">${x[1]}</div></details></li>`).join('')}
+document.querySelectorAll('.lv button[data-lv]').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;document.querySelectorAll('.lv button[data-lv]').forEach(c=>c.setAttribute('aria-pressed',c===b));drawEx()}));
+$('#allAns').addEventListener('click',e=>{all=!all;e.currentTarget.setAttribute('aria-pressed',all);e.currentTarget.textContent=all?'ปิดเฉลยทั้งหมด':'เปิดเฉลยทั้งหมด';drawEx()});
+drawEx();
+}
+</script>
+</body>
+</html>

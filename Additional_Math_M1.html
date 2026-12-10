@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คณิตศาสตร์เสริม ม.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: patient maths tutor, every answer shown step by step
+   IDEA: a squared exercise book with a ruler along the top — units, money and shapes
+   PICTURE: a live unit converter at the top; below, every compound shape redrawn and cut into pieces
+   COLOUR and TYPE: navy ink #1E2761, graph-paper blue, one green accent for answers; Mitr headings + Sarabun body
+   LAYOUT: language switch, converter hero, chapter links, cards and worked solutions that stack on a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#1E2761,#e9edff);--soft:light-dark(#eef4fb,#17204a);
+--line:light-dark(#d3deee,#2c3670);--blue:light-dark(#1f6fc4,#6cb4ff);--acc:light-dark(#0f8a5f,#4fd1a0);
+--warn:light-dark(#c0392b,#ff7b6b);--mute:light-dark(#55608a,#aab3dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.eng{display:none}html[data-lang=en] .th{display:none}html[data-lang=en] .eng{display:revert}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.5vw,48px)}h2{font-size:clamp(25px,4vw,33px)}h3{font-size:20px}
+.top{display:flex;gap:6px;justify-content:flex-end;align-items:center;padding:10px max(5vw,16px) 0;background:var(--soft)}
+.top a{margin-inline-end:auto;color:var(--ink);font-weight:600;text-decoration:none}
+button{font:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.top button{min-height:40px;font-weight:600}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--soft)}
+.hero{background-color:var(--soft);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.lead{font-size:19px;color:var(--mute)}
+.conv{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px}
+.crow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+label{font-size:14px;color:var(--mute);display:block}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#cOut{font-family:Mitr,sans-serif;font-size:clamp(24px,4vw,34px);color:var(--acc);margin-top:12px;overflow-wrap:anywhere}
+#cHow{font-size:15px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chips button{min-height:36px;padding:4px 14px;font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip{border-inline-start:6px solid var(--blue);background:light-dark(#eaf3fd,#16264f);padding:14px 18px;border-radius:10px;margin:16px 0}
+.tip.g{border-color:var(--acc);background:light-dark(#e8f7f0,#123a2e)}
+.tip.r{border-color:var(--warn);background:light-dark(#fdeeec,#3a1c22)}
+.tip b:first-child{font-family:Mitr,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eq{font-variant-numeric:tabular-nums}
+.eq div{padding:3px 0;border-bottom:1px dashed var(--line)}.eq div:last-child{border:0}
+.ex{display:grid;gap:12px}
+details.sol{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.sol summary{cursor:pointer;font-weight:600;min-height:32px}
+details.sol summary b{color:var(--blue)}
+.work{background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:8px;font-variant-numeric:tabular-nums}
+.work div{padding:2px 0}.ans{color:var(--acc);font-weight:700}
+.ill{width:100%;height:auto;display:block;color:var(--ink)}
+.ill text{font-family:Sarabun,sans-serif;fill:currentColor}
+.shape{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:620px){.shape{grid-template-columns:1fr}.shape .ill{max-width:300px;margin:auto}}
+.fcard{text-align:center}.fcard .ill{max-width:150px;margin:0 auto 6px}.fcard .f{font-family:Mitr,sans-serif;font-size:19px;color:var(--blue)}
+.mt{margin-top:24px}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qz{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.qz>li{counter-increment:e;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.qz>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:Mitr;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}.opts button{text-align:start;border-radius:12px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button.right{border-color:var(--acc);background:light-dark(#e6f6ec,#123a2a)}
+.opts button.wrong{border-color:var(--warn);background:light-dark(#fdeaea,#3d1820)}
+.fb{font-size:15px;margin-top:6px}.score{font-family:Mitr,Sarabun,sans-serif;font-size:19px;margin:4px 0 14px}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}.crow{grid-template-columns:1fr 1fr}.crow>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top" role="group" aria-label="Language / ภาษา">
+<a href="index.html"><span class="th">← หน้ารวมวิชา</span><span class="eng">← All subjects</span></a>
+<button data-lang="th" aria-pressed="true">ไทย</button><button data-lang="en" aria-pressed="false">English</button>
+</div>
+
+<header class="band hero">
+<div class="wrap hgrid">
+<div>
+<h1><span class="th"><span style="white-space:nowrap">คณิตศาสตร์เสริม</span> ม.1<br>หน่วยวัด เงินตรา พื้นที่</span><span class="eng">Additional Maths M.1<br>Units, money, area</span></h1>
+<p class="lead"><span class="th">สรุปเล่ม MA21202: การแปลงหน่วยความยาว พื้นที่ ปริมาตร น้ำหนัก เวลา อัตราแลกเปลี่ยนเงิน และพื้นที่รูปเรขาคณิต พร้อมเฉลยทุกตัวอย่างและแบบทดสอบ</span><span class="eng">Summary of MA21202: converting length, area, volume, weight and time, currency exchange, and the area of geometric shapes, with every example solved and a quiz.</span></p>
+<div class="tip g" style="margin-bottom:0"><b><span class="th">กฎทองของการแปลงหน่วย</span><span class="eng">The golden rule</span></b><br><span class="th">หน่วย <b>ใหญ่ → เล็ก ให้คูณ</b> · หน่วย <b>เล็ก → ใหญ่ ให้หาร</b> · ถ้าเป็นหน่วยพื้นที่ ให้ยกกำลัง 2 ตัวคูณ · ถ้าเป็นปริมาตร ให้ยกกำลัง 3</span><span class="eng"><b>Big → small: multiply</b> · <b>small → big: divide</b> · for area, square the factor · for volume, cube it</span></div>
+</div>
+<div class="conv">
+<h3><span class="th">เครื่องแปลงหน่วย (ลองตรวจคำตอบเอง)</span><span class="eng">Unit converter (check your answers)</span></h3>
+<div class="chips" role="group" aria-label="type" id="ctype"></div>
+<div class="crow">
+<div><label for="cv"><span class="th">จำนวน</span><span class="eng">Value</span></label><input id="cv" type="number" inputmode="decimal" value="85"></div>
+<div><label for="cf"><span class="th">จาก</span><span class="eng">From</span></label><select id="cf"></select></div>
+<div><label for="ct"><span class="th">เป็น</span><span class="eng">To</span></label><select id="ct"></select></div>
+</div>
+<div id="cOut" aria-live="polite"></div>
+<div id="cHow"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav">
+<a href="#si">1. SI</a>
+<a href="#length"><span class="th">2. ความยาว</span><span class="eng">2. Length</span></a>
+<a href="#area"><span class="th">3. พื้นที่</span><span class="eng">3. Area units</span></a>
+<a href="#vol"><span class="th">4. ปริมาตร & น้ำหนัก</span><span class="eng">4. Volume & weight</span></a>
+<a href="#time"><span class="th">5. เวลา & อัตรา</span><span class="eng">5. Time & rates</span></a>
+<a href="#money"><span class="th">6. แลกเงิน</span><span class="eng">6. Currency</span></a>
+<a href="#shapes"><span class="th">7. รูปเรขาคณิต</span><span class="eng">7. Shapes</span></a>
+<a href="#compound"><span class="th">8. พื้นที่รูปประกอบ</span><span class="eng">8. Compound shapes</span></a>
+<a href="#quiz"><span class="th">9. แบบทดสอบ</span><span class="eng">9. Quiz</span></a>
+</nav>
+
+<!-- 1 SI -->
+<section class="band" id="si"><div class="wrap">
+<h2><span class="th">1. หน่วยฐาน SI 7 หน่วย</span><span class="eng">1. The seven SI base units</span></h2>
+<table class="stack">
+<thead><tr><th>Symbol</th><th>Name</th><th><span class="th">ปริมาณที่วัด</span><span class="eng">Quantity measured</span></th></tr></thead>
+<tbody>
+<tr><td>s</td><td>second</td><td>time <span class="th">เวลา</span></td></tr>
+<tr><td>m</td><td>meter</td><td>length <span class="th">ความยาว</span></td></tr>
+<tr><td>kg</td><td>kilogram</td><td>mass <span class="th">มวล</span></td></tr>
+<tr><td>A</td><td>ampere</td><td>electric current <span class="th">กระแสไฟฟ้า</span></td></tr>
+<tr><td>K</td><td>kelvin</td><td>temperature <span class="th">อุณหภูมิ</span></td></tr>
+<tr><td>mol</td><td>mole</td><td>amount of substance <span class="th">ปริมาณสาร</span></td></tr>
+<tr><td>cd</td><td>candela</td><td>luminous intensity <span class="th">ความเข้มของการส่องสว่าง</span></td></tr>
+</tbody></table>
+<div class="tip"><b><span class="th">ทริคจำ</span><span class="eng">Memory trick</span></b> <span class="th">"<b>S</b>ome <b>M</b>onkeys <b>K</b>eep <b>A</b>nts, <b>K</b>angaroos, <b>M</b>oles and <b>C</b>ats" = s, m, kg, A, K, mol, cd · ระวัง: หน่วยฐานของมวลคือ <b>kilogram</b> ไม่ใช่ gram</span><span class="eng">"<b>S</b>ome <b>M</b>onkeys <b>K</b>eep <b>A</b>nts, <b>K</b>angaroos, <b>M</b>oles and <b>C</b>ats" = s, m, kg, A, K, mol, cd · Careful: the base unit of mass is the <b>kilogram</b>, not the gram.</span></div>
+</div></section>
+
+<!-- 2 LENGTH -->
+<section class="band alt" id="length"><div class="wrap">
+<h2><span class="th">2. การวัดความยาว (1.2)</span><span class="eng">2. Measuring length (1.2)</span></h2>
+<div class="grid">
+<div class="card"><h3><span class="th">ระบบเมตริก</span><span class="eng">Metric system</span></h3><div class="eq"><div>10 mm = 1 cm</div><div>100 cm = 1 m</div><div>1,000 m = 1 km</div></div></div>
+<div class="card"><h3><span class="th">ระบบอังกฤษ</span><span class="eng">Imperial system</span></h3><div class="eq"><div>12 inches (in, ″) = 1 foot (ft, ′)</div><div>3 feet = 1 yard (yd)</div><div>1,760 yards = 1 mile (mi)</div></div></div>
+<div class="card"><h3><span class="th">เทียบเมตริก ↔ อังกฤษ</span><span class="eng">Metric ↔ Imperial</span></h3><div class="eq"><div>1 inch = 2.54 cm</div><div>1 foot = 30.48 cm</div><div>1 yard = 0.9144 m</div><div>1 mile = 1.6093 km</div></div></div>
+<div class="card"><h3><span class="th">ระบบไทย</span><span class="eng">Thai system</span></h3><div class="eq"><div>12 nio (นิ้ว) = 1 khuep (คืบ)</div><div>2 khuep = 1 sok (ศอก)</div><div>4 sok = 1 wa (วา)</div><div>20 wa = 1 sen (เส้น)</div><div>400 sen = 1 yot (โยชน์)</div><div><b>1 wa ≈ 2 m</b></div></div></div>
+</div>
+<div class="tip"><b><span class="th">ทริคจำระบบไทย "12-2-4-20-400"</span><span class="eng">Thai units "12-2-4-20-400"</span></b> <span class="th">นิ้ว →(12)→ คืบ →(2)→ ศอก →(4)→ วา →(20)→ เส้น →(400)→ โยชน์ · และ 1 วา ≈ 2 เมตร ดังนั้น 1 เส้น = 40 เมตร</span><span class="eng">nio →(12)→ khuep →(2)→ sok →(4)→ wa →(20)→ sen →(400)→ yot · and 1 wa ≈ 2 m, so 1 sen = 40 m</span></div>
+<div class="tip g"><b><span class="th">วิธีที่ไม่มีวันผิด: คูณด้วย "เศษส่วนหน่วย"</span><span class="eng">The safe method: multiply by a unit fraction</span></b><br><span class="th">เขียนหน่วยที่ต้องการไว้ <b>ข้างบน</b> หน่วยเดิมไว้ <b>ข้างล่าง</b> แล้วตัดหน่วยทิ้ง เช่น</span><span class="eng">Put the unit you want <b>on top</b> and the unit you have <b>on the bottom</b>, then cancel, e.g.</span> 85 m × (1 km / 1,000 m) = 0.085 km</div>
+
+<h3 class="mt"><span class="th">เฉลยตัวอย่าง</span><span class="eng">Worked examples</span></h3>
+<div class="ex">
+<details class="sol"><summary><b>Ex 1</b> 85 m → km, cm</summary><div class="work"><div>85 ÷ 1,000 = <span class="ans">0.085 km</span></div><div>85 × 100 = <span class="ans">8,500 cm</span></div></div><p class="tip r" style="margin:8px 0 0"><span class="th">ในสมุดเขียนข้อ 1) ว่า "1 km" ซึ่งยังไม่ถูก: 85 m น้อยกว่า 1 km มาก ต้องหารด้วย 1,000 ได้ 0.085 km</span><span class="eng">The workbook shows "1 km" for part 1, which is not right: 85 m is much less than 1 km. Divide by 1,000 to get 0.085 km.</span></p></details>
+<details class="sol"><summary><b>Ex 2</b> 1,300 mm → cm · 4.2 km → m</summary><div class="work"><div>1,300 ÷ 10 = <span class="ans">130 cm</span></div><div>4.2 × 1,000 = <span class="ans">4,200 m</span></div></div></details>
+<details class="sol"><summary><b>Ex 3</b> 5 mm → m · 3.68 km → cm</summary><div class="work"><div>5 ÷ 1,000 = <span class="ans">0.005 m</span></div><div>3.68 × 1,000 × 100 = <span class="ans">368,000 cm</span></div></div></details>
+<details class="sol"><summary><b>Ex 4</b> inches ↔ feet</summary><div class="work">
+<div>1) 228 in ÷ 12 = <span class="ans">19 ft</span></div>
+<div>2) 6.5 ft × 12 = <span class="ans">78 in</span></div>
+<div>3) 10.75 ft = 10 ft + 0.75 × 12 in = <span class="ans">10 ft 9 in</span></div>
+<div>4) 14⅚ ft = 14 ft + ⅚ × 12 in = <span class="ans">14 ft 10 in</span></div>
+<div>5) 334 ÷ 12 = 27 <span class="th">เศษ</span><span class="eng">remainder</span> 10 → <span class="ans">27 ft 10 in</span></div>
+<div>6) 550 ÷ 12 = 45 <span class="th">เศษ</span><span class="eng">remainder</span> 10 → <span class="ans">45 ft 10 in</span></div></div></details>
+<details class="sol"><summary><b>Ex 8</b> 8 pikas = 1 m, 7 chus = 2 yd · 60 pikas → chus</summary><div class="work">
+<div>60 pikas = 60 ÷ 8 = 7.5 m</div><div>2 yd = 2 × 0.9144 = 1.8288 m → 7 chus = 1.8288 m</div>
+<div>7.5 m × (7 chus / 1.8288 m) = 52.5 ÷ 1.8288 ≈ <span class="ans">28.71 chus</span></div></div></details>
+</div>
+
+<h3 class="mt"><span class="th">เฉลยแบบฝึกหัด 1.2</span><span class="eng">Exercises 1.2 answers</span></h3>
+<div class="grid">
+<div class="card"><h3>1. <span class="th">เติมหน่วย</span><span class="eng">Units</span></h3><div class="eq"><div>1) 750 <b>m</b></div><div>2) 36 <b>km</b></div><div>3) 55-<b>inch</b> TV</div><div>4) 18 <b>cm</b></div><div>5) 1,483 <b>ft</b> (feet)</div><div>6) 80 <b>cm</b></div></div>
+<p class="tip r" style="margin:8px 0 0;font-size:15px"><span class="th">ข้อ 5: ตึกปิโตรนาสสูงประมาณ 452 m = 1,483 <b>ฟุต</b> (ในสมุดตอบ m ซึ่งสูงเกินจริง 3 เท่า)</span><span class="eng">No. 5: the Petronas Towers are about 452 m = 1,483 <b>feet</b> tall (the workbook says m, which is 3 times too tall).</span></p></div>
+<div class="card"><h3>2. <span class="th">แปลงหน่วย</span><span class="eng">Convert</span></h3><div class="eq"><div>1) 1 km = 1,000 m</div><div>2) 1 m = 100 cm</div><div>3) 1 cm = 10 mm</div><div>4) 300 cm = 3 m</div><div>5) 4,500 cm = <b>45 m</b></div><div>6) 1,250 mm = 125 cm</div><div>7) 1,250 mm = 1.25 m</div><div>8) 3,200 m = 3.2 km</div><div>9) 12,340 cm = 0.1234 km</div><div>10) 0.5 km = 500 m</div></div>
+<p class="tip r" style="margin:8px 0 0;font-size:15px"><span class="th">ข้อ 5: 4,500 ÷ 100 = <b>45</b> m (ในสมุดเขียน 4.5)</span><span class="eng">No. 5: 4,500 ÷ 100 = <b>45</b> m (the workbook shows 4.5)</span></p></div>
+<div class="card"><h3>2–3. <span class="th">ระบบอังกฤษและไทย</span><span class="eng">Imperial & Thai</span></h3><div class="eq"><div>12 in = 1 ft · 3 ft = 1 yd</div><div>1,760 yd = 1 mi · 1 mi = 1.6093 km</div><div>1 ft = 30.48 cm · 1 in = 2.54 cm</div><div>1 km = 1,000 ÷ 40 = <b>25 sen</b></div><div>1 km = 1 ÷ 1.6093 ≈ <b>0.6214 mi</b></div><div>1 km = 1,000 ÷ 0.9144 ≈ <b>1,093.61 yd</b></div><div>10 m = 10 ÷ 0.9144 ≈ <b>10.94 yd</b></div></div></div>
+<div class="card"><h3>4–5. <span class="th">เปรียบเทียบ</span><span class="eng">Compare</span></h3><div class="eq"><div>1 m = 100 cm · 4 m &gt; 40 cm</div><div>5 km &gt; 500 m · 1,000 m &lt; 10 km</div><div>800 cm = 8 m · 90 cm &lt; 9 m</div><div>500 m &lt; 1 km · 2 km &gt; 200 m</div><div>1/1,000,000 m &lt; 1 cm · 4 km = 4,000 m</div><div>70 cm &lt; 0.07 km (= 70 m)</div><div>900 mm &lt; 0.9 km</div><div>5. 3.2 − 2.9 = 0.3 m = <b>30 cm</b></div></div></div>
+</div>
+</div></section>
+
+<!-- 3 AREA -->
+<section class="band" id="area"><div class="wrap">
+<h2><span class="th">3. การวัดพื้นที่ (1.3)</span><span class="eng">3. Measuring area (1.3)</span></h2>
+<p><span class="th"><b>หน่วยตารางรางวัด (square unit)</b> คือพื้นที่ของสี่เหลี่ยมจัตุรัสที่ยาวด้านละ 1 หน่วย</span><span class="eng">A <b>square unit</b> is the area of a square whose sides are 1 unit long.</span></p>
+<div class="grid">
+<div class="card"><h3><span class="th">เมตริก</span><span class="eng">Metric</span></h3><div class="eq"><div>1 cm² = 100 mm²</div><div>1 m² = 10,000 cm²</div><div>1 km² = 1,000,000 m²</div></div></div>
+<div class="card"><h3><span class="th">อังกฤษ</span><span class="eng">Imperial</span></h3><div class="eq"><div>1 ft² = 144 in²</div><div>1 yd² = 9 ft²</div><div>1 acre = 4,840 yd²</div><div>1 mi² = 640 acres = 1,760² yd²</div></div></div>
+<div class="card"><h3><span class="th">ไทย</span><span class="eng">Thai</span></h3><div class="eq"><div>100 sq wa (ตารางวา) = 1 ngan (งาน)</div><div>4 ngan = 1 rai (ไร่)</div><div>400 sq wa = 1 rai</div></div></div>
+<div class="card"><h3><span class="th">ไทย ↔ เมตริก</span><span class="eng">Thai ↔ Metric</span></h3><div class="eq"><div>1 sq wa = 4 m²</div><div>1 ngan = 400 m²</div><div>1 rai = 1,600 m²</div><div>1 km² = 625 rai</div></div></div>
+<div class="card"><h3><span class="th">อังกฤษ ↔ เมตริก</span><span class="eng">Imperial ↔ Metric</span></h3><div class="eq"><div>1 in² = 6.4516 cm²</div><div>1 ft² = 0.0929 m²</div><div>1 yd² = 0.8361 m²</div><div>1 acre = 4,046.856 m² (2.529 rai)</div><div>1 mi² = 2.5899 km²</div></div></div>
+</div>
+<div class="tip"><b><span class="th">ทำไม 1 m² = 10,000 cm²</span><span class="eng">Why 1 m² = 10,000 cm²</span></b> <span class="th">เพราะ 1 m = 100 cm → 1 m² = (100 cm)² = 100 × 100 = 10,000 cm² · ปริมาตรก็เหมือนกัน 1 m³ = (100 cm)³ = 1,000,000 cm³</span><span class="eng">Because 1 m = 100 cm → 1 m² = (100 cm)² = 100 × 100 = 10,000 cm² · Volume works the same way: 1 m³ = (100 cm)³ = 1,000,000 cm³</span></div>
+<div class="tip g"><b><span class="th">ทริคจำที่ดินไทย "4 – 400 – 1600"</span><span class="eng">Thai land "4 – 400 – 1600"</span></b> <span class="th">1 ตารางวา = 4 m² · 1 งาน = 400 m² · 1 ไร่ = 1,600 m² (คูณ 4 ไปเรื่อยๆ: 4 → ×100 → 400 → ×4 → 1,600)</span><span class="eng">1 sq wa = 4 m² · 1 ngan = 400 m² · 1 rai = 1,600 m² (4 → ×100 → 400 → ×4 → 1,600)</span></div>
+<h3 class="mt"><span class="th">เฉลยตัวอย่าง</span><span class="eng">Worked examples</span></h3>
+<div class="ex">
+<details class="sol"><summary><b>Ex 1</b> 200 m² → cm², km²</summary><div class="work"><div>200 × 10,000 = <span class="ans">2,000,000 cm²</span></div><div>200 ÷ 1,000,000 = <span class="ans">0.0002 km²</span></div></div></details>
+<details class="sol"><summary><b>Ex 2</b> 480,000 cm² → square pikas (8 pikas = 1 m)</summary><div class="work"><div>1 pika = 100 ÷ 8 = 12.5 cm → 1 sq pika = 12.5² = 156.25 cm²</div><div>480,000 ÷ 156.25 = <span class="ans">3,072 sq pikas</span></div></div></details>
+<details class="sol"><summary><b>Ex 3</b> 3 rai 2 ngan → sq wa, m²</summary><div class="work"><div>3 rai 2 ngan = 3 × 4 + 2 = 14 ngan</div><div>14 × 100 = <span class="ans">1,400 sq wa</span></div><div>1,400 × 4 = <span class="ans">5,600 m²</span></div></div></details>
+<details class="sol"><summary><b>Ex 4</b> 10,000 m² → rai, ngan, sq wa</summary><div class="work"><div>10,000 ÷ 1,600 = 6 rai <span class="th">เศษ</span><span class="eng">remainder</span> 400 m²</div><div>400 m² ÷ 400 = 1 ngan <span class="th">เศษ</span><span class="eng">remainder</span> 0</div><div class="ans">6 rai 1 ngan 0 sq wa</div></div></details>
+<details class="sol"><summary><b>Ex 5</b> <span class="th">ที่ดิน</span><span class="eng">Land</span> 25 m × 48 m</summary><div class="work"><div>Area = 25 × 48 = 1,200 m²</div><div>1) <span class="th">วิธีที่ 1</span><span class="eng">Method 1</span>: 1,200 ÷ 4 = <span class="ans">300 sq wa</span></div><div>2) <span class="th">วิธีที่ 2 (แปลงด้านเป็นวาก่อน)</span><span class="eng">Method 2 (sides to wa first)</span>: 25 ÷ 2 = 12.5 wa, 48 ÷ 2 = 24 wa → 12.5 × 24 = <span class="ans">300 sq wa</span></div><div>3) 1,200 ÷ 1,600 = <span class="ans">0.75 rai</span></div><div>4) 1,200 ÷ 400 = <span class="ans">3 ngan</span></div></div></details>
+</div>
+</div></section>
+
+<!-- 4 VOLUME & WEIGHT -->
+<section class="band alt" id="vol"><div class="wrap">
+<h2><span class="th">4. ปริมาตรและน้ำหนัก</span><span class="eng">4. Volume and weight</span></h2>
+<div class="grid">
+<div class="card"><h3><span class="th">ปริมาตร เมตริก</span><span class="eng">Volume, metric</span></h3><div class="eq"><div>1 cm³ = 1,000 mm³</div><div>1 m³ = 1,000,000 cm³</div><div>1 L = 1,000 cm³ = 1,000 mL</div><div>1 mL = 1 cm³ (1 cc)</div></div></div>
+<div class="card"><h3><span class="th">ปริมาตร อังกฤษ</span><span class="eng">Volume, imperial</span></h3><div class="eq"><div>1 ft³ = 1,728 in³</div><div>1 yd³ = 27 ft³</div><div>3 teaspoons = 1 tablespoon</div><div>16 tablespoons = 1 cup</div><div>1 cup = 8 ounces</div></div></div>
+<div class="card"><h3><span class="th">เทียบหน่วยปริมาตร</span><span class="eng">Volume equivalents</span></h3><div class="eq"><div>1 in³ = 16.387 cm³</div><div>1 ft³ = 28,316.847 cm³</div><div>1 ft³ = 0.028 m³</div><div>1 teaspoon = 5 cm³</div><div>1 cup = 240 cm³</div></div></div>
+<div class="card"><h3><span class="th">น้ำหนัก</span><span class="eng">Weight</span></h3><div class="eq"><div>1 g = 1,000 mg</div><div>1 kg = 1,000 g</div><div>1 metric ton = 1,000 kg</div><div><b>1 kg = 2.2 pounds</b></div></div></div>
+</div>
+<div class="tip"><b><span class="th">ทริคช้อน</span><span class="eng">Spoon trick</span></b> <span class="th">1 ช้อนชา = 5 cc · 1 ช้อนโต๊ะ = 3 ช้อนชา = 15 cc · 1 ถ้วย = 16 ช้อนโต๊ะ = 240 cc</span><span class="eng">1 tsp = 5 cc · 1 tbsp = 3 tsp = 15 cc · 1 cup = 16 tbsp = 240 cc</span></div>
+<h3 class="mt"><span class="th">เฉลยตัวอย่างและแบบฝึกหัด 1.4</span><span class="eng">Examples and Exercises 1.4</span></h3>
+<div class="ex">
+<details class="sol"><summary><b>Ex 1</b> 10,368 in³ → ft³</summary><div class="work"><div>10,368 ÷ 1,728 = <span class="ans">6 ft³</span></div></div><p style="margin:6px 0 0;font-size:15px;color:var(--mute)"><span class="th">ในรูปโจทย์ถูกตัดหลังคำว่า "to" จึงเฉลยเป็นลูกบาศก์ฟุต ซึ่งหารลงตัวพอดี</span><span class="eng">The photo cuts off after "to", so this answer uses cubic feet, which divides exactly.</span></p></details>
+<details class="sol"><summary><b>Ex 6</b> <span class="th">ขวดน้ำส้มทรงปริซึมฐานสี่เหลี่ยมจัตุรัส ความยาวรอบฐาน 24 cm สูง 15 cm จุได้กี่ช้อนโต๊ะ</span><span class="eng">Square-prism bottle, base perimeter 24 cm, height 15 cm: how many tablespoons?</span></summary><div class="work"><div><span class="th">ด้านฐาน</span><span class="eng">Base side</span> = 24 ÷ 4 = 6 cm → <span class="th">พื้นที่ฐาน</span><span class="eng">base area</span> = 36 cm²</div><div>Volume = 36 × 15 = 540 cm³</div><div>1 tbsp = 3 × 5 = 15 cm³ → 540 ÷ 15 = <span class="ans">36 tablespoons</span></div></div></details>
+<details class="sol"><summary><b>Ex 7</b> <span class="th">นมแบบไหนถูกกว่า</span><span class="eng">Which milk is cheaper?</span></summary><div class="work"><div>A: 2 boxes × 6 × 250 cc = 3,000 cc = 3 L, <span class="th">ราคา</span><span class="eng">cost</span> 2 × 63 = 126 baht → 126 ÷ 3 = 42 baht/L</div><div>B: 2 × 1 L = 2 L, <span class="th">ราคา</span><span class="eng">cost</span> 2 × 40 = 80 baht → 40 baht/L</div><div class="ans"><span class="th">แบบกล่อง 1 ลิตรถูกกว่า (40 บาท/ลิตร เทียบกับ 42 บาท/ลิตร)</span><span class="eng">The 1-liter cartons are cheaper (40 baht/L vs 42 baht/L)</span></div></div></details>
+<details class="sol"><summary><b>Ex 8</b> <span class="th">ปณิภัค หนัก 110.22 ปอนด์ รุ่นต้องไม่ถึง 49 kg</span><span class="eng">Panipak weighs 110.22 lb; flyweight is under 49 kg</span></summary><div class="work"><div>110.22 ÷ 2.2 = 50.1 kg</div><div>50.1 − 49 = 1.1 kg</div><div class="ans"><span class="th">ต้องลดมากกว่า 1.1 kg (เพราะต้องน้อยกว่า 49 kg)</span><span class="eng">She must lose more than 1.1 kg (she has to be under 49 kg)</span></div></div></details>
+<details class="sol"><summary><b>Ex 1.4 / 1</b> 8 cm³ → mm³ · 3,580,000 cm³ → m³ · 12 m³ → cm³ · 4.5×10²⁰ mm³ → km³</summary><div class="work"><div>1) 8 × 1,000 = <span class="ans">8,000 mm³</span></div><div>2) 3,580,000 ÷ 1,000,000 = <span class="ans">3.58 m³</span></div><div>3) 12 × 1,000,000 = <span class="ans">12,000,000 cm³</span></div><div>4) 1 km = 10⁶ mm → 1 km³ = (10⁶)³ = 10¹⁸ mm³ → 4.5×10²⁰ ÷ 10¹⁸ = <span class="ans">450 km³</span></div></div></details>
+<details class="sol"><summary><b>Ex 1.4 / 2</b> <span class="th">ตู้ปลา กว้าง 1.5 ft ยาว 3 ft ลึก 2 ft เป็นลิตร</span><span class="eng">Fish tank 1.5 ft × 3 ft × 2 ft, in liters</span></summary><div class="work"><div>V = 1.5 × 3 × 2 = 9 ft³</div><div>9 × 28,316.847 = 254,851.6 cm³</div><div>254,851.6 ÷ 1,000 ≈ <span class="ans">254.9 L</span></div></div></details>
+</div>
+</div></section>
+
+<!-- 5 TIME & RATES -->
+<section class="band" id="time"><div class="wrap">
+<h2><span class="th">5. เวลา และหน่วยอัตรา</span><span class="eng">5. Time and rate units</span></h2>
+<div class="grid">
+<div class="card"><h3><span class="th">หน่วยเวลา (1.5)</span><span class="eng">Time (1.5)</span></h3><div class="eq"><div>60 seconds = 1 minute</div><div>60 minutes = 1 hour</div><div>24 hours = 1 day</div><div>7 days = 1 week</div><div>52 weeks = 1 year</div><div>365 (or 366) days = 1 year</div></div></div>
+<div class="card"><h3><span class="th">ทางลัดที่ใช้บ่อย</span><span class="eng">Useful shortcut</span></h3><div class="eq"><div>1 h = 3,600 s</div><div>m/s → km/h: <b>× 3.6</b></div><div>km/h → m/s: <b>÷ 3.6</b></div></div>
+<p style="margin:8px 0 0;font-size:15px"><span class="th">เพราะ 1 m/s = 3,600 m ต่อชั่วโมง = 3.6 km/h</span><span class="eng">Because 1 m/s = 3,600 m per hour = 3.6 km/h</span></p></div>
+</div>
+<div class="tip g"><b><span class="th">แปลงหน่วยอัตรา: แปลงทีละส่วน</span><span class="eng">Rates: convert top and bottom separately</span></b> <span class="th">แปลงหน่วยข้างบน (ระยะทาง/พื้นที่/มวล) และหน่วยข้างล่าง (เวลา) แยกกัน ถ้าเวลาอยู่ข้างล่างแล้วหน่วยใหญ่ขึ้น ตัวเลขจะ <b>ใหญ่ขึ้น</b></span><span class="eng">Convert the top unit (distance, area, mass) and the bottom unit (time) separately. When the time unit on the bottom gets bigger, the number gets <b>bigger</b>.</span></div>
+<div class="ex">
+<details class="sol"><summary><b>2)</b> 0.4 m/s → km/h</summary><div class="work"><div>0.4 × 3,600 ÷ 1,000 = 0.4 × 3.6 = <span class="ans">1.44 km/h</span></div></div></details>
+<details class="sol"><summary><b>3)</b> 90 ft²/min → in²/h</summary><div class="work"><div>90 ft² = 90 × 144 = 12,960 in²</div><div>per minute → per hour: × 60 → <span class="ans">777,600 in²/h</span></div></div></details>
+<details class="sol"><summary><b>4)</b> 3.6 km/h² → m/s²</summary><div class="work"><div>3.6 km = 3,600 m · 1 h² = (3,600 s)² = 12,960,000 s²</div><div>3,600 ÷ 12,960,000 = 1/3,600 ≈ <span class="ans">0.000278 m/s²</span> (2.78 × 10⁻⁴)</div></div></details>
+<details class="sol"><summary><b>5)</b> 10 g/cm³ per minute → kg/m³ per second</summary><div class="work"><div>10 g/cm³ = 0.01 kg ÷ 0.000001 m³ = 10,000 kg/m³</div><div>per minute → per second: ÷ 60 → <span class="ans">≈ 166.67 kg/m³ per second</span></div></div></details>
+</div>
+</div></section>
+
+<!-- 6 MONEY -->
+<section class="band alt" id="money"><div class="wrap">
+<h2><span class="th">6. การแลกเปลี่ยนเงินตรา</span><span class="eng">6. Currency exchange</span></h2>
+<div class="grid">
+<div class="card"><h3><span class="th">อัตราซื้อ (Buying rate)</span><span class="eng">Buying rate</span></h3><span class="th">ร้านแลกเงิน <b>ซื้อ</b> เงินต่างประเทศ <b>จากเรา</b> → เราได้เงินบาท</span><span class="eng">The booth <b>buys</b> foreign money <b>from you</b> → you get baht</span><div class="work">baht = foreign amount × <b>buying rate</b></div></div>
+<div class="card"><h3><span class="th">อัตราขาย (Selling rate)</span><span class="eng">Selling rate</span></h3><span class="th">ร้านแลกเงิน <b>ขาย</b> เงินต่างประเทศ <b>ให้เรา</b> → เราจ่ายเงินบาท</span><span class="eng">The booth <b>sells</b> foreign money <b>to you</b> → you pay baht</span><div class="work">baht = foreign amount × <b>selling rate</b></div></div>
+</div>
+<div class="tip"><b><span class="th">ทริคจำ "มองจากฝั่งร้าน"</span><span class="eng">Trick: think like the booth</span></b> <span class="th">ถือเงินต่างประเทศไปแลกเป็นบาท = ร้าน <b>ซื้อ</b> · ถือบาทไปแลกเงินต่างประเทศ = ร้าน <b>ขาย</b> · อัตราขายสูงกว่าอัตราซื้อเสมอ (ส่วนต่างคือกำไรของร้าน) · ธนบัตรใบเล็กมักได้อัตราซื้อต่ำกว่า</span><span class="eng">Bringing foreign money to get baht = the booth <b>buys</b> · bringing baht to get foreign money = the booth <b>sells</b> · The selling rate is always higher (the difference is the booth's profit) · Small notes usually get a lower buying rate.</span></div>
+<h3 class="mt"><span class="th">อัตราที่ใช้ในตัวอย่าง (14 ต.ค. 2026, บาทต่อ 1 หน่วย)</span><span class="eng">Rates used in the examples (14 Oct 2026, baht per unit)</span></h3>
+<table class="stack">
+<thead><tr><th>Currency</th><th>Denomination</th><th>Buying</th><th>Selling</th></tr></thead>
+<tbody>
+<tr><td>USD</td><td>100</td><td class="n">33.51</td><td class="n">33.55</td></tr>
+<tr><td>USD</td><td>50</td><td class="n">33.51</td><td class="n">33.55</td></tr>
+<tr><td>USD</td><td>20 – 10</td><td class="n">33.45</td><td class="n">33.55</td></tr>
+<tr><td>USD</td><td>5</td><td class="n">33.40</td><td class="n">33.50</td></tr>
+<tr><td>USD</td><td>1</td><td class="n">33.25</td><td class="n">33.40</td></tr>
+<tr><td>EUR</td><td>500 – 100</td><td class="n">37.50</td><td class="n">37.65</td></tr>
+<tr><td>EUR</td><td>50 – 5</td><td class="n">37.45</td><td class="n">37.65</td></tr>
+<tr><td>JPY</td><td>10000 – 1000</td><td class="n">0.21150</td><td class="n">0.21300</td></tr>
+<tr><td>HKD</td><td>1000 – 10</td><td class="n">4.26</td><td class="n">4.29</td></tr>
+</tbody></table>
+<h3 class="mt"><span class="th">เฉลยตัวอย่าง</span><span class="eng">Worked examples</span></h3>
+<div class="ex">
+<details class="sol"><summary><b>Ex 1</b> <span class="th">คารินาต้องการ 2,000 HKD ต้องเตรียมเงินบาทเท่าไร</span><span class="eng">Karina needs 2,000 HKD. How much baht?</span></summary><div class="work"><div><span class="th">เอาบาทไปแลก HKD → ร้านขาย → ใช้อัตราขาย 4.29</span><span class="eng">Baht → HKD: the booth sells, so use the selling rate 4.29</span></div><div>2,000 × 4.29 = <span class="ans">8,580 baht</span></div></div></details>
+<details class="sol"><summary><b>Ex 2</b> <span class="th">มิส สวิฟต์ มีธนบัตร 5 ดอลลาร์ 5 ใบ และ 50 ดอลลาร์ 5 ใบ</span><span class="eng">Ms. Swift has five $5 notes and five $50 notes</span></summary><div class="work"><div><span class="th">เอา USD ไปแลกบาท → ร้านซื้อ → ใช้อัตราซื้อตามชนิดธนบัตร</span><span class="eng">USD → baht: the booth buys, so use the buying rate for each note</span></div><div>$5 notes: 5 × 5 = $25 × 33.40 = 835.00</div><div>$50 notes: 5 × 50 = $250 × 33.51 = 8,377.50</div><div><span class="th">รวม</span><span class="eng">Total</span> = <span class="ans">9,212.50 baht</span></div></div></details>
+<details class="sol"><summary><b>Ex 3</b> <span class="th">อ็อกซ์ฟอร์ดนำ 30,336 บาท ได้ 800 ยูโร</span><span class="eng">Oxford paid 30,336 baht and got 800 euros</span></summary><div class="work"><div>30,336 ÷ 800 = <span class="ans">37.92 baht per euro</span></div><div><span class="th">เอาบาทไปซื้อยูโร → ร้านขาย → เป็น</span><span class="eng">Baht → euro: the booth sells, so it is the</span> <span class="ans">selling rate</span></div></div></details>
+<details class="sol"><summary><b>Ex 4</b> <span class="th">ชินอิจิมี 14,500 บาท แลกเป็นเยน ได้กี่เยน และเงินทอนกี่บาท</span><span class="eng">Shinichi has 14,500 baht. How many yen and how much change?</span></summary><div class="work"><div><span class="th">บาท → เยน → อัตราขาย 0.21300</span><span class="eng">Baht → yen: selling rate 0.21300</span></div><div>14,500 ÷ 0.213 ≈ 68,075 yen</div><div><span class="th">ธนบัตรเยนเล็กสุดในตารางคือ 1,000 เยน จึงแลกได้</span><span class="eng">The smallest yen note in the table is 1,000, so he can get</span> 68,000 yen</div><div>68,000 × 0.213 = 14,484 baht → <span class="th">ทอน</span><span class="eng">change</span> 14,500 − 14,484 = 16 baht</div><div class="ans">68,000 yen + 16 baht change</div></div></details>
+</div>
+</div></section>
+
+<!-- 7 SHAPES -->
+<section class="band" id="shapes"><div class="wrap">
+<h2><span class="th">7. รูปเรขาคณิต 2 มิติ และสูตรพื้นที่</span><span class="eng">7. 2D shapes and area formulas</span></h2>
+<div class="grid">
+<div class="card"><h3><span class="th">สามเหลี่ยม</span><span class="eng">Triangles</span></h3>
+<span class="th">มุมภายในรวมกัน = <b>180°</b> · ส่วนสูงลากจากยอดตั้งฉากกับฐาน (หรือส่วนต่อของฐาน)</span><span class="eng">Interior angles add up to <b>180°</b> · The height is drawn from a vertex perpendicular to the base (or its extension).</span>
+<ul style="padding-inline-start:20px;margin:8px 0 0"><li><b>Equilateral</b> <span class="th">ด้านเท่ากัน 3 ด้าน</span><span class="eng">3 equal sides</span></li><li><b>Isosceles</b> <span class="th">ด้านเท่ากัน 2 ด้าน</span><span class="eng">2 equal sides</span></li><li><b>Scalene</b> <span class="th">ด้านไม่เท่ากันเลย</span><span class="eng">no equal sides</span></li><li><b>Acute</b> <span class="th">ทุกมุม &lt; 90°</span><span class="eng">all angles &lt; 90°</span> · <b>Right</b> <span class="th">มีมุม 90°</span><span class="eng">one 90° angle</span> · <b>Obtuse</b> <span class="th">มีมุม &gt; 90°</span><span class="eng">one angle &gt; 90°</span></li></ul></div>
+<div class="card"><h3><span class="th">สี่เหลี่ยม</span><span class="eng">Quadrilaterals</span></h3>
+<ul style="padding-inline-start:20px;margin:0"><li><b>Square</b> <span class="th">มุมฉาก 4 มุม ด้านเท่ากันหมด</span><span class="eng">4 right angles, 4 equal sides</span></li><li><b>Rectangle</b> <span class="th">มุมฉาก 4 มุม ด้านตรงข้ามยาวเท่ากัน</span><span class="eng">4 right angles, opposite sides equal</span></li><li><b>Parallelogram</b> <span class="th">ด้านตรงข้ามขนานและยาวเท่ากัน มุมตรงข้ามเท่ากัน</span><span class="eng">opposite sides parallel and equal, opposite angles equal</span></li><li><b>Rhombus</b> <span class="th">ด้านเท่ากันหมด เป็นสี่เหลี่ยมด้านขนาน มุมไม่ใช่มุมฉาก</span><span class="eng">4 equal sides, a parallelogram, angles not 90°</span></li><li><b>Trapezoid</b> <span class="th">มีด้านขนานกัน 1 คู่พอดี</span><span class="eng">exactly one pair of parallel sides</span></li><li><b>Kite</b> <span class="th">ด้านประชิดยาวเท่ากัน 2 คู่ เส้นทแยงมุมตั้งฉากกัน</span><span class="eng">2 pairs of equal adjacent sides, diagonals at right angles</span></li></ul></div>
+<div class="card"><h3><span class="th">ส่วนต่างๆ ของวงกลม</span><span class="eng">Parts of a circle</span></h3>
+<svg class="ill" viewBox="0 0 220 150" style="max-width:220px;margin:auto" aria-hidden="true"><circle cx="90" cy="75" r="60" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 75H150" stroke="#1f6fc4" stroke-width="3"/><path d="M90 75L132 32" stroke="#0f8a5f" stroke-width="3"/><path d="M44 36H136" stroke="#c0392b" stroke-width="3"/><circle cx="90" cy="75" r="3" fill="currentColor"/><text x="156" y="80" font-size="13" style="fill:#1f6fc4">diameter</text><text x="140" y="30" font-size="13" style="fill:#0f8a5f">radius</text><text x="58" y="30" font-size="13" style="fill:#c0392b">chord</text></svg>
+<ul style="padding-inline-start:20px;margin:6px 0 0;font-size:15px"><li><b>Circumference</b> <span class="th">ความยาวรอบวง</span><span class="eng">distance around</span> = 2πr</li><li><b>Diameter</b> <span class="th">เชื่อม 2 จุดบนวง ผ่านจุดศูนย์กลาง</span><span class="eng">joins 2 points through the centre</span></li><li><b>Radius</b> <span class="th">จากจุดศูนย์กลางถึงวง</span><span class="eng">centre to the circle</span></li><li><b>Chord</b> <span class="th">เชื่อม 2 จุดใดๆ บนวง</span><span class="eng">joins any 2 points</span></li></ul></div>
+</div>
+<h3 class="mt"><span class="th">ตารางสูตรพื้นที่ (เฉลยหน้า 43)</span><span class="eng">Area formulas (page 43 answers)</span></h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="10" width="60" height="60" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><text x="60" y="86" text-anchor="middle" font-size="13">s</text></svg>Square<div class="f">s² = ½d²</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><rect x="15" y="20" width="90" height="50" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><text x="60" y="86" text-anchor="middle" font-size="13">l</text><text x="6" y="50" font-size="13">w</text></svg>Rectangle<div class="f">l × w</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M35 20H110L85 70H10z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M35 20V70" stroke="#c0392b" stroke-dasharray="4 3"/><text x="40" y="50" font-size="13">h</text><text x="48" y="86" font-size="13">b</text></svg>Parallelogram<div class="f">b × h</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 8L100 45L60 82L20 45z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M60 8V82M20 45H100" stroke="#c0392b" stroke-dasharray="4 3"/><text x="64" y="30" font-size="12">d₁</text><text x="76" y="42" font-size="12">d₂</text></svg>Rhombus<div class="f">½d₁d₂ = b × h</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 8L95 35L60 82L25 35z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M60 8V82M25 35H95" stroke="#c0392b" stroke-dasharray="4 3"/></svg>Kite<div class="f">½d₁d₂</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M40 20H85L108 70H12z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M40 20V70" stroke="#c0392b" stroke-dasharray="4 3"/><text x="58" y="15" font-size="12">a</text><text x="58" y="86" font-size="12">b</text><text x="44" y="50" font-size="12">h</text></svg>Trapezoid<div class="f">½(a + b)h</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M70 10L108 70H12z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M70 10V70" stroke="#c0392b" stroke-dasharray="4 3"/><text x="74" y="48" font-size="12">h</text><text x="56" y="86" font-size="12">b</text></svg>Triangle<div class="f">½ × b × h</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 8L104 80H16z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><text x="56" y="88" font-size="12">s</text></svg>Equilateral triangle<div class="f">(√3 / 4)s²</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="36" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M60 45H96" stroke="#c0392b" stroke-width="2"/><text x="72" y="40" font-size="12">r</text></svg>Circle<div class="f">πr² · C = 2πr</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M40 10H80L100 45L80 80H40L20 45z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><g stroke="#1f6fc4" stroke-dasharray="3 3"><path d="M40 10L80 80M80 10L40 80M20 45H100"/></g><text x="56" y="8" font-size="12">s</text></svg>Regular hexagon<div class="f">(3√3 / 2)s²</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M10 60L45 12L112 34L60 82z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M10 60L112 34" stroke="#c0392b"/></svg>Any quadrilateral<div class="f">½(h₁ + h₂)d</div></div>
+<div class="card fcard"><svg class="ill" viewBox="0 0 120 90" aria-hidden="true"><path d="M20 75L45 15L105 75z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><text x="24" y="44" font-size="12">a</text><text x="78" y="44" font-size="12">b</text><text x="60" y="88" font-size="12">c</text></svg>Heron's formula<div class="f" style="font-size:15px">√[s(s−a)(s−b)(s−c)]<br>s = (a+b+c)/2</div></div>
+</div>
+<div class="tip"><b><span class="th">ทริคจำ "½ มาเมื่อมีทแยงหรือสามเหลี่ยม"</span><span class="eng">Trick: "½ comes with triangles and diagonals"</span></b> <span class="th">สามเหลี่ยม ½bh · ว่าว/ขนมเปียกปูน ½d₁d₂ · คางหมู ½(ผลบวกด้านขนาน)×สูง · ส่วนสี่เหลี่ยมมุมฉากและด้านขนาน ไม่มี ½</span><span class="eng">Triangle ½bh · kite/rhombus ½d₁d₂ · trapezoid ½(sum of parallel sides) × h · rectangles and parallelograms have no ½</span></div>
+</div></section>
+
+<!-- 8 COMPOUND -->
+<section class="band alt" id="compound"><div class="wrap">
+<h2><span class="th">8. พื้นที่รูปประกอบ (เฉลยหน้า 44–45)</span><span class="eng">8. Area of compound shapes (pages 44–45)</span></h2>
+<div class="tip g"><b><span class="th">3 ขั้นตอน</span><span class="eng">3 steps</span></b> <span class="th">1) <b>แบ่ง</b> รูปเป็นรูปที่รู้สูตร (หรือมองเป็นรูปใหญ่ <b>ลบ</b> ส่วนที่ขาด) 2) หาความยาวที่ขาดจากความยาวที่ให้มา 3) คำนวณแต่ละส่วนแล้ว <b>บวก/ลบ</b> ตอบพร้อมหน่วยกำลังสอง · ใช้ π ≈ 3.14</span><span class="eng">1) <b>Split</b> the shape into shapes you know (or take a big shape and <b>subtract</b> the missing part) 2) Work out missing lengths 3) Find each part, then <b>add/subtract</b>; give square units · use π ≈ 3.14</span></div>
+<div class="ex">
+<details class="sol"><summary><b>1)</b> <span class="th">ลูกศร</span><span class="eng">Arrow</span> → <span class="ans">48 in²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 220 170" aria-hidden="true"><path d="M20 55H140V25L200 85L140 145V115H20z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M140 55V115" stroke="#c0392b" stroke-dasharray="5 4"/><text x="80" y="90" text-anchor="middle" font-size="14">32</text><text x="162" y="90" text-anchor="middle" font-size="14">16</text><text x="80" y="48" text-anchor="middle" font-size="12">8 in</text><text x="8" y="90" font-size="12">4</text><text x="80" y="164" text-anchor="middle" font-size="12">12 in</text></svg>
+<div class="work"><div><span class="th">สี่เหลี่ยมผืนผ้า</span><span class="eng">Rectangle</span>: 8 × 4 = 32</div><div><span class="th">สามเหลี่ยม: ฐาน</span><span class="eng">Triangle: base</span> = 2 + 4 + 2 = 8, <span class="th">สูง</span><span class="eng">height</span> = 12 − 8 = 4 → ½ × 8 × 4 = 16</div><div class="ans">32 + 16 = 48 in²</div></div></div></details>
+
+<details class="sol"><summary><b>2)</b> <span class="th">รูปห้าเหลี่ยม</span><span class="eng">Pentagon</span> → <span class="ans">21.5 m²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 250 190" aria-hidden="true"><path d="M20 20H230L170 140L125 170L80 140z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M80 140H170" stroke="#c0392b" stroke-dasharray="5 4"/><text x="125" y="80" text-anchor="middle" font-size="14">20</text><text x="125" y="156" text-anchor="middle" font-size="12">1.5</text><text x="125" y="14" text-anchor="middle" font-size="12">7 m</text><text x="125" y="134" text-anchor="middle" font-size="12">3 m</text></svg>
+<div class="work"><div><span class="th">คางหมูบน: ด้านขนาน 7 กับ 3 สูง 4</span><span class="eng">Top trapezoid: parallel sides 7 and 3, height 4</span> → ½(7 + 3) × 4 = 20</div><div><span class="th">สามเหลี่ยมล่าง: ฐาน 3 สูง 5 − 4 = 1</span><span class="eng">Bottom triangle: base 3, height 5 − 4 = 1</span> → ½ × 3 × 1 = 1.5</div><div class="ans">20 + 1.5 = 21.5 m²</div><div style="font-size:14px;color:var(--mute)"><span class="th">สมมติว่ามุมล่างซ้ายและขวาอยู่ลึก 4 m เท่ากัน ตามที่โจทย์ให้ 4 m และแบ่งฐาน 2–3–2</span><span class="eng">Assumes both lower corners are 4 m down, as the 4 m label and the 2–3–2 split suggest.</span></div></div></div></details>
+
+<details class="sol"><summary><b>3)</b> <span class="th">สี่เหลี่ยมด้านขนานเอียง</span><span class="eng">Slanted parallelogram</span> → <span class="ans">24 ft²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 260 190" aria-hidden="true"><path d="M20 20L220 95V170L20 95z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><text x="120" y="110" text-anchor="middle" font-size="14">24</text><text x="226" y="136" font-size="12">3 ft</text><text x="120" y="186" text-anchor="middle" font-size="12">8 ft</text><text x="4" y="60" font-size="12">6</text></svg>
+<div class="work"><div><span class="th">มองเป็นสี่เหลี่ยมด้านขนานที่มีฐาน (ด้านตั้ง) 3 ft และสูง (ระยะแนวนอน) 8 ft</span><span class="eng">Treat it as a parallelogram with a vertical base of 3 ft and a horizontal height of 8 ft</span></div><div>A = b × h = 3 × 8 = <span class="ans">24 ft²</span></div><div><span class="th">ตรวจ: ความสูงรวม 6 ft = 3 (ด้านตั้ง) + 3 (ระยะที่เอียงลง)</span><span class="eng">Check: the total height 6 ft = 3 (the side) + 3 (the drop)</span></div></div></div></details>
+
+<details class="sol"><summary><b>4)</b> <span class="th">มงกุฎ</span><span class="eng">Crown</span> → <span class="ans">40.5 yd²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 220 160" aria-hidden="true"><path d="M20 20L80 80L110 20L140 80L200 20V140H20z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M20 20H200" stroke="#c0392b" stroke-dasharray="5 4"/><text x="110" y="115" text-anchor="middle" font-size="14">54 − 13.5</text><text x="110" y="156" text-anchor="middle" font-size="12">9 yd</text></svg>
+<div class="work"><div><span class="th">สี่เหลี่ยมเต็ม</span><span class="eng">Full rectangle</span>: 9 × 6 = 54</div><div><span class="th">รอยบาก 2 รูป แต่ละรูป: ฐาน (บน) 4.5 สูง 3</span><span class="eng">Two notches, each: top base 4.5, depth 3</span> → ½ × 4.5 × 3 = 6.75 × 2 = 13.5</div><div class="ans">54 − 13.5 = 40.5 yd²</div></div></div></details>
+
+<details class="sol"><summary><b>5)</b> <span class="th">รูปตัว C</span><span class="eng">C shape</span> → <span class="ans">76 m²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 160 180" aria-hidden="true"><path d="M20 20H140V44H68V116H116V164H20z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M20 44H68M20 116H68" stroke="#c0392b" stroke-dasharray="5 4"/><text x="80" y="36" text-anchor="middle" font-size="12">20</text><text x="44" y="84" text-anchor="middle" font-size="12">24</text><text x="68" y="144" text-anchor="middle" font-size="12">32</text></svg>
+<div class="work"><div><span class="th">แขนบน</span><span class="eng">Top arm</span>: 10 × 2 = 20</div><div><span class="th">เสากลาง: กว้าง 10 − 6 = 4 สูง 6</span><span class="eng">Middle column: width 10 − 6 = 4, height 6</span> → 24</div><div><span class="th">แขนล่าง</span><span class="eng">Bottom arm</span>: 8 × 4 = 32 <span style="color:var(--mute)">(12 − 2 − 6 = 4)</span></div><div class="ans">20 + 24 + 32 = 76 m²</div></div></div></details>
+
+<details class="sol"><summary><b>6)</b> <span class="th">บ้าน/ลูกศร</span><span class="eng">House arrow</span> → <span class="ans">483.4 cm²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 200 240" aria-hidden="true"><path d="M95 4L170 100H134V231H56V100H20z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M56 100H134M95 4V100" stroke="#c0392b" stroke-dasharray="5 4"/><text x="102" y="60" font-size="12">16</text><text x="95" y="170" text-anchor="middle" font-size="12">13 × 21.8</text><text x="36" y="114" font-size="11">6</text><text x="146" y="114" font-size="11">6</text></svg>
+<div class="work"><div><span class="th">① สามเหลี่ยม: ฐาน</span><span class="eng">① Triangle: base</span> = 6 + 13 + 6 = 25, <span class="th">สูง</span><span class="eng">height</span> 16 → ½ × 25 × 16 = 200</div><div><span class="th">② สี่เหลี่ยมผืนผ้า</span><span class="eng">② Rectangle</span>: 13 × 21.8 = 283.4</div><div class="ans">200 + 283.4 = 483.4 cm²</div><div style="font-size:14px;color:var(--mute)"><span class="th">22.2 cm เป็นด้านเอียง ไม่ต้องใช้ (ตัวหลอก)</span><span class="eng">22.2 cm is the slanted side; you do not need it.</span></div></div></div></details>
+
+<details class="sol"><summary><b>7)</b> MNOPQRS → <span class="ans">44.85 m²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 240 195" aria-hidden="true"><path d="M20 40L164 150H194V20H224V180H20z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M164 150V180" stroke="#c0392b" stroke-dasharray="5 4"/><text x="80" y="140" text-anchor="middle" font-size="13">① 30.6</text><text x="179" y="172" text-anchor="middle" font-size="10">②</text><text x="209" y="100" text-anchor="middle" font-size="11">③</text><text x="120" y="194" text-anchor="middle" font-size="12">10.2 m</text><text x="4" y="114" font-size="12">7</text></svg>
+<div class="work"><div><span class="th">เครื่องหมายขีดบอกว่า ② เป็นจัตุรัสด้าน 1.5 m และ ③ กว้าง 1.5 m</span><span class="eng">The tick marks show ② is a 1.5 m square and ③ is 1.5 m wide</span></div><div>① <span class="th">คางหมู กว้าง</span><span class="eng">trapezoid, width</span> 10.2 − 1.5 − 1.5 = 7.2 → ½(7 + 1.5) × 7.2 = 30.6</div><div>② 1.5 × 1.5 = 2.25 · ③ 1.5 × 8 = 12</div><div class="ans">30.6 + 2.25 + 12 = 44.85 m²</div></div></div></details>
+
+<details class="sol"><summary><b>8)</b> ABCDE → <span class="th">ต้องใช้ภาพที่ชัดกว่านี้</span><span class="eng">needs a clearer photo</span></summary><div class="work"><div><span class="th">วิธีทำ: ① สามเหลี่ยม ½ × ฐาน × 5.6 · ② สี่เหลี่ยมผืนผ้า กว้าง × 5.6 · ③ และ ④ สามเหลี่ยมมุมฉาก สูงรูปละ 2.8 (ครึ่งหนึ่งของ 5.6) ให้นำมาบวกกัน</span><span class="eng">Method: ① triangle ½ × base × 5.6 · ② rectangle width × 5.6 · ③ and ④ right triangles, each 2.8 tall (half of 5.6), then add.</span></div><div style="color:var(--warn)"><span class="th">ในรูปถ่าย เครื่องหมายขีดบนเส้นด้านบนและเส้น ED = 8.4 m อ่านไม่ชัดว่าแบ่งความยาวกันอย่างไร จึงยังหาคำตอบที่เป็นตัวเลขไม่ได้ ถ้าส่งรูปข้อ 8 ที่ชัดขึ้นมา จะเติมเฉลยให้</span><span class="eng">In the photo, the tick marks on the top edge and on ED = 8.4 m are too blurry to tell how the lengths split, so there is no numeric answer yet. Send a clearer photo of question 8 and the answer will be added.</span></div></div></details>
+
+<details class="sol"><summary><b>9)</b> <span class="th">เห็ด</span><span class="eng">Mushroom</span> (ft) → <span class="ans">210.93 ft²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 160 195" aria-hidden="true"><path d="M20 76A56 56 0 0 1 132 76z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><rect x="44" y="76" width="64" height="64" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><rect x="20" y="140" width="112" height="40" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><text x="76" y="62" text-anchor="middle" font-size="11">r = 7</text><text x="76" y="112" text-anchor="middle" font-size="11">8 × 8</text><text x="76" y="165" text-anchor="middle" font-size="11">14 × 5</text></svg>
+<div class="work"><div><span class="th">เส้นผ่านศูนย์กลางครึ่งวงกลม = ฐาน 14 → r = 7 · ก้านกว้าง 14 − 3 − 3 = 8</span><span class="eng">Semicircle diameter = base 14 → r = 7 · stem width 14 − 3 − 3 = 8</span></div><div><span class="th">ก้านสูง</span><span class="eng">Stem height</span> = 20 − 7 − 5 = 8</div><div>½ × 3.14 × 7² = 76.93 · 8 × 8 = 64 · 14 × 5 = 70</div><div class="ans">76.93 + 64 + 70 = 210.93 ft²</div></div></div></details>
+
+<details class="sol"><summary><b>10)</b> <span class="th">เห็ด</span><span class="eng">Mushroom</span> (cm) → <span class="ans">643.33 cm²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 160 220" aria-hidden="true"><path d="M15 105A65 65 0 0 1 145 105z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><rect x="45" y="105" width="70" height="70" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><rect x="15" y="175" width="130" height="35" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><text x="80" y="90" text-anchor="middle" font-size="11">r = 13</text><text x="80" y="144" text-anchor="middle" font-size="11">14 × 14</text><text x="80" y="197" text-anchor="middle" font-size="11">26 × 7</text></svg>
+<div class="work"><div>r = 26 ÷ 2 = 13 · <span class="th">ก้านกว้าง</span><span class="eng">stem width</span> 26 − 6 − 6 = 14, <span class="th">สูง</span><span class="eng">height</span> 14</div><div>½ × 3.14 × 13² = 265.33 · 14 × 14 = 196 · 26 × 7 = 182</div><div class="ans">265.33 + 196 + 182 = 643.33 cm²</div></div></div></details>
+
+<details class="sol"><summary><b>11)</b> <span class="th">ลูกศรมีรอยบาก</span><span class="eng">Notched arrow</span> → <span class="ans">24 m²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 270 140" aria-hidden="true"><path d="M20 20H170L256.6 70L170 120H20L106.6 70z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M20 20V120M170 20V120" stroke="#c0392b" stroke-dasharray="5 4"/><text x="128" y="74" text-anchor="middle" font-size="13">6 × 4</text><text x="95" y="14" text-anchor="middle" font-size="12">6 m</text></svg>
+<div class="work"><div><span class="th">รอยบากด้านซ้าย = สามเหลี่ยมด้านเท่า ด้าน 4 m · ปลายด้านขวา = สามเหลี่ยมด้านเท่า ด้าน 4 m เหมือนกัน</span><span class="eng">The left notch is an equilateral triangle with 4 m sides, and so is the tip on the right</span></div><div><span class="th">ตัดออกเท่าไร ก็เติมกลับเท่านั้น → เหลือสี่เหลี่ยมผืนผ้า</span><span class="eng">What is cut off is added back, so it is just the rectangle</span></div><div class="ans">6 × 4 = 24 m²</div></div></div></details>
+
+<details class="sol"><summary><b>12)</b> <span class="th">รูปมีส่วนโค้ง</span><span class="eng">Shape with an arc</span> → <span class="ans">≈ 280.86 m²</span></summary><div class="shape"><svg class="ill" viewBox="0 0 210 195" aria-hidden="true"><path d="M115 20A75 75 0 0 1 190 95L180 182H85L40 95z" fill="#dbe9fb" stroke="#1f6fc4" stroke-width="2"/><path d="M40 95H190M115 20V95" stroke="#c0392b" stroke-dasharray="5 4"/><text x="85" y="80" text-anchor="middle" font-size="11">①</text><text x="145" y="72" text-anchor="middle" font-size="11">②</text><text x="122" y="145" text-anchor="middle" font-size="11">③</text><text x="78" y="16" text-anchor="middle" font-size="11">9.4</text><text x="132" y="192" text-anchor="middle" font-size="11">11.9</text></svg>
+<div class="work"><div>① <span class="th">สามเหลี่ยม</span><span class="eng">triangle</span>: ½ × 9.4 × 9.4 = 44.18</div><div>② <span class="th">เสี้ยววงกลม</span><span class="eng">quarter circle</span>: ¼ × 3.14 × 9.4² = 69.36</div><div>③ <span class="th">คางหมู: ด้านบน</span><span class="eng">trapezoid: top</span> 9.4 + 9.4 = 18.8, <span class="th">ล่าง</span><span class="eng">bottom</span> 11.9, <span class="th">สูง</span><span class="eng">height</span> 20.3 − 9.4 = 10.9 → ½(18.8 + 11.9) × 10.9 = 167.32</div><div class="ans">44.18 + 69.36 + 167.32 ≈ 280.86 m²</div><div style="font-size:14px;color:var(--mute)"><span class="th">ในรูปเขียน "203 m" ซึ่งน่าจะหมายถึง 20.3 m และมุมซ้ายอยู่ระดับเดียวกับจุดศูนย์กลาง ห่าง 9.4 m</span><span class="eng">The figure says "203 m", which is most likely 20.3 m; the left corner is level with the centre, 9.4 m away.</span></div></div></div></details>
+</div>
+</div></section>
+
+<!-- 9 QUIZ -->
+<section class="band" id="quiz"><div class="wrap">
+<h2><span class="th">9. แบบทดสอบเลือกตอบ</span><span class="eng">9. Multiple-choice quiz</span></h2>
+<p><span class="th">โจทย์เป็นภาษาอังกฤษตามหนังสือ 3 ระดับ ระดับละ 20 ข้อ แตะตัวเลือกแล้วเฉลยทันที เตรียมกระดาษทดและเครื่องคิดเลขไว้</span><span class="eng">Questions are in English like the book: 3 levels, 20 each. Tap an answer to check it. Keep scrap paper and a calculator handy.</span></p>
+<div class="lv" role="group" aria-label="Level">
+<button data-lv="0" aria-pressed="true">Easy (20)</button><button data-lv="1" aria-pressed="false">Medium (20)</button><button data-lv="2" aria-pressed="false">Hard (20)</button>
+</div>
+<div class="score" id="score" aria-live="polite"></div>
+<ol class="qz" id="qList"></ol>
+<button id="reset" style="margin-top:16px"><span class="th">ทำระดับนี้ใหม่</span><span class="eng">Restart this level</span></button>
+</div></section>
+
+<footer><span class="th">สรุปจาก Additional Mathematics 2 (MA21202) โรงเรียนสวนกุหลาบวิทยาลัย ธนบุรี · Unit 1 การวัด และ Unit 2 พื้นที่รูปเรขาคณิต</span><span class="eng">Summary of Additional Mathematics 2 (MA21202), Suankularb Wittayalai Thonburi School · Unit 1 Measurement and Unit 2 Area of geometric shapes</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bi=(t,e)=>`<span class="th">${t}</span><span class="eng">${e}</span>`;
+/* ---------- language ---------- */
+function setLang(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+document.title=l==='en'?'Additional Maths M.1':'คณิตศาสตร์เสริม ม.1';
+document.querySelectorAll('.top button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+try{localStorage.setItem('m1lang',l)}catch(e){}}
+document.querySelectorAll('.top button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let st='th';try{st=localStorage.getItem('m1lang')||'th'}catch(e){}if(location.hash==='#en')st='en';setLang(st);
+/* ---------- converter (factors to a base unit) ---------- */
+const U={
+length:{th:'ความยาว',en:'Length',base:'m',u:{mm:.001,cm:.01,m:1,km:1000,in:.0254,ft:.3048,yd:.9144,mi:1609.3,wa:2,sen:40}},
+area:{th:'พื้นที่',en:'Area',base:'m²',u:{'cm²':1e-4,'m²':1,'km²':1e6,'in²':6.4516e-4,'ft²':.0929,'yd²':.8361,acre:4046.856,'sq wa':4,ngan:400,rai:1600}},
+volume:{th:'ปริมาตร',en:'Volume',base:'cm³',u:{'mm³':.001,'cm³ / mL':1,L:1000,'m³':1e6,'in³':16.387,'ft³':28316.847,tsp:5,tbsp:15,cup:240}},
+mass:{th:'น้ำหนัก',en:'Mass',base:'kg',u:{mg:1e-6,g:.001,kg:1,ton:1000,lb:1/2.2}},
+time:{th:'เวลา',en:'Time',base:'s',u:{s:1,min:60,h:3600,day:86400,week:604800}}};
+let ty='length';
+$('#ctype').innerHTML=Object.entries(U).map(([k,v])=>`<button data-t="${k}" aria-pressed="${k===ty}">${bi(v.th,v.en)}</button>`).join('');
+function fill(){const keys=Object.keys(U[ty].u);
+$('#cf').innerHTML=keys.map(k=>`<option>${k}</option>`).join('');$('#ct').innerHTML=keys.map(k=>`<option>${k}</option>`).join('');
+const d={length:['m','km'],area:['m²','rai'],volume:['L','cm³ / mL'],mass:['lb','kg'],time:['h','s']}[ty];$('#cf').value=d[0];$('#ct').value=d[1];conv()}
+const fmt=x=>{if(!isFinite(x))return '—';const a=Math.abs(x);if(a!==0&&(a<1e-4||a>=1e12))return x.toExponential(4).replace('e',' × 10^');return (+x.toPrecision(8)).toLocaleString('en-US',{maximumFractionDigits:6})};
+function conv(){const v=+$('#cv').value,f=U[ty].u[$('#cf').value],t=U[ty].u[$('#ct').value],r=v*f/t;
+$('#cOut').textContent=`${fmt(v)} ${$('#cf').value} = ${fmt(r)} ${$('#ct').value}`;
+const k=f/t;$('#cHow').innerHTML=bi(`1 ${$('#cf').value} = ${fmt(k)} ${$('#ct').value} → คูณด้วย ${fmt(k)}`,`1 ${$('#cf').value} = ${fmt(k)} ${$('#ct').value} → multiply by ${fmt(k)}`)}
+$('#ctype').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;ty=b.dataset.t;document.querySelectorAll('#ctype button').forEach(c=>c.setAttribute('aria-pressed',c===b));fill()});
+['#cv','#cf','#ct'].forEach(s=>$(s).addEventListener('input',conv));fill();
+/* ---------- quiz ---------- */
+const QZ=[[
+["1 m = ? cm",["10","100","1,000","0.01"],1,"1 m = 100 cm"],
+["1 km = ? m",["100","10","1,000","10,000"],2,"1 km = 1,000 m"],
+["12 inches = ?",["1 yard","1 foot","1 mile","1 meter"],1,"12 in = 1 ft"],
+["3 feet = ?",["1 yard","1 inch","1 mile","1 meter"],0,"3 ft = 1 yd"],
+["1 inch = ? cm",["2.54","30.48","0.9144","1.6093"],0,"1 in = 2.54 cm"],
+["In the Thai system, 4 sok = ?",["1 khuep","1 wa","1 sen","1 yot"],1,"4 sok = 1 wa"],
+["1 rai = ? m²",["400","4","1,600","100"],2,"1 rai = 1,600 m²"],
+["1 ngan = ? square wa",["100","400","4","1,600"],0,"100 sq wa = 1 ngan"],
+["1 m² = ? cm²",["100","1,000","10,000","1,000,000"],2,"(100 cm)² = 10,000 cm²"],
+["1 liter = ? cm³",["10","100","1,000","10,000"],2,"1 L = 1,000 cm³"],
+["1 kg ≈ ? pounds",["1.2","2.2","3.2","0.45"],1,"1 kg = 2.2 lb"],
+["The SI base unit of mass is the …",["gram","kilogram","pound","newton"],1,"The base unit is the kilogram (kg)"],
+["The SI base unit of temperature is the …",["kelvin","degree Celsius","degree Fahrenheit","joule"],0,"kelvin (K)"],
+["Area of a 5 m × 3 m rectangle",["8 m²","15 m²","16 m²","30 m²"],1,"5 × 3 = 15 m²"],
+["Area of a triangle with base 10 cm and height 6 cm",["60 cm²","30 cm²","16 cm²","32 cm²"],1,"½ × 10 × 6 = 30 cm²"],
+["Which is the area formula of a circle?",["2πr","πr²","πd","2πr²"],1,"Area = πr² (2πr is the circumference)"],
+["A segment joining two points on a circle through its centre is a …",["radius","chord","diameter","circumference"],2,"That is the diameter"],
+["A triangle with three equal sides is …",["isosceles","scalene","equilateral","right"],2,"Equilateral = 3 equal sides"],
+["A quadrilateral with exactly one pair of parallel sides is a …",["rhombus","trapezoid","kite","square"],1,"Trapezoid"],
+["1 hour = ? seconds",["60","600","3,600","360"],2,"60 × 60 = 3,600 s"]
+],[
+["Convert 85 m to km",["8.5 km","0.85 km","0.085 km","8,500 km"],2,"85 ÷ 1,000 = 0.085 km"],
+["228 inches = ? feet",["18","19","20","21"],1,"228 ÷ 12 = 19 ft"],
+["334 inches = ?",["27 ft 10 in","27 ft 8 in","28 ft 2 in","26 ft 10 in"],0,"334 ÷ 12 = 27 r 10"],
+["10.75 feet = ?",["10 ft 7.5 in","10 ft 9 in","10 ft 75 in","11 ft"],1,"0.75 × 12 = 9 in"],
+["200 m² = ? cm²",["20,000","200,000","2,000,000","20,000,000"],2,"200 × 10,000"],
+["3 rai 2 ngan = ? square wa",["320","1,400","1,200","3,200"],1,"14 ngan × 100 = 1,400"],
+["10,000 m² = ?",["6 rai 1 ngan","6 rai 25 sq wa","5 rai 3 ngan","62 rai 2 ngan"],0,"10,000 = 6 × 1,600 + 400 → 6 rai 1 ngan"],
+["A 25 m × 48 m plot of land = ? square wa",["300","1,200","4,800","600"],0,"1,200 m² ÷ 4 = 300"],
+["12 m³ = ? cm³",["12,000","1,200,000","12,000,000","120,000"],2,"12 × 1,000,000"],
+["3,580,000 cm³ = ? m³",["35.8","3.58","358","0.358"],1,"÷ 1,000,000"],
+["0.4 m/s = ? km/h",["1.44","0.144","14.4","4"],0,"0.4 × 3.6"],
+["1 km = ? sen (1 wa ≈ 2 m)",["20","25","40","50"],1,"1 sen = 40 m → 1,000 ÷ 40 = 25"],
+["Arrow: rectangle 8 in × 4 in, triangle base 8 in, height 4 in. Area?",["32 in²","40 in²","48 in²","56 in²"],2,"32 + 16 = 48"],
+["Trapezoid with parallel sides 7 m and 3 m, height 4 m",["20 m²","40 m²","10 m²","84 m²"],0,"½(7 + 3) × 4 = 20"],
+["Kite with diagonals 10 cm and 6 cm",["60 cm²","30 cm²","16 cm²","32 cm²"],1,"½ × 10 × 6 = 30"],
+["Circle with r = 7 cm (π = 22/7)",["44 cm²","154 cm²","49 cm²","308 cm²"],1,"22/7 × 49 = 154"],
+["You exchange US dollars for Thai baht at a booth. Which rate is used?",["Buying rate","Selling rate","Average rate","No rate"],0,"The booth buys your dollars"],
+["2,000 HKD at a selling rate of 4.29 baht costs …",["8,520 baht","8,580 baht","466 baht","8,600 baht"],1,"2,000 × 4.29"],
+["Five $50 notes at a buying rate of 33.51 give …",["8,377.50 baht","8,387.50 baht","1,675.50 baht","8,350 baht"],0,"250 × 33.51"],
+["A square has a diagonal of 10 cm. Its area is …",["100 cm²","50 cm²","20 cm²","25 cm²"],1,"½d² = ½ × 100 = 50"]
+],[
+["8 pikas = 1 m and 7 chus = 2 yd. 60 pikas = ? chus",["28.71","26.25","32.81","24.00"],0,"7.5 m × 7 ÷ 1.8288 ≈ 28.71"],
+["480,000 cm² = ? square pikas (8 pikas = 1 m)",["3,072","384","6,144","30,720"],0,"1 sq pika = 12.5² = 156.25 cm²"],
+["4.5 × 10²⁰ mm³ = ? km³",["4.5","45","450","4,500"],2,"1 km³ = 10¹⁸ mm³"],
+["Fish tank 1.5 ft × 3 ft × 2 ft holds about …",["254.9 L","9.0 L","84.9 L","2,549 L"],0,"9 ft³ × 28,316.847 cm³ ÷ 1,000"],
+["90 ft²/min = ? in²/h",["12,960","777,600","5,400","7,776"],1,"90 × 144 × 60"],
+["3.6 km/h² = ? m/s²",["1","0.001","0.000278","0.0036"],2,"3,600 ÷ 3,600² = 1/3,600"],
+["10 g/cm³ per minute = ? kg/m³ per second",["166.67","10,000","600,000","0.1667"],0,"10,000 ÷ 60"],
+["Square-prism bottle: base perimeter 24 cm, height 15 cm. How many tablespoons?",["36","108","540","180"],0,"540 cm³ ÷ 15 cm³"],
+["Two boxes of six 250-cc cartons at 63 baht per box, or two 1-L cartons at 40 baht each. Which is cheaper per liter?",["The 1-liter cartons (40 baht/L)","The 250-cc cartons (42 baht/L)","They cost the same","Cannot be compared"],0,"126 ÷ 3 = 42 vs 80 ÷ 2 = 40"],
+["Panipak weighs 110.22 lb. Flyweight is under 49 kg. She must lose …",["more than 1.1 kg","0.1 kg","11 kg","61.22 kg"],0,"110.22 ÷ 2.2 = 50.1 kg"],
+["30,336 baht buys 800 euros. The rate is …",["37.92, selling rate","37.92, buying rate","37.65, selling rate","37.45, buying rate"],0,"30,336 ÷ 800; the booth sells euros"],
+["14,500 baht → yen at a selling rate of 0.21300 (smallest note 1,000 yen)",["68,000 yen + 16 baht change","68,075 yen","68,000 yen + 0 baht","67,000 yen + 229 baht"],0,"68,000 × 0.213 = 14,484"],
+["C shape: top arm 10 × 2, middle 4 × 6, bottom arm 8 × 4. Total area?",["76 m²","96 m²","120 m²","64 m²"],0,"20 + 24 + 32"],
+["Triangle base 25 cm, height 16 cm on top of a 13 cm × 21.8 cm rectangle",["483.4 cm²","683.4 cm²","200 cm²","522.4 cm²"],0,"200 + 283.4"],
+["9 yd × 6 yd rectangle with two triangular notches (top 4.5 yd, depth 3 yd each)",["54 yd²","40.5 yd²","27 yd²","45 yd²"],1,"54 − 13.5"],
+["Mushroom: semicircle r = 7, stem 8 × 8, base 14 × 5 (π = 3.14)",["210.93 ft²","288 ft²","134 ft²","154.93 ft²"],0,"76.93 + 64 + 70"],
+["A 6 × 4 rectangle with an equilateral notch (side 4) cut out and an equal triangle added",["24 m²","30.93 m²","17.07 m²","32 m²"],0,"The cut and the added triangle cancel"],
+["Heron's formula: triangle with sides 3, 4, 5",["6","12","7.5","10"],0,"s = 6 → √(6·3·2·1) = 6"],
+["Area of a regular hexagon with side 2",["6√3","3√3","12","4√3"],0,"(3√3/2) × 4 = 6√3"],
+["Area of an equilateral triangle with side 6",["9√3","18","36√3","12√3"],0,"(√3/4) × 36 = 9√3"]
+]];
+const notes=[bi('ระดับง่าย: ความสัมพันธ์ของหน่วยและสูตรพื้นฐาน','Easy: unit facts and basic formulas'),bi('ระดับกลาง: แปลงหน่วย แลกเงิน และคำนวณพื้นที่ขั้นเดียว','Medium: conversions, exchange and one-step areas'),bi('ระดับยาก: โจทย์หลายขั้น หน่วยอัตรา และรูปประกอบ','Hard: multi-step problems, rates and compound shapes')];
+const ABCD=['A','B','C','D'];let lv=0,ans=[{},{},{}];
+function score(){const a=ans[lv],ks=Object.keys(a).filter(k=>!k.endsWith('p')),n=ks.length,r=ks.filter(k=>a[k]===true).length,done=n===QZ[lv].length;
+$('#score').innerHTML=bi(`คะแนน ${r} / 20 · ทำแล้ว ${n} ข้อ`,`Score ${r} / 20 · answered ${n}`)+(done?' — '+(r>=16?bi('เยี่ยมมาก พร้อมสอบ','excellent, ready for the test'):r>=12?bi('ดีแล้ว ทวนข้อที่ผิด','good, review the ones you missed'):bi('ทวนเนื้อหาแล้วลองใหม่','review and try again')):'')+`<br><span style="font-size:15px;color:var(--mute)">${notes[lv]}</span>`}
+function draw(){const a=ans[lv];
+$('#qList').innerHTML=QZ[lv].map((q,i)=>{const p=a[i]!==undefined;
+return `<li><div>${q[0]}</div><div class="opts">${q[1].map((o,j)=>{let c='';if(p){if(j===q[2])c='right';else if(a[i+'p']===j)c='wrong'}return `<button data-i="${i}" data-o="${j}" class="${c}"${p?' disabled':''}>${ABCD[j]}. ${o}</button>`}).join('')}</div><div class="fb">${p?(a[i]?'<b style="color:var(--acc)">'+bi('ถูกต้อง!','Correct!')+'</b> ':'<b style="color:var(--warn)">'+bi('ยังไม่ถูก','Not quite.')+'</b> '+bi('คำตอบคือ ','Answer: ')+ABCD[q[2]]+' · ')+q[3]:''}</div></li>`}).join('');score()}
+$('#qList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.o;ans[lv][i]=j===QZ[lv][i][2];ans[lv][i+'p']=j;draw()});
+document.querySelectorAll('.lv button').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;document.querySelectorAll('.lv button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()}));
+$('#reset').addEventListener('click',()=>{ans[lv]={};draw()});
+draw();
+}
+</script>
+</body>
+</html>

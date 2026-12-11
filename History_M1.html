@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History M.1 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly history tutor; short English sentences, key names in bold
+   IDEA: an explorer's map table — regions of Thailand and Southeast Asia, each state a pin card
+   PICTURE: a region board at the top; tap a region to see its ancient states and key words
+   COLOUR and TYPE: navy ink #1E2761, old-map sand, terracotta accent; Mitr headings + Sarabun body
+   LAYOUT: back link, exam card + region board, chapter links, tables and cards that stack on a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#1E2761,#e9edff);--soft:light-dark(#f7f1e6,#1d1f45);
+--line:light-dark(#e2d6bf,#353a78);--ter:light-dark(#b5532c,#f0906a);--sea:light-dark(#2d7da8,#7cc4ef);
+--ok:light-dark(#137a43,#4fd18b);--bad:light-dark(#c0262d,#ff6b70);--mute:light-dark(#5e6185,#aab0dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.5vw,48px)}h2{font-size:clamp(25px,4vw,33px)}h3{font-size:20px}
+.top{padding:10px max(5vw,16px) 0;background:var(--soft)}.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(160deg,var(--soft),var(--bg) 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.lead{font-size:19px;color:var(--mute)}
+.exam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.exam div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.exam b{display:block;font-family:Mitr,sans-serif;font-size:26px;color:var(--ter)}
+.board{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pin{border:1px solid var(--line);border-inline-start:6px solid var(--ter);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.pin h3{font-size:17px;margin:0 0 4px}.pin p{margin:0;font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;background:var(--soft)}
+.nav span{flex:none;align-self:center;font-size:13px;color:var(--mute);padding:0 4px}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip{border-inline-start:6px solid var(--ter);background:light-dark(#fbefe7,#2e1f26);padding:14px 18px;border-radius:10px;margin:16px 0}
+.tip.s{border-color:var(--sea);background:light-dark(#e8f3fa,#16264f)}
+.tip b:first-child{font-family:Mitr,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+.unit{display:inline-block;font-family:Mitr,sans-serif;font-size:14px;background:var(--ter);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.unit.u2{background:var(--sea)}
+ul.t{margin:6px 0;padding-inline-start:20px}
+.mt{margin-top:24px}
+.rev{display:grid;gap:12px}
+details.r{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.r summary{cursor:pointer;font-weight:600;min-height:32px}
+.key{background:light-dark(#e6f6ec,#123a2a);border-radius:10px;padding:8px 12px;margin-top:8px}
+.no{color:var(--mute);font-size:15px}
+.ill{width:100%;height:auto;display:block;color:var(--ink)}.ill text{font-family:Sarabun,sans-serif;fill:currentColor}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button[aria-pressed=true]{background:var(--ter);color:#fff;border-color:var(--ter)}
+.qz{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.qz>li{counter-increment:e;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.qz>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:Mitr;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}.opts button{text-align:start;border-radius:12px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button.right{border-color:var(--ok);background:light-dark(#e6f6ec,#123a2a)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#3d1820)}
+.fb{font-size:15px;margin-top:6px}.score{font-family:Mitr,Sarabun,sans-serif;font-size:19px;margin:4px 0 14px}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><a href="index.html">← All subjects</a></div>
+
+<header class="band hero">
+<div class="wrap hgrid">
+<div>
+<h1>History M.1<br>Midterm Review</h1>
+<p class="lead">Unit 3: prehistory in Southeast Asia, the 13 ancient states in Thailand, and how they shaped Thailand. Unit 2 notes are below as well.</p>
+<div class="exam"><div><b>31</b>questions</div><div><b>30</b>multiple choice (15 marks)</div><div><b>1</b>writing (5 marks)</div></div>
+<p class="no" style="margin:0">Test covers Unit 3 (book pages 97–119) and the worksheet.</p>
+</div>
+<div class="board">
+<h3>The 13 ancient states: tap a region</h3>
+<div class="tabs" role="group" aria-label="Region" id="regTabs"></div>
+<div class="pins" id="pins" aria-live="polite"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav">
+<span>Unit 3</span><a href="#pre">1. Prehistory</a><a href="#states">2. 13 ancient states</a><a href="#infl">3. Influences on Thailand</a><a href="#review">4. Review answers</a><a href="#writing">5. Writing practice</a>
+<span>Unit 2</span><a href="#geo">6. Geography</a><a href="#human">7. Humans & resources</a><a href="#sea">8. SEA ancient states</a><a href="#belief">9. Beliefs & religions</a>
+<a href="#quiz">10. Mock tests</a>
+</nav>
+
+<!-- 1 PREHISTORY -->
+<section class="band" id="pre"><div class="wrap">
+<span class="unit">Unit 3</span>
+<h2>1. Prehistoric settlement in Southeast Asia</h2>
+<div class="grid">
+<div class="card"><h3>What is prehistory?</h3><b>Prehistory</b> is the time <b>before writing</b>. We learn about it from things people left behind, not from written records.</div>
+<div class="card"><h3>Prehistoric evidence</h3><ul class="t"><li>Cave paintings</li><li>Stone and <b>metal tools</b> (bronze, iron)</li><li><b>Pottery</b></li><li><b>Wooden boats</b> and wooden coffins</li></ul></div>
+<div class="card"><h3>NOT prehistory</h3><ul class="t"><li><b>Alphabet</b> / writing → this is what <i>ends</i> prehistory</li><li><b>Buddhism</b> → arrived later, in the historical period</li></ul></div>
+</div>
+<div class="tip"><b>Memory trick: "No letters, no history book"</b> If something needs writing or a world religion, it is <b>history</b>. If it is made of stone, clay, metal or wood with no writing, it can be <b>prehistory</b>.</div>
+<div class="card"><h3>Ban Chiang</h3>The famous prehistoric site in Thailand known for <b>pottery painted with red-coloured circle and swirl patterns</b>. The review marks <b>"Red-coloured circles / Ban Chiang"</b> as the correct pair. "Rock salt / Ban Chiang" and "Wooden boat-shaped coffins / Ob Luang" are the wrong pairs.</div>
+</div></section>
+
+<!-- 2 STATES -->
+<section class="band alt" id="states"><div class="wrap">
+<span class="unit">Unit 3</span>
+<h2>2. The 13 ancient states</h2>
+<table class="stack">
+<thead><tr><th>Region</th><th>State</th><th>Key words to remember</th></tr></thead>
+<tbody>
+<tr><td>North</td><td><b>Hariphunjaya</b></td><td>Queen <b>Jamadevi</b> · <b>Lamphun</b> · Chinese name <b>Ni Wang Kok</b> ("Kingdom of the Queen")</td></tr>
+<tr><td>North</td><td><b>Yonok Chiang Saen</b></td><td>Ended by <b>flood and invasion</b></td></tr>
+<tr><td>North</td><td><b>Lanna</b></td><td><b>Chiang Mai</b> · <b>Ping and Wang Rivers</b> · Chinese name <b>Babaisifu</b> · later <b>annexed by Siam</b></td></tr>
+<tr><td>Northeast</td><td><b>Sri Kotrabun</b></td><td><b>Nakhon Phanom</b> · <b>Phra That Phanom</b> · lotus-shaped stupa · beliefs in <b>Naga</b> and spirits</td></tr>
+<tr><td>Northeast</td><td><b>Sri Chanasa</b></td><td><b>Mun-Chi River</b> basin</td></tr>
+<tr><td>Northeast</td><td><b>Lan Xang</b></td><td><b>Vientiane</b> and <b>Champasak</b> (Laos)</td></tr>
+<tr><td>Northeast</td><td><b>Ancient Khmer</b></td><td><b>Devaraja</b> (God-King) · <b>Four Pillars</b> system</td></tr>
+<tr><td>Central</td><td><b>Dvaravati</b></td><td><b>Nakhon Pathom</b></td></tr>
+<tr><td>Central</td><td><b>Lavo</b></td><td><b>Lopburi</b> · <b>Lopburi-Pasak Rivers</b></td></tr>
+<tr><td>Central</td><td><b>Suphannabhumi</b></td><td>Central plains (U Thong area)</td></tr>
+<tr><td>East side</td><td><b>Funan</b></td><td><b>Ponds and canals</b> were built · <b>currency</b> was first used in the region · located on the <b>east</b> side (not west)</td></tr>
+<tr><td>South</td><td><b>Tambralinga</b></td><td><b>Nakhon Si Thammarat</b> · King <b>Sri Thammasokkarat</b> · land <b>between the seas</b> · <b>Mahayana Buddhism</b></td></tr>
+<tr><td>South</td><td><b>Srivijaya</b></td><td>Island and peninsula trading state (see Unit 2)</td></tr>
+</tbody></table>
+<div class="tip"><b>Memory trick: count them by region "3 – 4 – 3 – 1 – 2"</b><br>North <b>3</b> (Hari, Yonok, Lanna) · Northeast <b>4</b> (Kotrabun, Chanasa, Lan Xang, Khmer) · Central <b>3</b> (Dvaravati, Lavo, Suphannabhumi) · East <b>1</b> (Funan) · South <b>2</b> (Tambralinga, Srivijaya) = <b>13</b></div>
+<div class="grid">
+<div class="card"><h3>Match the river</h3><ul class="t"><li>Ping and Wang → <b>Lanna</b></li><li>Mun-Chi → <b>Sri Chanasa</b></li><li>Lopburi-Pasak → <b>Lavo</b> (not Hariphunjaya)</li></ul></div>
+<div class="card"><h3>Match the Chinese name</h3><ul class="t"><li><b>Ni Wang Kok</b> = Hariphunjaya (the Queen's kingdom → Queen Jamadevi)</li><li><b>Babaisifu</b> = Lanna</li></ul></div>
+<div class="card"><h3>Match the city</h3><ul class="t"><li>Lamphun → Hariphunjaya</li><li>Chiang Mai → Lanna</li><li>Nakhon Pathom → Dvaravati</li><li>Lopburi → Lavo</li><li>Nakhon Phanom → Sri Kotrabun</li><li>Nakhon Si Thammarat → Tambralinga</li></ul></div>
+<div class="card"><h3>How did they end?</h3><ul class="t"><li>Yonok Chiang Saen → <b>flood and invasion</b></li><li>Lanna → <b>annexed by Siam</b></li></ul><p class="no" style="margin:6px 0 0">"Tambralinga / annexed by Ancient Khmer" is marked as a wrong pair in the review.</p></div>
+</div>
+</div></section>
+
+<!-- 3 INFLUENCES -->
+<section class="band" id="infl"><div class="wrap">
+<span class="unit">Unit 3</span>
+<h2>3. Influences of ancient states on Thailand</h2>
+<table class="stack">
+<thead><tr><th>From</th><th>What Thailand adopted</th></tr></thead>
+<tbody>
+<tr><td><b>India</b></td><td><b>Manu Thammasat</b> (law) · <b>Hinduism / Brahmanism</b> · <b>Bia</b> (cowrie seashells used as money) · <b>Sanskrit and Pali</b></td></tr>
+<tr><td><b>China</b></td><td><b>Trading ships</b> · <b>counting and measurement</b> · <b>metal money</b> · <b>lion dance</b> · <b>Romance of the Three Kingdoms</b></td></tr>
+<tr><td><b>Ancient Khmer</b></td><td><b>Four Pillars system</b> (four ministries) · <b>Devaraja</b> (God-King)</td></tr>
+</tbody></table>
+<div class="grid mt">
+<div class="card"><h3>Ideas of kingship</h3><ul class="t"><li><b>Devaraja</b> = <b>God-King</b> (from Khmer and Brahmanism)</li><li><b>Dhammaraja</b> = king who rules with <b>Buddhist teaching</b></li><li><b>Paternalism</b> = <b>father–son</b> (king cares for people like a father)</li></ul></div>
+<div class="card"><h3>Law</h3>The law model for <b>early Rattanakosin</b> was <b>Phra Thammasat</b>. Manu Thammasat came from India.</div>
+<div class="card"><h3>Respecting nature</h3><b>Rain ceremony</b> and <b>Ploughing ceremony</b> respect nature. Both link to <b>Brahmanism</b>.</div>
+<div class="card"><h3>Literature vs other arts</h3>Literature: <b>Ong-karn Chaeng Nam</b>, <b>Romance of the Three Kingdoms</b>.<br>NOT literature: <b>Nang Talung</b> (shadow puppet show) and <b>bell-shaped chedi</b> (architecture).</div>
+</div>
+<div class="tip"><b>Memory trick: "India gives Gods and Laws, China gives Coins and Kingdoms, Khmer gives the King and Four Pillars"</b><br>India → Hinduism, Manu law · China → metal money, Three Kingdoms · Khmer → God-King, Four Pillars</div>
+<div class="tip s"><b>Three kings, three pictures</b> Deva<b>raja</b> = a king on a <b>god's throne</b> · Dhamma<b>raja</b> = a king holding <b>Buddha's teaching</b> · Paternalism = a king holding his <b>child's hand</b></div>
+</div></section>
+
+<!-- 4 REVIEW -->
+<section class="band alt" id="review"><div class="wrap">
+<span class="unit">Unit 3</span>
+<h2>4. Review deck answers (21 questions)</h2>
+<p>These follow the answers marked on the teacher's review slides. Tap to check yourself.</p>
+<div class="rev" id="revList"></div>
+</div></section>
+
+<!-- 5 WRITING -->
+<section class="band" id="writing"><div class="wrap">
+<span class="unit">Unit 3</span>
+<h2>5. Writing question practice (5 marks)</h2>
+<div class="tip s"><b>5-mark formula: P-E-E</b> <b>P</b>oint (answer the question in one sentence) → <b>E</b>xamples (2–3 facts with names) → <b>E</b>xplain (why it matters today). Aim for 5–7 sentences.</div>
+<details class="r"><summary>Practice 1: How did ancient states influence the development of Thailand?</summary><div class="key"><b>Model answer.</b> Ancient states and foreign cultures shaped Thailand's government, law, religion and daily life. From India, Thailand received Hinduism-Brahmanism and the Manu Thammasat law, which later developed into Phra Thammasat, the law model of early Rattanakosin. From the Ancient Khmer, Thai kings adopted the idea of Devaraja, the God-King, and the Four Pillars system of four ministries. From China, Thailand learned about trading ships, counting and measurement, and metal money, and enjoyed culture such as the lion dance and the Romance of the Three Kingdoms. Ceremonies such as the rain and ploughing ceremonies, linked to Brahmanism, are still held today. These influences show that Thailand grew by blending many cultures.</div></details>
+<details class="r mt"><summary>Practice 2: Compare Devaraja, Dhammaraja and Paternalism.</summary><div class="key"><b>Model answer.</b> These are three ideas about kingship. Devaraja means God-King; it came from the Ancient Khmer and Brahmanism, and it makes the king sacred and powerful. Dhammaraja means a king who rules with Buddhist teaching, so he must be fair and moral. Paternalism means a father–son relationship, where the king looks after his people like a father cares for his children. Thai kingship mixed these ideas, so the king was respected as sacred but also expected to be kind and righteous.</div></details>
+<details class="r mt"><summary>Practice 3: Choose one ancient state in Thailand and describe it.</summary><div class="key"><b>Model answer (Hariphunjaya).</b> Hariphunjaya was an ancient state in the North of Thailand, centred at Lamphun. Its first ruler was Queen Jamadevi, and Chinese records called it Ni Wang Kok, which means the Kingdom of the Queen. It was an important early state in the North before Lanna became powerful. Today, Lamphun still has many old temples that remind people of Hariphunjaya.</div></details>
+</div></section>
+
+<!-- 6 GEOGRAPHY -->
+<section class="band alt" id="geo"><div class="wrap">
+<span class="unit u2">Unit 2</span>
+<h2>6. Factors that shaped Southeast Asia: topography</h2>
+<p>Three factors influenced how states rose and fell: <b>topography</b>, <b>humans</b> and <b>resources</b> (book pages 34–42).</p>
+<div class="grid">
+<div class="card"><h3>Two parts</h3><b>1. Mainland</b> · <b>2. Maritime (islands)</b>, separated from the Malay Peninsula at the <b>Strait of Malacca</b>.<br><b>ASEAN</b> now has <b>11</b> countries (with Timor-Leste).<br><b>Malaysia</b> counts as both mainland and island.</div>
+<div class="card"><h3>Mainland</h3>Complex <b>mountain ranges from south China</b>, running north to south · valleys are the origins of rivers · rivers start from the <b>Tibetan highlands / Himalaya Plateau</b> (the Mekong is 4,909 km long) · coastal areas · natural boundaries</div>
+<div class="card"><h3>Islands</h3>Some islands are active volcanoes on the <b>Ring of Fire</b> → earthquakes, most often in <b>Indonesia and the Philippines</b>. The land is fertile, and coastlines block wind and waves, good for sea travel and trade.</div>
+</div>
+<div class="grid mt">
+<div class="card"><h3>Climate</h3>Generally <b>hot</b> (tropical). The main factor for rainy and dry seasons on the mainland is the <b>monsoon</b>:<ul class="t"><li>From the <b>Indian Ocean</b>: brings moisture (May–Sep)</li><li>From <b>Siberia and south China</b>: brings cold, dry air</li></ul>Average temperature about 18–25°C, very suited to human settlement.</div>
+<div class="card"><h3>Island facts</h3><ul class="t"><li><b>Indonesia</b> lies on the equator → <b>rain all year</b>; it has the <b>most islands</b></li><li><b>Borneo</b> (Kalimantan) is shared by 3 countries: Indonesia (largest part), Malaysia (Sarawak, Sabah), Brunei</li><li>The region has about 10,000 islands; the <b>Philippines</b> (about 7,000 islands) is easternmost and faces at least <b>5 typhoons a year</b></li></ul></div>
+</div>
+</div></section>
+
+<!-- 7 HUMANS -->
+<section class="band" id="human"><div class="wrap">
+<span class="unit u2">Unit 2</span>
+<h2>7. Humans and resources</h2>
+<div class="grid">
+<div class="card"><h3>Why humans moved</h3>People spread from Africa (<b>Out of Africa Theory</b>) for two reasons:<ol style="padding-inline-start:22px;margin:6px 0 0"><li><b>Settlement</b>: to find a better place for food and living (water, soil, minerals, forest, farm and fishery products)</li><li><b>Political and trade expansion</b>: to expand power, wealth and stability; this led to trade, wars and attempts to monopolise</li></ol></div>
+<div class="card"><h3>Three periods of SEA history</h3><ol style="padding-inline-start:22px;margin:0"><li><b>Ancient states and kingdoms</b> (pp. 42–58)</li><li><b>Western colonisation</b> (pp. 59–71)</li><li><b>Independent states after WWII</b> (pp. 72–83)</li></ol><p style="margin:8px 0 0">Ancient states were large city-state communities from the <b>Iron Age</b>, built around <b>water sources</b>.</p></div>
+</div>
+</div></section>
+
+<!-- 8 SEA STATES -->
+<section class="band alt" id="sea"><div class="wrap">
+<span class="unit u2">Unit 2</span>
+<h2>8. Ancient states of Southeast Asia (page 85 worksheet)</h2>
+<div class="grid">
+<div class="card"><h3>West</h3>Sri Ksetra · Mon · Myanmar</div>
+<div class="card"><h3>Centre</h3>Dvaravati</div>
+<div class="card"><h3>East</h3>Funan · Champa · Vietnam · Ancient Khmer · Lan Xang</div>
+<div class="card"><h3>Islands & Strait of Malacca</h3>Srivijaya · states on Java · Malacca</div>
+</div>
+<div class="tip"><b>Memory trick "West-3, East-5"</b> West: <b>S</b>ri Ksetra, <b>M</b>on, <b>M</b>yanmar ("SMM") · East: <b>F</b>unan, <b>C</b>hampa, <b>V</b>ietnam, <b>K</b>hmer, <b>L</b>an Xang ("Fun Cats Visit Khmer Land")</div>
+<table class="stack mt">
+<thead><tr><th>Clue (page 85)</th><th>Kingdom</th><th>Region</th></tr></thead>
+<tbody>
+<tr><td>Bagan, a splendid capital with many Buddhist stupas (over 2,500); used to be a British colony</td><td><b>Myanmar</b></td><td>West</td></tr>
+<tr><td>Received help from pirates, developed quickly, allied with China</td><td><b>Malacca</b></td><td>Island</td></tr>
+<tr><td>Called itself Ramen Raman; culture praised by Bagan; annexed to Myanmar</td><td><b>Mon</b></td><td>West</td></tr>
+<tr><td>Between Tonle Sap and the Mekong Delta; port city Oc-Eo</td><td><b>Funan</b></td><td>East</td></tr>
+<tr><td>Wealth from monopolised trade and protection tax; strong navy</td><td><b>Srivijaya</b></td><td>Island</td></tr>
+<tr><td>The only land-locked state; original people were the Ka; colonised by France</td><td><b>Lan Xang</b></td><td>East</td></tr>
+<tr><td>A Pyu state on the China–India trade route; invaded by Nan Zhao</td><td><b>Sri Ksetra</b></td><td>West</td></tr>
+<tr><td>Easternmost on the peninsula (present-day Vietnam); skilled at marine navigation</td><td><b>Champa</b></td><td>East</td></tr>
+<tr><td>A state from about the 3rd century BE; occupied by China; colonised by France at the end of the 24th century BE</td><td><b>Vietnam</b></td><td>East</td></tr>
+<tr><td>Angkor era founded by King Jayavarman II, centre in Siem Reap; ruled from the Mekong Delta to the Mun-Chi basin and Chao Phraya</td><td><b>Ancient Khmer</b></td><td>East</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- 9 BELIEFS -->
+<section class="band" id="belief"><div class="wrap">
+<span class="unit u2">Unit 2</span>
+<h2>9. Beliefs and religions in Southeast Asia</h2>
+<svg class="ill" viewBox="0 0 900 120" style="max-width:900px;margin:0 auto 16px" aria-label="Order of beliefs">
+<g font-size="15" text-anchor="middle">
+<rect x="10" y="30" width="190" height="60" rx="14" fill="#7a9e5a"/><text x="105" y="66" style="fill:#fff;font-weight:700">1. Local beliefs</text>
+<rect x="240" y="30" width="190" height="60" rx="14" fill="#2d7da8"/><text x="335" y="66" style="fill:#fff;font-weight:700">2. Buddhism</text>
+<rect x="470" y="30" width="190" height="60" rx="14" fill="#b5532c"/><text x="565" y="58" style="fill:#fff;font-weight:700">3. Brahmanism-</text><text x="565" y="78" style="fill:#fff;font-weight:700">Hinduism</text>
+<rect x="700" y="30" width="190" height="60" rx="14" fill="#5e4b8b"/><text x="795" y="58" style="fill:#fff;font-weight:700">4. Islam and</text><text x="795" y="78" style="fill:#fff;font-weight:700">Christianity</text>
+</g>
+<g stroke="#8a7f6a" stroke-width="3"><path d="M202 60h34M432 60h34M662 60h34"/></g>
+<text x="450" y="16" text-anchor="middle" font-size="13">Order of arrival, following the class key takeaways</text>
+</svg>
+<div class="grid">
+<div class="card"><h3>Local beliefs (pp. 54–55)</h3><ul class="t"><li>Came <b>first</b>; belief in natural and supernatural powers</li><li>Shown concretely through <b>symbols and idols</b></li><li><b>Rituals</b> ask for help and protection</li><li>Worship of <b>ancestors and natural forces</b> (family and farming life)</li><li>Old and new beliefs are <b>blended</b></li><li><b>Naga</b> is respected by Thais, Laotians and Cambodians; in Myanmar spirits are worshipped alongside Buddhism</li></ul></div>
+<div class="card"><h3>Brahmanism-Hinduism (pp. 55–56)</h3><ul class="t"><li>From <b>India</b>, about 5,000 years ago</li><li>Many gods, such as the <b>Trimurti</b></li><li>Goal: break free from <b>reincarnation</b> and reunite with <b>Brahman</b></li><li>Rulers accepted it because it made the ruler a <b>god-king</b> → stability and legitimacy</li><li>Its gods did not conflict with local nature worship</li></ul></div>
+<div class="card"><h3>Buddhism (pp. 56–58)</h3><ul class="t"><li>From India; <b>Mahayana</b> (with Bodhisattvas) was accepted by rulers of Java, Dvaravati, Bagan and the Khmer at times</li><li><b>Vietnam</b> practises Mahayana, which came from <b>China</b></li><li><b>Theravada</b> grew strong in the 18th century BE with royal support</li><li>Kings used the <b>ten royal virtues</b> to connect with people</li></ul></div>
+<div class="card"><h3>Islam and Christianity (p. 58)</h3><ul class="t"><li><b>Islam</b>: Arabian Peninsula, 622 AD, one God, <b>3 sects</b> (Sunni, Shia, Sufi); spread through <b>trade with Indian Muslim traders</b>; local rulers set up Islamic states</li><li><b>Christianity</b>: centre in the Vatican, led by the Pope; came after the sea route to Asia was found (20th century BE); converted <b>the Philippines and South Vietnam</b></li></ul></div>
+</div>
+<div class="tip"><b>Watch out!</b> In the class true/false practice, "Brahmanism spread into Southeast Asia <i>before</i> Buddhism" is <b>false</b>, and "rulers accepted <i>Buddhism</i> because it made them god-kings" is <b>false</b>. It was <b>Brahmanism-Hinduism</b> that made rulers god-kings.</div>
+</div></section>
+
+<!-- 10 QUIZ -->
+<section class="band alt" id="quiz"><div class="wrap">
+<h2>10. Mock tests</h2>
+<p>Tap an answer to check it. The Unit 3 set has 30 questions, the same number as the multiple-choice part of the midterm.</p>
+<div class="lv" role="group" aria-label="Set">
+<button data-lv="0" aria-pressed="true">Unit 3 mock (30)</button><button data-lv="1" aria-pressed="false">Unit 2 (20)</button>
+</div>
+<div class="score" id="score" aria-live="polite"></div>
+<ol class="qz" id="qList"></ol>
+<button id="reset" style="margin-top:16px">Restart this set</button>
+</div></section>
+
+<footer>Based on the M.1 Unit 3 midterm review slides and Unit 2 lesson slides (book pages 34–59, 85).</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- region board ---------- */
+const R=[
+['North',[['Hariphunjaya','Queen Jamadevi · Lamphun · Ni Wang Kok'],['Yonok Chiang Saen','Ended by flood and invasion'],['Lanna','Chiang Mai · Ping & Wang Rivers · Babaisifu · annexed by Siam']]],
+['Northeast',[['Sri Kotrabun','Nakhon Phanom · Phra That Phanom · Naga'],['Sri Chanasa','Mun-Chi River basin'],['Lan Xang','Vientiane and Champasak'],['Ancient Khmer','Devaraja · Four Pillars']]],
+['Central',[['Dvaravati','Nakhon Pathom'],['Lavo','Lopburi · Lopburi-Pasak Rivers'],['Suphannabhumi','Central plains']]],
+['East',[['Funan','Ponds and canals · first currency in the region']]],
+['South',[['Tambralinga','Nakhon Si Thammarat · Sri Thammasokkarat · between the seas · Mahayana'],['Srivijaya','Sea trading state']]]];
+const esc=t=>t;
+$('#regTabs').innerHTML=R.map((r,i)=>`<button data-r="${i}" aria-pressed="${i===0}">${r[0]} (${r[1].length})</button>`).join('');
+function showR(i){$('#pins').innerHTML=R[i][1].map(s=>`<div class="pin"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+document.querySelectorAll('#regTabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===i))}
+$('#regTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showR(+b.dataset.r)});showR(0);
+/* ---------- review answers ---------- */
+const RV=[
+['Which words are NOT related to prehistory? (cave painting, metal tools, pottery, wooden boat, Buddhism, alphabet)','<b>Buddhism, Alphabet</b> — prehistory is before writing; Buddhism came in the historical period.'],
+['Which pair is correct? (Rock salt / Ban Chiang · Red-coloured circles / Ban Chiang · Wooden boat-shaped coffins / Ob Luang)','<b>Red-coloured circles / Ban Chiang</b>'],
+['Which pairs are correct? (Mun-Chi River / Sri Chanasa · Lopburi-Pasak Rivers / Hariphunjaya · Ping and Wang Rivers / Lanna)','<b>Mun-Chi / Sri Chanasa</b> and <b>Ping and Wang / Lanna</b> (Lopburi-Pasak belongs to Lavo)'],
+['Which ancient states are NOT in the North?','<b>Lan Xang, Tambralinga, Lavo, Dvaravati</b> (North = Hariphunjaya, Yonok Chiang Saen, Lanna)'],
+['Which ancient states are in the Northeast?','<b>Sri Kotrabun, Lan Xang, Ancient Khmer</b>'],
+['Which pairs are correct? (Lanna / annexed by Siam · Yonok Chiang Saen / flood and invasion · Tambralinga / annexed by Ancient Khmer)','<b>Lanna / annexed by Siam</b> and <b>Yonok Chiang Saen / flood and invasion</b>'],
+['Odd one out: Hariphunjaya, Queen Jamadevi, Ni Wang Kok, Mun-Chi Rivers, Lamphun, Babaisifu','<b>Mun-Chi Rivers, Babaisifu</b> — the rest are all about Hariphunjaya.'],
+['Odd one out: Nakhon Pathom, Lopburi, Chiang Mai, Nakhon Si Thammarat, Nakhon Phanom, Ancient Khmer','<b>Ancient Khmer</b> — the rest are centres of states in Thailand.'],
+['Odd one out: Nakhon Si Thammarat, Sri Thammasokkarat, Babaisifu, between the seas, Mahayana Buddhism, Funan','<b>Babaisifu, Funan</b> — the rest are about Tambralinga.'],
+['Odd one out: Nakhon Phanom, Manu Thammasat, Phra That Phanom, beliefs in Naga and spirits, lotus-shaped stupa, Mun-Chi Rivers','<b>Manu Thammasat</b> — it is an Indian law, not about Sri Kotrabun.'],
+['Which one was adopted from Ancient Khmer?','<b>Four Pillars system</b> (ministries)'],
+['Which were adopted from India?','<b>Manu Thammasat, Hinduism, Bia (seashells)</b>'],
+['Which were adopted from China?','<b>Trading ships, counting and measurement, metal money, lion dance, Romance of the Three Kingdoms</b>'],
+['Which one was the law model for early Rattanakosin?','<b>Phra Thammasat</b>'],
+['Which is related to Lan Xang?','<b>Champasak and Vientiane</b>'],
+['Which ones are about respecting nature?','<b>Rain ceremony, Ploughing ceremony</b>'],
+['Which religion do the rain and ploughing ceremonies link to?','<b>Brahmanism</b>'],
+['Odd one out: Ancient Khmer, Pali, Lai Sue Tai, Sanskrit','<b>Ancient Khmer</b> (marked as the answer on the slide)'],
+['Which are NOT related to literature?','<b>Nang Talung, bell-shaped chedi</b> (Ong-karn Chaeng Nam and Romance of the Three Kingdoms are literature)'],
+['Which are NOT related to Funan?','<b>"It was located on the west side of Thai states"</b> and <b>"Trading systems in Thai states adopted from Funan"</b>'],
+['What is the meaning of Devaraja?','<b>God-King</b>']];
+$('#revList').innerHTML=RV.map((r,i)=>`<details class="r"><summary>${i+1}. ${r[0]}</summary><div class="key">${r[1]}</div></details>`).join('');
+/* ---------- mock tests ---------- */
+const QZ=[[
+["Prehistory is the period …",["before writing was used","after Buddhism arrived","during the Ayutthaya period","when the Thai alphabet was created"],0,"No writing = prehistory"],
+["Which is NOT prehistoric evidence?",["Cave painting","Pottery","An alphabet inscription","Metal tools"],2,"Writing ends prehistory"],
+["Pottery with red-coloured circle patterns is famous at …",["Ob Luang","Ban Chiang","Lavo","Lan Xang"],1,"Red-coloured circles / Ban Chiang"],
+["Which state is in the South?",["Lavo","Lanna","Sri Kotrabun","Tambralinga"],3,"Tambralinga = Nakhon Si Thammarat"],
+["Which group lists only northern states?",["Hariphunjaya, Lanna, Yonok Chiang Saen","Lanna, Lavo, Funan","Dvaravati, Lanna, Lan Xang","Tambralinga, Lanna, Hariphunjaya"],0,"North = Hariphunjaya, Yonok, Lanna"],
+["Queen Jamadevi is linked to …",["Lanna","Hariphunjaya","Lavo","Funan"],1,"Hariphunjaya, Lamphun"],
+["The Chinese name 'Ni Wang Kok' (Kingdom of the Queen) refers to …",["Tambralinga","Lanna","Hariphunjaya","Lavo"],2,"Queen Jamadevi's kingdom"],
+["'Babaisifu' is the Chinese name of …",["Lanna","Hariphunjaya","Funan","Srivijaya"],0,"Babaisifu = Lanna"],
+["How did Lanna come to an end?",["A great flood","It was annexed by Siam","It was colonised by France","It was conquered by Funan"],1,"Lanna / annexed by Siam"],
+["How did Yonok Chiang Saen come to an end?",["Annexed by Siam","Colonised by Britain","Flood and invasion","Merged with Funan"],2,"Yonok / flood and invasion"],
+["The Lopburi-Pasak Rivers are linked to …",["Hariphunjaya","Lavo","Lanna","Sri Chanasa"],1,"Lavo = Lopburi"],
+["The Mun-Chi River basin is linked to …",["Sri Chanasa","Lanna","Tambralinga","Dvaravati"],0,"Mun-Chi / Sri Chanasa"],
+["Nakhon Phanom and Phra That Phanom belong to …",["Lan Xang","Sri Kotrabun","Ancient Khmer","Suphannabhumi"],1,"Sri Kotrabun"],
+["King Sri Thammasokkarat and 'the land between the seas' describe …",["Funan","Srivijaya","Lavo","Tambralinga"],3,"Tambralinga"],
+["Which cities are related to Lan Xang?",["Lamphun and Lampang","Korat and Phimai","Champasak and Vientiane","U Thong and Nakhon Pathom"],2,"Lan Xang = Laos"],
+["Nakhon Pathom was an important centre of …",["Dvaravati","Lanna","Sri Kotrabun","Tambralinga"],0,"Dvaravati"],
+["Which state is NOT in the Northeast?",["Sri Kotrabun","Lan Xang","Ancient Khmer","Tambralinga"],3,"Tambralinga is in the South"],
+["Which statement about Funan is correct?",["It was on the west side of Thai states","Ponds and canals were built","It was in the North","It invented the Thai alphabet"],1,"Funan built ponds and canals"],
+["The Four Pillars system (ministries) was adopted from …",["China","India","Ancient Khmer","Funan"],2,"Khmer"],
+["Manu Thammasat came from …",["India","China","Mon only","Funan"],0,"Indian law"],
+["The Romance of the Three Kingdoms came from …",["India","China","Ancient Khmer","Lanna"],1,"China"],
+["Metal money and counting and measurement were adopted from …",["China","India","Ancient Khmer","Srivijaya"],0,"China"],
+["The law model for early Rattanakosin was …",["Manu Thammasat","Mon Laws","Phra Thammasat","Four Pillars"],2,"Phra Thammasat"],
+["'Devaraja' means …",["Father–son","King with Buddhist teaching","God-King","People's leader"],2,"Deva = god, raja = king"],
+["A king who rules with Buddhist teaching follows the idea of …",["Devaraja","Dhammaraja","Paternalism","Four Pillars"],1,"Dhamma = Buddhist teaching"],
+["Paternalism describes a relationship like …",["God and king","Father and son","Teacher and monk","Merchant and buyer"],1,"Father–son"],
+["The rain and ploughing ceremonies link to …",["Christianity","Islam","Brahmanism","Buddhism only"],2,"Brahmanism"],
+["Which one is about respecting nature?",["Ploughing ceremony","Paternalism","Sanskrit","Christianity"],0,"Rain and ploughing ceremonies"],
+["Which one is literature?",["Nang Talung","Bell-shaped chedi","Ong-karn Chaeng Nam","Lion dance"],2,"Ong-karn Chaeng Nam"],
+["Which was NOT adopted from India?",["Hinduism","Manu Thammasat","Four Pillars system","Bia (seashells)"],2,"Four Pillars came from Khmer"]
+],[
+["How many countries are in ASEAN at present?",["9","10","11","12"],2,"11, with Timor-Leste"],
+["Which country is counted as both mainland and island?",["Thailand","Malaysia","Laos","Indonesia"],1,"Peninsular Malaysia + Sarawak and Sabah"],
+["The rivers of mainland SEA start from …",["the Ganges River","the Himalaya / Tibetan Plateau","the Huang He River","the Strait of Malacca"],1,"Tibetan highlands"],
+["Which countries have earthquakes most often?",["Malaysia and Thailand","Vietnam and the Philippines","Indonesia and the Philippines","Myanmar and Brunei"],2,"Ring of Fire"],
+["The main factor for rainy and dry seasons on the mainland is …",["the Sunda plate","the equator","the monsoon","the size of the continent"],2,"Monsoon"],
+["Countries on the equator such as Indonesia have …",["hot and dry weather","rain all year","severe earthquakes only","snow in winter"],1,"Equator + monsoons"],
+["Which island is shared by three countries?",["Sumatra","Java","Borneo","New Guinea"],2,"Indonesia, Malaysia, Brunei"],
+["Which country has the most islands?",["Indonesia","Vietnam","Philippines","Malaysia"],0,"Indonesia"],
+["Why did early humans move? (choose the best answer)",["For settlement and for political and trade expansion","Only to escape volcanoes","Only to build temples","To find snow"],0,"Two reasons in the lesson"],
+["Bagan, with over 2,500 stupas, was the capital of …",["Mon","Myanmar","Champa","Funan"],1,"Myanmar (West)"],
+["Which state got help from pirates and was allied with China?",["Srivijaya","Malacca","Champa","Lan Xang"],1,"Malacca (Island)"],
+["The state that called itself Ramen Raman was …",["Mon","Sri Ksetra","Funan","Vietnam"],0,"Mon (West)"],
+["Oc-Eo was the port city of …",["Champa","Funan","Srivijaya","Malacca"],1,"Funan"],
+["Which state was rich from monopolised trade and had a strong navy?",["Srivijaya","Lan Xang","Mon","Dvaravati"],0,"Srivijaya"],
+["The only land-locked state, colonised by France, was …",["Vietnam","Lan Xang","Champa","Ancient Khmer"],1,"Lan Xang"],
+["A Pyu state invaded by Nan Zhao was …",["Sri Ksetra","Mon","Myanmar","Funan"],0,"Sri Ksetra"],
+["Angkor was founded by King Jayavarman II with its centre in …",["Phnom Penh","Siem Reap","Hue","Vientiane"],1,"Ancient Khmer"],
+["Which came first in Southeast Asia?",["Buddhism","Brahmanism-Hinduism","Local beliefs","Islam and Christianity"],2,"Local beliefs"],
+["Mahayana Buddhism came to Vietnam from …",["India","Japan","China","Thailand"],2,"China"],
+["Which two states converted to Christianity?",["Indonesia and Malaysia","The Philippines and South Vietnam","Thailand and Cambodia","Singapore and Brunei"],1,"Philippines and South Vietnam"]
+]];
+const AB=['A','B','C','D'];let lv=0,ans=[{},{}];
+function score(){const a=ans[lv],ks=Object.keys(a).filter(k=>!k.endsWith('p')),n=ks.length,r=ks.filter(k=>a[k]===true).length,t=QZ[lv].length;
+$('#score').innerHTML=`Score ${r} / ${t} · answered ${n}`+(n===t?(r/t>=.8?' — excellent, ready for the test!':r/t>=.6?' — good, review the ones you missed':' — read the notes again and retry'):'')}
+function draw(){const a=ans[lv];
+$('#qList').innerHTML=QZ[lv].map((q,i)=>{const p=a[i]!==undefined;
+return `<li><div>${q[0]}</div><div class="opts">${q[1].map((o,j)=>{let c='';if(p){if(j===q[2])c='right';else if(a[i+'p']===j)c='wrong'}return `<button data-i="${i}" data-o="${j}" class="${c}"${p?' disabled':''}>${AB[j]}. ${o}</button>`}).join('')}</div><div class="fb">${p?(a[i]?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--bad)">Not quite.</b> Answer: '+AB[q[2]]+' · ')+q[3]:''}</div></li>`}).join('');score()}
+$('#qList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.o;ans[lv][i]=j===QZ[lv][i][2];ans[lv][i+'p']=j;draw()});
+document.querySelectorAll('.lv button').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;document.querySelectorAll('.lv button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()}));
+$('#reset').addEventListener('click',()=>{ans[lv]={};draw()});
+draw();
+}
+</script>
+</body>
+</html>

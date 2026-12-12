@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geography M.1 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly geography tutor; short English sentences, key words in bold
+   IDEA: an explorer's desk — globe, clock and atlas of Thailand and Asia
+   PICTURE: a live world-time calculator at the top
+   COLOUR and TYPE: navy #1E2761, sea blue, leaf green accent; Mitr headings + Sarabun body
+   LAYOUT: back link, exam card + time machine, chapter links, tables and cards that stack on a phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#1E2761,#e9edff);--soft:light-dark(#f7f1e6,#1d1f45);
+--line:light-dark(#e2d6bf,#353a78);--ter:light-dark(#1f7a55,#5fd3a0);--sea:light-dark(#2d7da8,#7cc4ef);
+--ok:light-dark(#137a43,#4fd18b);--bad:light-dark(#c0262d,#ff6b70);--mute:light-dark(#5e6185,#aab0dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.5vw,48px)}h2{font-size:clamp(25px,4vw,33px)}h3{font-size:20px}
+.top{padding:10px max(5vw,16px) 0;background:var(--soft)}.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(160deg,var(--soft),var(--bg) 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.lead{font-size:19px;color:var(--mute)}
+.exam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.exam div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.exam b{display:block;font-family:Mitr,sans-serif;font-size:26px;color:var(--ter)}
+.board{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pin{border:1px solid var(--line);border-inline-start:6px solid var(--ter);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.pin h3{font-size:17px;margin:0 0 4px}.pin p{margin:0;font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;background:var(--soft)}
+.nav span{flex:none;align-self:center;font-size:13px;color:var(--mute);padding:0 4px}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip{border-inline-start:6px solid var(--ter);background:light-dark(#fbefe7,#2e1f26);padding:14px 18px;border-radius:10px;margin:16px 0}
+.tip.s{border-color:var(--sea);background:light-dark(#e8f3fa,#16264f)}
+.tip b:first-child{font-family:Mitr,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+.unit{display:inline-block;font-family:Mitr,sans-serif;font-size:14px;background:var(--ter);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.unit.u2{background:var(--sea)}
+ul.t{margin:6px 0;padding-inline-start:20px}
+.mt{margin-top:24px}
+.rev{display:grid;gap:12px}
+details.r{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.r summary{cursor:pointer;font-weight:600;min-height:32px}
+.key{background:light-dark(#e6f6ec,#123a2a);border-radius:10px;padding:8px 12px;margin-top:8px}
+.no{color:var(--mute);font-size:15px}
+.ill{width:100%;height:auto;display:block;color:var(--ink)}.ill text{font-family:Sarabun,sans-serif;fill:currentColor}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button[aria-pressed=true]{background:var(--ter);color:#fff;border-color:var(--ter)}
+.qz{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.qz>li{counter-increment:e;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.qz>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:Mitr;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}.opts button{text-align:start;border-radius:12px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button.right{border-color:var(--ok);background:light-dark(#e6f6ec,#123a2a)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#3d1820)}
+.fb{font-size:15px;margin-top:6px}.score{font-family:Mitr,Sarabun,sans-serif;font-size:19px;margin:4px 0 14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+figure.ph{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure.ph a{display:block;line-height:0}
+figure.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+figure.ph figcaption{padding:8px 12px 10px;font-size:15px}
+figure.ph figcaption b{display:block;font-family:Mitr,Sarabun,sans-serif;font-weight:500}
+figure.ph .off{aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:14px;padding:10px;text-align:center;line-height:1.4}
+.pin img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:6px;background:var(--bg)}
+.qimg{display:block;max-width:300px;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:8px 0}
+.credit{font-size:13px;color:var(--mute)}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.clock{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px}
+.clock label{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+.clock select,.clock input{font:inherit;width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--soft);color:var(--ink)}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{margin-top:14px;padding:14px;border-radius:14px;background:var(--soft);font-size:17px}
+.out b.big{display:block;font-family:Mitr,sans-serif;font-size:34px;color:var(--ter)}
+.steps{margin:6px 0 0;padding-inline-start:20px;font-size:15px}
+.unit.u3{background:#7a4fc4}
+.tip{background:light-dark(#e9f6ef,#13302a)}.tip.s{background:light-dark(#e8f3fa,#16264f)}
+.tf{display:inline-block;min-width:3.2em;text-align:center;border-radius:8px;padding:0 6px;font-weight:700}
+.tf.T{background:light-dark(#e6f6ec,#123a2a);color:var(--ok)}.tf.F{background:light-dark(#fdeaea,#3d1820);color:var(--bad)}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><a href="index.html">← All subjects</a></div>
+<header class="band hero"><div class="wrap hgrid">
+<div><span class="unit">M.1 Geography</span>
+<h1>Geography Review</h1>
+<p class="lead">Tools and time zones, Thailand, and Asia, in short notes you can remember.</p>
+<div class="exam"><div><b>Unit 1</b>Instruments & time zones (p.1–16)</div><div><b>Unit 3</b>Geography of Asia (p.60–82)</div><div><b>Unit 2</b>Thailand (p.23–56), extra</div></div>
+<div class="tip s"><b>Midterm topics:</b> Unit 1 and Unit 3. Unit 2 is here too, for practice.</div></div>
+<div class="clock"><h3>World time machine</h3>
+<div class="crow"><div><label for="cA">If it is … in</label><select id="cA"></select></div><div><label for="tA">time</label><input id="tA" type="time" value="14:00"></div></div>
+<label for="cB">what time is it in</label><select id="cB"></select>
+<div class="out" id="out" aria-live="polite"></div></div>
+</div></header>
+<nav class="nav" aria-label="Chapters"><span>Unit 1</span><a href="#tools">1 Tools</a><a href="#time">2 Time zones</a><a href="#u1ws">3 Worksheets</a><span>Unit 2</span><a href="#th">4 Thailand</a><a href="#thr">5 Regions</a><span>Unit 3</span><a href="#asia">6 Asia's land</a><a href="#reg">7 6 regions</a><a href="#clim">8 Climate</a><a href="#pop">9 People</a><a href="#quiz">10 Mock tests</a></nav>
+
+<section class="band" id="tools"><div class="wrap">
+<span class="unit">Unit 1</span><h2>1. Geographical instruments</h2>
+<div class="grid">
+<div class="card"><h3>Globe</h3>A scaled <b>model of the Earth</b>, round like the Earth. We use it to study:<ul class="t"><li>the Earth's <b>rotation: west → east</b> (counterclockwise), axis tilted <b>23.5°</b></li><li>the 7 continents and each country's location</li><li>the Earth's orbit around the Sun</li><li>meridians and parallels</li></ul></div>
+<div class="card"><h3>Map</h3>A scaled-down drawing on a <b>flat surface</b>. It saves time and money, gives information about places, and helps us manage land and navigate.
+<ul class="t"><li><b>General reference map</b>: general physical features, natural and man-made</li><li><b>Thematic map</b>: one specific topic, e.g. rainfall, population</li></ul></div>
+<div class="card"><h3>Compass, aerial photo, satellite image</h3><ul class="t"><li><b>Compass</b>: shows direction (N, S, E, W = cardinal directions)</li><li><b>Aerial photograph</b>: taken by a camera on an <b>aircraft</b></li><li><b>Satellite image</b>: from a satellite; captures light in a <b>wide range of frequencies</b></li></ul></div>
+</div>
+<h3 class="mt">The coordinate system</h3><svg class="ill" style="max-width:720px" viewBox="0 0 640 300" role="img" aria-label="Globe with lines of latitude and longitude">
+<circle cx="150" cy="150" r="118" fill="none" stroke="currentColor" stroke-width="3"/>
+<g fill="none" stroke="#2d7da8" stroke-width="2"><ellipse cx="150" cy="150" rx="118" ry="34" stroke-width="3" stroke="#c0262d"/><path d="M50 88 Q150 112 250 88"/><path d="M50 212 Q150 236 250 212"/></g>
+<g fill="none" stroke="#1f7a55" stroke-width="2"><line x1="150" y1="32" x2="150" y2="268" stroke-width="3"/><ellipse cx="150" cy="150" rx="60" ry="118"/></g>
+<text x="152" y="26" font-size="15">North Pole</text><text x="152" y="288" font-size="15">South Pole</text>
+<line x1="272" y1="150" x2="300" y2="150" stroke="#c0262d" stroke-width="3"/><text x="306" y="155" font-size="16" style="fill:#c0262d">Equator = 0° latitude</text>
+<line x1="248" y1="95" x2="300" y2="95" stroke="#2d7da8" stroke-width="2"/><text x="306" y="100" font-size="16" style="fill:#2d7da8">Parallels (latitude) run east–west</text>
+<line x1="150" y1="60" x2="300" y2="50" stroke="#1f7a55" stroke-width="2"/><text x="306" y="55" font-size="16" style="fill:#1f7a55">Meridians (longitude) run N–S</text>
+<text x="306" y="215" font-size="16">Prime Meridian = 0° (Greenwich)</text><text x="306" y="238" font-size="16">IDL = 180°</text><text x="306" y="261" font-size="16">Axis tilt = 23.5°</text>
+</svg>
+<div class="tip"><b>Memory trick:</b> <b>LAT</b>itude lines lie <b>flat</b> like ladder steps; <b>LONG</b>itude lines are <b>long</b>, pole to pole. Latitude counts from the equator (0°); longitude counts from the Prime Meridian (0°).</div>
+</div></section>
+
+<section class="band alt" id="time"><div class="wrap">
+<span class="unit">Unit 1</span><h2>2. World time zones</h2>
+<p>The Earth is round, so the Sun lights different places at different times. That is why we need time zones.</p>
+<svg class="ill" viewBox="0 0 640 120" role="img" aria-label="Every 15 degrees of longitude is one hour"><rect x="20" y="30" width="50" height="40" fill="#e8f3fa" stroke="#1E2761"/><text x="45" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">−6</text><text x="45" y="90" font-size="12" text-anchor="middle">90°W</text><rect x="70" y="30" width="50" height="40" fill="#e6f6ec" stroke="#1E2761"/><text x="95" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">−5</text><text x="95" y="90" font-size="12" text-anchor="middle">75°W</text><rect x="120" y="30" width="50" height="40" fill="#e8f3fa" stroke="#1E2761"/><text x="145" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">−4</text><text x="145" y="90" font-size="12" text-anchor="middle">60°W</text><rect x="170" y="30" width="50" height="40" fill="#e6f6ec" stroke="#1E2761"/><text x="195" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">−3</text><text x="195" y="90" font-size="12" text-anchor="middle">45°W</text><rect x="220" y="30" width="50" height="40" fill="#e8f3fa" stroke="#1E2761"/><text x="245" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">−2</text><text x="245" y="90" font-size="12" text-anchor="middle">30°W</text><rect x="270" y="30" width="50" height="40" fill="#e6f6ec" stroke="#1E2761"/><text x="295" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">−1</text><text x="295" y="90" font-size="12" text-anchor="middle">15°W</text><rect x="320" y="30" width="50" height="40" fill="#e8f3fa" stroke="#1E2761"/><text x="345" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">GMT</text><text x="345" y="90" font-size="12" text-anchor="middle">0°</text><rect x="370" y="30" width="50" height="40" fill="#e6f6ec" stroke="#1E2761"/><text x="395" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">+1</text><text x="395" y="90" font-size="12" text-anchor="middle">15°E</text><rect x="420" y="30" width="50" height="40" fill="#e8f3fa" stroke="#1E2761"/><text x="445" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">+2</text><text x="445" y="90" font-size="12" text-anchor="middle">30°E</text><rect x="470" y="30" width="50" height="40" fill="#e6f6ec" stroke="#1E2761"/><text x="495" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">+3</text><text x="495" y="90" font-size="12" text-anchor="middle">45°E</text><rect x="520" y="30" width="50" height="40" fill="#e8f3fa" stroke="#1E2761"/><text x="545" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">+4</text><text x="545" y="90" font-size="12" text-anchor="middle">60°E</text><rect x="570" y="30" width="50" height="40" fill="#e6f6ec" stroke="#1E2761"/><text x="595" y="56" font-size="14" text-anchor="middle" style="fill:#1E2761">+5</text><text x="595" y="90" font-size="12" text-anchor="middle">75°E</text><text x="20" y="20" font-size="15">← West: subtract hours</text><text x="620" y="20" font-size="15" text-anchor="end">East: add hours →</text><text x="320" y="112" font-size="15" text-anchor="middle">360° ÷ 24 h = 15° per hour</text></svg>
+<div class="grid mt">
+<div class="card"><h3>Key facts</h3><ul class="t"><li>1 day = 24 h = 360° → <b>1 hour = 15°</b></li><li>24 time zones, set at every 15° (0, 15, 30 … 180)</li><li><b>GMT</b> = time at 0° (Greenwich). Every country sets its local time from GMT.</li><li>East of Greenwich: GMT <b>+</b>. West: GMT <b>−</b>.</li><li>Thailand = <b>GMT+7</b> (105°E ÷ 15 = 7)</li></ul></div>
+<div class="card"><h3>Standard time</h3><ul class="t"><li><b>International standard time</b>: used in different regions of the world</li><li><b>Local standard time</b>: used in each country</li><li>Big countries have several zones: <b>Russia 11, USA 5, Australia 3</b></li></ul></div>
+<div class="card"><h3>3 steps to calculate</h3><ol class="steps"><li>Find each city's GMT.</li><li>Difference = bigger GMT − smaller GMT.</li><li>Going to a <b>bigger</b> GMT → <b>add</b>. Going to a <b>smaller</b> GMT → <b>subtract</b>.</li></ol>
+<p class="no">Example: 8:00 a.m. at GMT−2 → GMT+7: difference 9 h → 5:00 p.m. Back again: 9:00 p.m. at GMT+7 → GMT−2 = 12:00 noon.</p></div>
+</div>
+<table class="stack mt"><thead><tr><th>City</th><th>GMT</th><th>City</th><th>GMT</th></tr></thead><tbody>
+<tr><td>London</td><td>0</td><td>Bangkok</td><td>+7</td></tr><tr><td>Rome</td><td>+1</td><td>Beijing</td><td>+8</td></tr><tr><td>Cairo / Cape Town</td><td>+2</td><td>Tokyo</td><td>+9</td></tr><tr><td>Moscow / Nairobi</td><td>+3</td><td>Rio de Janeiro</td><td>−3</td></tr><tr><td>New Delhi</td><td>+5:30</td><td>New York</td><td>−5</td></tr><tr><td>Mexico City</td><td>−6</td><td>Los Angeles / Oakland</td><td>−8</td></tr><tr><td>Alaska</td><td>−9</td><td>Sydney</td><td>+10</td></tr></tbody></table>
+<p class="no">Standard time (no daylight saving), as on the book's map, p.18.</p>
+</div></section>
+
+<section class="band" id="u1ws"><div class="wrap">
+<span class="unit">Unit 1</span><h2>3. Class worksheets, with answers</h2>
+<div class="rev">
+<details class="r"><summary>Guess the time (slides)</summary><div class="key">10 p.m. Bangkok → <b>12 midnight</b> Tokyo (+2 h)<br>2 p.m. Bangkok → <b>2 a.m.</b> New York (−12 h)<br>4 p.m. Bangkok → <b>10 a.m.</b> Rome (−6 h)<br>2 a.m. Bangkok → <b>4 p.m. (the day before)</b> Rio de Janeiro (−10 h)</div></details>
+<details class="r"><summary>Seatwork 12: GMT and time</summary><div class="key">1 London GMT 0 · 2 Cairo +2 · 3 Mexico City −6 · 4 Nairobi +3 · 5 Alaska −9<br>6 <b>12:00 noon</b> · 7 <b>3:00 p.m.</b> · 8 <b>8:00 a.m.</b> · 9 <b>11:00 a.m.</b> · 10 <b>12:30 a.m. the next day</b> (+13 h 30 min)</div></details>
+<details class="r"><summary>Quiz 3: True or False</summary><div class="key" id="tf"></div></details>
+<details class="r"><summary>Seatwork 11: Bangkok map reading (suggested answers)</summary><div class="key">1 Grand Palace (also Wat Pho) · 2 Little India · 3 Marble Temple · 4 National Museum · 5 Siam Paragon / Siam area · 6 Giant Swing · 7 Wat Arun · 8 Democracy Monument · 9 Golden Mount · 10 Bang Lamphu (Phra Sumen Fort)</div><p class="no">Read from the class map. Check with your own map, because some answers depend on how you read the directions.</p></details>
+</div></div></section>
+
+<section class="band alt" id="th"><div class="wrap">
+<span class="unit u2">Unit 2</span><h2>4. Thailand in general</h2>
+<p>Thailand is in <b>Southeast Asia</b>, between the <b>Andaman Sea</b> and the <b>South China Sea</b>. Hot and humid, with monsoons.</p>
+<div class="grid">
+<div class="card"><h3>4 end points</h3><ul class="t"><li>North: <b>Mae Sai</b>, Chiang Rai</li><li>South: <b>Betong</b>, Yala</li><li>West: <b>Mae Sariang</b>, Mae Hong Son</li><li>East: <b>Khong Chiam</b> (Ubon Ratchathani)</li></ul></div>
+<div class="card"><h3>Shape and size</h3><ul class="t"><li>Shaped like an <b>axe</b></li><li>North–south: <b>1,640 km</b></li><li>Widest west–east: <b>780 km</b></li><li>Narrowest: <b>10.96 km</b> (Myanmar border – Prachuap Khiri Khan) and <b>0.45 km</b> (Cambodia border – Trat)</li></ul></div>
+<div class="card"><h3>Area and borders</h3><ul class="t"><li><b>513,115</b> km², the <b>3rd largest</b> in Southeast Asia</li><li>4 neighbours: <b>Laos, Myanmar, Cambodia, Malaysia</b></li></ul></div>
+</div>
+<div class="tip"><b>Memory trick "Sai–Bet–Sar–Khong":</b> North Mae <b>Sai</b>, South <b>Bet</b>ong, West Mae <b>Sar</b>iang, East <b>Khong</b> Chiam.</div>
+</div></section>
+
+<section class="band" id="thr"><div class="wrap">
+<span class="unit u2">Unit 2</span><h2>5. Landforms of the 6 regions</h2>
+<p>Landforms are physical features on the Earth's surface that affect how people live: mountains, hills, plains, plateaus, valleys, basins, coasts, peninsulas, islands.</p>
+<div class="gal"><figure class="ph" data-img="inthanon" data-t="Doi Inthanon, North" data-c="Highest peak in Thailand, about 2,565 m"></figure><figure class="ph" data-img="phiphi" data-t="Phi Phi Islands, Andaman Sea" data-c="Islands of the South, west coast"></figure></div>
+<table class="stack"><thead><tr><th>Region</th><th>Provinces</th><th>Mountains</th><th>Rivers, plains, islands</th></tr></thead><tbody>
+<tr><td>North</td><td>9 (Chiang Rai, Chiang Mai, Nan, Mae Hong Son, Phayao, Lamphun, Lampang, Phrae, Uttaradit)</td><td>Daen Lao, Thanon Thong Chai ranges; <b>Doi Inthanon</b> highest peak</td><td>Basins: Chiang Mai–Lamphun, Lampang, Phrae, Nan … Rivers <b>Ping, Wang, Yom</b> (Nan); Kok and Ing flow to the Mekong; <b>Pai flows to the Salween</b></td></tr>
+<tr><td>Central</td><td>Northern Central + Southern Central (incl. Bangkok); 91,795 km²</td><td>Central Thanon Thong Chai (west edge), Phetchabun ranges (east edge)</td><td><b>Chao Phraya alluvial plain</b> from Pak Nam Pho (Nakhon Sawan) to the Gulf of Thailand; Pa Sak, Tha Chin</td></tr>
+<tr><td>Northeast</td><td>20; 168,854 km²</td><td>Phetchabun, Dong Phaya Yen, San Kamphaeng, Phanom Dong Rak; <b>Phu Phan</b> in the centre</td><td><b>Khorat Basin</b> (largest plain, Chi and Mun Rivers); Sakon Nakhon Basin</td></tr>
+<tr><td>East</td><td>7 (Chonburi, Chachoengsao, Rayong, Chanthaburi, Trat, Prachin Buri, Sa Kaeo)</td><td>San Kamphaeng (north), Chanthaburi (middle), <b>Banthat</b> (Cambodian border)</td><td>Bang Pakong plain; coastal plain to Hat Lek, Trat; islands Si Chang, Lan, Samet, <b>Chang</b>, Kood</td></tr>
+<tr><td>West</td><td>5 (Tak, Kanchanaburi, Ratchaburi, Phetchaburi, Prachuap Khiri Khan); 53,679 km²</td><td>Central Thanon Thong Chai, <b>Tanaosri</b></td><td>Ping–Wang and Mae Klong plains; muddy and sandy coasts</td></tr>
+<tr><td>South</td><td>14 (Chumphon to Narathiwat); 70,715 km²</td><td>Phuket, Nakhon Si Thammarat, Sankalakhiri</td><td>Gulf side: Tapi and Pak Phanang plains; islands Tao, Samui, Phangan, Ang Thong. Andaman side: <b>Phuket (biggest island)</b>, Phi Phi, Similan, Tarutao</td></tr>
+</tbody></table>
+<div class="tip s"><b>Slide check:</b> the slide for the East says "Western region" by mistake. The 7 provinces listed are the <b>Eastern</b> region.</div>
+</div></section>
+
+<section class="band alt" id="asia"><div class="wrap">
+<span class="unit u3">Unit 3</span><h2>6. Physical environment of Asia</h2>
+<p>Asia is the <b>largest continent</b> (about 44.6 million km²), a continent of <b>extremes</b>. It shares one landmass with Europe and Africa.</p>
+<div class="gal"><figure class="ph" data-img="everest" data-t="Mount Everest, 8,848 m" data-c="Highest point on land, in the Himalayas"></figure><figure class="ph" data-img="gobi" data-t="Gobi Desert" data-c="A desert of East Asia (Mongolia and China)"></figure></div>
+<div class="grid">
+<div class="card"><h3>Extremes</h3><ul class="t"><li>Highest: <b>Everest</b>, 8,848 m (Himalayas)</li><li>Deepest: <b>Challenger Deep</b>, 10,920 m (Pacific Ocean)</li></ul></div>
+<div class="card"><h3>4 end points</h3><table><tbody><tr><td>N</td><td><b>Cape Chelyuskin</b>, Russia · Arctic Ocean · 77°45′N</td></tr><tr><td>S</td><td><b>Cape Piai</b>, Malaysia · Indian Ocean · 1°15′N</td></tr><tr><td>E</td><td><b>Cape Dezhnev</b> (Cape East), Russia · Pacific Ocean · 169°40′</td></tr><tr><td>W</td><td><b>Cape Baba</b>, Turkey · Mediterranean Sea · 26°4′E</td></tr></tbody></table></div>
+</div>
+<div class="tip"><b>Memory trick "Chelly Pie, Dez Baba":</b> North Chelyuskin, South Piai, East Dezhnev, West Baba.</div>
+<h3 class="mt">Landforms</h3>
+<table class="stack"><thead><tr><th>Landform</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Northern lowlands</td><td><b>West Siberian Plain</b>, between the <b>Ob</b> and <b>Yenisei</b> Rivers; few people live there</td></tr>
+<tr><td>Mountains and plateaus (centre)</td><td>Tibetan and Yunnan Plateaus, Pamir Knot. <b>Higher in the west, lower in the east.</b></td></tr>
+<tr><td>West / Southwest ranges</td><td>Hindu Kush, Sulaiman, Zagros, Caucasus</td></tr>
+<tr><td>Eastern ranges</td><td>Tian Shan, Altai, Yablonovy, Stanovoy</td></tr>
+<tr><td>South-east ranges (slide)</td><td><b>Himalayas</b></td></tr>
+<tr><td>Plateaus</td><td>Iranian, Anatolian, Mongolian</td></tr>
+<tr><td>Deserts</td><td><b>Gobi</b>, Taklamakan, Karakum, Kyzylkum</td></tr>
+<tr><td>Alluvial plains</td><td>East: Huang He, Chang Jiang, Zhu Jiang · SEA: Red, Mekong, Chao Phraya, Irrawaddy · South: Ganges, Indus, Brahmaputra · Southwest: <b>Tigris–Euphrates</b></td></tr>
+<tr><td>Islands</td><td>East: Japan, Taiwan · SEA: Philippines, Indonesia · South: Andaman and Nicobar (India)</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="reg"><div class="wrap">
+<span class="unit u3">Unit 3</span><h2>7. The 6 regions of Asia</h2>
+<div class="board"><div class="tabs" id="regTabs" role="group" aria-label="Region"></div><div class="pins" id="pins"></div></div>
+<div class="tip"><b>Class answers:</b> India and Bangladesh → South Asia · Bahrain → West Asia · Russia → North Asia · Kazakhstan → Central Asia · China → East Asia.</div>
+</div></section>
+
+<section class="band alt" id="clim"><div class="wrap">
+<span class="unit u3">Unit 3</span><h2>8. Climate and natural vegetation</h2>
+<p>Asia has many climates because of two factors: <b>distance from the equator</b> and <b>height above sea level</b>.</p>
+<div class="gal"><figure class="ph" data-img="taiga" data-t="Siberian taiga" data-c="Sub-arctic (taiga) forest of North Asia"></figure></div>
+<table class="stack"><thead><tr><th>#</th><th>Climate</th><th>Remember</th></tr></thead><tbody id="climT"></tbody></table>
+<details class="r mt"><summary>Seatwork 15: countries by climate and vegetation (sample answers from the class maps)</summary><div class="key">
+<b>Desert vegetation:</b> Saudi Arabia, Iran, Iraq, Afghanistan, Pakistan, China (west), Mongolia (Gobi)<br>
+<b>Tropical monsoon:</b> India, Bangladesh, Myanmar, Thailand, Laos, Cambodia, Vietnam<br>
+<b>Steppes:</b> Kazakhstan, Russia (south of Siberia), Mongolia<br>
+<b>Equatorial:</b> Indonesia, Malaysia, Singapore, Brunei, the Philippines (south), Sri Lanka<br>
+<b>Tundra:</b> Russia (Arctic coast)<br>
+<b>Temperate continental:</b> Kazakhstan, Uzbekistan, Turkmenistan, Turkey</div></details>
+</div></section>
+
+<section class="band" id="pop"><div class="wrap">
+<span class="unit u3">Unit 3</span><h2>9. Population of Asia</h2>
+<p>The book groups Asia's people into <b>3 groups</b>:</p>
+<table class="stack"><thead><tr><th>Group</th><th>Features in the book</th><th>Where</th></tr></thead><tbody>
+<tr><td>Caucasoid</td><td>White to brown skin, pointed nose, thin lips, tall</td><td>Southwest Asia, northern South Asia, North and Central Asia</td></tr>
+<tr><td>Mongoloid</td><td>Yellow skin, straight black hair, flat wide face, high cheekbones</td><td><b>East Asia</b> and <b>mainland Southeast Asia</b></td></tr>
+<tr><td>Negroid</td><td>Dark skin, curly hair; a small group lives on islands of Southeast Asia</td><td>South Asia and island Southeast Asia</td></tr></tbody></table>
+<details class="r mt"><summary>Quiz 4 answers</summary><div class="key">Caucasoid: India, Iran, Yemen, Pakistan, Afghanistan<br>Mongoloid: Japan, Thailand, Vietnam, Mongolia, China, S. Korea, N. Korea, the Philippines, Bhutan<br>Kazakhstan: check your book p.66–68. Kazakh people are usually listed as Mongoloid, but the slide puts Central Asia under Caucasoid.</div></details>
+</div></section>
+
+<section class="band alt" id="quiz"><div class="wrap">
+<h2>10. Mock tests</h2>
+<p>Tap an answer to check it. Unit 1 and Unit 3 are the midterm topics.</p>
+<div class="lv" role="group" aria-label="Set"><button data-lv="0" aria-pressed="true">Unit 1 (20)</button><button data-lv="1" aria-pressed="false">Unit 3 (25)</button><button data-lv="2" aria-pressed="false">Unit 2 (20)</button><button data-lv="3" aria-pressed="false">Time challenge (15)</button></div>
+<div class="score" id="score" aria-live="polite"></div>
+<ol class="qz" id="qList"></ol>
+<button id="reset" style="margin-top:16px">Restart this set</button>
+</div></section>
+<p class="credit" style="text-align:center;padding:0 16px">Photos load from Wikimedia Commons and need an internet connection. Tap a photo to see its photographer and licence.</p>
+<footer>Based on the M.1 Geography slides: Unit 1 (p.1–19), Unit 2 (p.23–34), Unit 3 (p.60–82).</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const IMG={"everest": "Mount Everest North Face.jpg", "gobi": "Gobi Desert dunes.jpg", "taiga": "Siberian taiga.JPG", "inthanon": "Doi Inthanon, Royal Stupa, Thailand.jpg", "phiphi": "Isla Phi Phi Lay, Tailandia, 2013-08-19, DD 04.JPG"};
+const src=(k,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(IMG[k])+'?width='+w;
+const page=k=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(IMG[k].replace(/ /g,'_'));
+window.__off=function(im){const d=document.createElement('div');d.className='off';d.textContent='Photo needs an internet connection';im.parentNode.replaceWith(d)};
+document.querySelectorAll('figure.ph').forEach(f=>{const k=f.dataset.img;
+f.innerHTML=`<a href="${page(k)}" target="_blank" rel="noopener" title="Photo on Wikimedia Commons"><img src="${src(k,640)}" alt="${f.dataset.t}" loading="lazy" referrerpolicy="no-referrer" onerror="__off(this)"></a><figcaption><b>${f.dataset.t}</b>${f.dataset.c}</figcaption>`});
+const qi=k=>`<img class="qimg" src="${src(k,500)}" alt="photo" loading="lazy" referrerpolicy="no-referrer">`;
+/* time machine */
+const C=[["London", 0], ["Rome", 1], ["Cairo", 2], ["Cape Town", 2], ["Moscow", 3], ["Nairobi", 3], ["New Delhi", 5.5], ["Bangkok", 7], ["Beijing", 8], ["Tokyo", 9], ["Sydney", 10], ["Rio de Janeiro", -3], ["New York", -5], ["Mexico City", -6], ["Los Angeles", -8], ["Alaska", -9]];
+const g=v=>v===0?'GMT 0':'GMT'+(v>0?'+':'−')+(Math.abs(v)%1?Math.floor(Math.abs(v))+':30':Math.abs(v));
+const opt=C.map((c,i)=>`<option value="${i}">${c[0]} (${g(c[1])})</option>`).join('');
+$('#cA').innerHTML=opt;$('#cB').innerHTML=opt;$('#cA').value=7;$('#cB').value=12;
+const fmt=m=>{let h=Math.floor(m/60),mm=m%60,ap=h<12?'a.m.':'p.m.',h12=h%12||12;
+if(m===0)return '12:00 midnight';if(m===720)return '12:00 noon';return h12+':'+String(mm).padStart(2,'0')+' '+ap};
+function calc(){const a=C[$('#cA').value],b=C[$('#cB').value],[hh,mi]=($('#tA').value||'00:00').split(':').map(Number);
+const d=b[1]-a[1],t=hh*60+mi+Math.round(d*60),day=Math.floor(t/1440),m=((t%1440)+1440)%1440;
+const dl=day>0?' (the next day)':day<0?' (the day before)':'';const ad=Math.abs(d),ds=(ad%1?Math.floor(ad)+' h 30 min':ad+' h');
+$('#out').innerHTML=`<b class="big">${fmt(m)}${dl}</b>in ${b[0]}<ol class="steps"><li>${a[0]} = ${g(a[1])}, ${b[0]} = ${g(b[1])}</li><li>Difference = ${ds}</li><li>${d>0?'Going to a bigger GMT → add':d<0?'Going to a smaller GMT → subtract':'Same zone, same time'} → ${fmt(hh*60+mi)} ${d>=0?'+':'−'} ${ds}</li></ol>`}
+['cA','cB','tA'].forEach(i=>$('#'+i).addEventListener('input',calc));calc();
+/* quiz 3 true/false */
+const TFQ=["A globe is a small model of the Earth.","The globe is flat and can be folded.","The globe helps us understand the Earth's shape and position.","Maps are not useful because they cannot show directions.","A general reference map shows physical features like mountains, rivers and cities.","The equator divides the Earth into Northern and Southern Hemispheres.","The equator is at 90° latitude.","GMT is the standard time all world times are measured from.","GMT starts from the Prime Meridian, 0° longitude.","Lines of latitude run from north to south.","A thematic map focuses on one topic.","N, S, E, W are the cardinal directions.","GMT helps calculate time differences.","There are 12 time zones in the world.","Lines of latitude run from north to south."];
+const TF=["T", "F", "T", "F", "T", "T", "F", "T", "T", "F", "T", "T", "T", "F", "F"];
+$('#tf').innerHTML=TFQ.map((q,i)=>`${i+1}. <span class="tf ${TF[i]}">${TF[i]==='T'?'True':'False'}</span> ${q}`).join('<br>')+'<br><span class="no">7: the equator is at 0°. 10 and 15: latitude lines run east–west. 14: there are 24 time zones.</span>';
+/* climate table */
+$('#climT').innerHTML=[["1", "Tropical rainforest", "High heat, average 27°, lots of rain"], ["2", "Tropical monsoon", "Hot all year; heavy rain brought by storms"], ["3", "Temperate subtropical", "Hot, humid summer; cold, dry winter; in mountain areas"], ["4", "Humid subtropical", "Very humid summer, from storms"], ["5", "Savanna", "Average 27°; rainy season from the southwest monsoon (Deccan)"], ["6", "Middle-latitude desert / semi-desert", "Dry desert in the mid-latitudes, cut off by mountains"], ["7", "Tropical desert / semi-desert", "Above 35°; little rain (high-pressure air)"], ["8", "Marine west coast", "Westerly winds bring rain all year"], ["9", "Mediterranean", "Rain in winter, dry summer; near the Mediterranean Sea"], ["10", "Humid continental", "Changes fast; cold air for a long time"], ["11", "Sub-arctic / Taiga", "Below −3° on average; summer above 10°"], ["12", "Tundra", "Below 0° all year except 2–3 months"], ["13", "Highland", "Higher up = colder, less oxygen; plateaus and mountains"]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('');
+/* regions */
+const R=[["North Asia", ["Russia (Siberia)"]], ["Central Asia", ["Kazakhstan", "Kyrgyzstan", "Turkmenistan", "Tajikistan", "Uzbekistan", "Georgia", "Azerbaijan", "Armenia"]], ["East Asia", ["China", "Mongolia", "North Korea", "South Korea", "Japan"]], ["West Asia", ["Lebanon", "Israel", "Jordan", "Saudi Arabia", "Kuwait", "UAE", "Qatar", "Yemen", "Oman", "Syria", "Iraq", "Iran", "Bahrain", "Turkey", "Cyprus"]], ["South Asia", ["Pakistan", "India", "Maldives", "Sri Lanka", "Nepal", "Bhutan", "Bangladesh"]], ["Southeast Asia", ["Philippines", "Vietnam", "Cambodia", "Laos", "Thailand", "Malaysia", "Singapore", "Indonesia", "Brunei", "Timor-Leste", "Myanmar"]]];
+$('#regTabs').innerHTML=R.map((r,i)=>`<button data-r="${i}" aria-pressed="${i===0}">${r[0]} (${r[1].length})</button>`).join('');
+function showR(i){$('#pins').innerHTML=R[i][1].map(s=>`<div class="pin"><h3>${s}</h3></div>`).join('');document.querySelectorAll('#regTabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===i))}
+$('#regTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showR(+b.dataset.r)});showR(0);
+/* quiz */
+const QZ=[[["A scaled model of the Earth with a round shape is a …", ["map", "globe", "compass", "satellite image"], 1, "Globe"], ["The Earth rotates from …", ["east to west", "north to south", "south to north", "west to east"], 3, "West to east (counterclockwise)"], ["The Earth's axis is tilted at …", ["15°", "45°", "23.5°", "90°"], 2, "23.5°"], ["The Prime Meridian is at …", ["0° longitude", "90° longitude", "180° longitude", "0° latitude"], 0, "0° at Greenwich"], ["The 180° line is called the …", ["Equator", "International Date Line", "Prime Meridian", "Tropic of Cancer"], 1, "IDL"], ["A map about one topic, such as rainfall, is a …", ["general reference map", "globe", "aerial photograph", "thematic map"], 3, "Thematic map"], ["Which tool tells direction?", ["Globe", "Clock", "Compass", "Satellite image"], 2, "Compass"], ["A photo taken by a camera on an aircraft is …", ["an aerial photograph", "a satellite image", "a thematic map", "a globe"], 0, "Aerial photograph"], ["Which can capture light in a wide range of frequencies?", ["Aerial photographs", "Satellite images", "A compass", "A general map"], 1, "Satellite images"], ["The equator divides the Earth into …", ["the Eastern and Western Hemispheres", "24 time zones", "7 continents", "the Northern and Southern Hemispheres"], 3, "North and South"], ["Lines drawn from the North Pole to the South Pole are …", ["parallels (latitude)", "the equator", "meridians (longitude)", "tropics"], 2, "Meridians"], ["Latitude starts at 0° at the …", ["equator", "Prime Meridian", "IDL", "North Pole"], 0, "Equator"], ["In 1 hour the Earth turns …", ["10°", "15°", "24°", "30°"], 1, "360 ÷ 24 = 15"], ["How many time zones are there?", ["12", "15", "360", "24"], 3, "24"], ["GMT is the time at …", ["180° longitude", "the equator", "0° longitude", "15°E"], 2, "Greenwich"], ["Thailand's time zone is …", ["GMT+7", "GMT+8", "GMT+9", "GMT−7"], 0, "GMT+7"], ["10 p.m. in Bangkok (+7) is what time in Tokyo (+9)?", ["8 p.m.", "12 midnight", "11 p.m.", "9 p.m."], 1, "+2 hours"], ["9 a.m. in London (0) is what time in Moscow (+3)?", ["6 a.m.", "10 a.m.", "3 p.m.", "12 noon"], 3, "+3 hours"], ["Going east from Greenwich, clock time …", ["gets earlier", "stays the same", "gets later (GMT+)", "starts again at 0"], 2, "East = plus"], ["Which country has 11 time zones?", ["Russia", "USA", "Australia", "Thailand"], 0, "Russia"]], [["The largest continent is …", ["Africa", "Europe", "North America", "Asia"], 3, "Asia"], ["The highest point on land is …", ["Doi Inthanon", "Challenger Deep", "Mount Everest, 8,848 m", "Tian Shan"], 2, "Everest"], ["Challenger Deep (10,920 m) is in the …", ["Pacific Ocean", "Indian Ocean", "Arctic Ocean", "Mediterranean Sea"], 0, "Pacific"], ["Asia's northernmost point is …", ["Cape Piai, Malaysia", "Cape Chelyuskin, Russia", "Cape Baba, Turkey", "Cape Dezhnev, Russia"], 1, "Chelyuskin"], ["Asia's southernmost point is …", ["Cape Chelyuskin", "Cape Baba", "Cape Dezhnev", "Cape Piai, Malaysia"], 3, "Piai"], ["Asia's westernmost point is …", ["Cape Piai", "Cape Dezhnev", "Cape Baba, Turkey", "Cape Chelyuskin"], 2, "Baba"], ["Asia's easternmost point is …", ["Cape Dezhnev (Cape East), Russia", "Cape Baba", "Cape Piai", "Cape Chelyuskin"], 0, "Dezhnev"], ["The West Siberian Plain lies between the …", ["Tigris and Euphrates", "Ob and Yenisei Rivers", "Ganges and Indus", "Mekong and Red Rivers"], 1, "Ob–Yenisei"], ["The central mountains and plateaus of Asia are …", ["higher in the east", "the same height everywhere", "below sea level", "higher in the west, lower in the east"], 3, "West high, east low"], ["Which is a desert in Asia?", ["Tibet", "Zagros", "Gobi", "Mekong"], 2, "Gobi"], ["The Tigris–Euphrates plain is in …", ["Southwest Asia", "East Asia", "Southeast Asia", "North Asia"], 0, "Southwest"], ["The Huang He and Chang Jiang plains are in …", ["South Asia", "East Asia", "West Asia", "Central Asia"], 1, "China, East Asia"], ["How many regions of Asia are there in the book?", ["5", "7", "4", "6"], 3, "6"], ["Kazakhstan is in …", ["West Asia", "North Asia", "Central Asia", "South Asia"], 2, "Central"], ["Bangladesh is in …", ["South Asia", "Southeast Asia", "East Asia", "West Asia"], 0, "South"], ["Bahrain is in …", ["South Asia", "West Asia", "Central Asia", "East Asia"], 1, "West"], ["Russia (Siberia) is in …", ["Central Asia", "East Asia", "West Asia", "North Asia"], 3, "North"], ["Average below −3° in winter but above 10° in summer:", ["Tundra", "Savanna", "Sub-arctic / Taiga", "Mediterranean"], 2, "Taiga"], ["Below 0° all year except 2–3 months:", ["Tundra", "Taiga", "Highland", "Humid continental"], 0, "Tundra"], ["Rain in winter, dry in summer, near the Mediterranean Sea:", ["Marine west coast", "Mediterranean", "Tropical monsoon", "Savanna"], 1, "Mediterranean"], ["Temperature and oxygen fall as you go higher:", ["Tundra", "Tropical desert", "Savanna", "Highland"], 3, "Highland"], ["Average 27°, lots of rain all year, near the equator:", ["Tundra", "Mediterranean", "Tropical rainforest", "Highland"], 2, "Rainforest"], [`Which landform is this? <br>${qi('gobi')}`, ["Desert", "Alluvial plain", "Island", "Tundra"], 0, "Gobi Desert"], ["The book says Mongoloid people live mainly in …", ["Southwest Asia", "East Asia and mainland Southeast Asia", "Europe", "North Asia only"], 1, "East + mainland SEA"], ["In Quiz 4, Japan's group is …", ["Caucasoid", "Negroid", "none", "Mongoloid"], 3, "Mongoloid"]], [["Thailand's northernmost point is …", ["Betong, Yala", "Mae Sariang, Mae Hong Son", "Mae Sai, Chiang Rai", "Khong Chiam"], 2, "Mae Sai"], ["Thailand's southernmost point is …", ["Betong, Yala", "Mae Sai", "Hat Lek, Trat", "Khong Chiam"], 0, "Betong"], ["Thailand's westernmost point is …", ["Betong", "Mae Sariang, Mae Hong Son", "Mae Sai", "Khong Chiam"], 1, "Mae Sariang"], ["Thailand's easternmost point is …", ["Mae Sariang", "Betong", "Mae Sai", "Khong Chiam"], 3, "Khong Chiam"], ["Thailand's shape looks like …", ["a boot", "a star", "an axe", "a fish"], 2, "Axe"], ["Thailand's length from north to south is …", ["1,640 km", "780 km", "513 km", "10.96 km"], 0, "1,640 km"], ["The widest part (west to east) is …", ["1,640 km", "780 km", "450 km", "1,000 km"], 1, "780 km"], ["The narrow 10.96 km part is near …", ["Trat", "Yala", "Chiang Rai", "Prachuap Khiri Khan"], 3, "Prachuap Khiri Khan"], ["By area, Thailand is … in Southeast Asia.", ["the largest", "2nd largest", "3rd largest", "5th largest"], 2, "3rd"], ["Which is NOT a neighbour of Thailand?", ["Vietnam", "Laos", "Myanmar", "Malaysia"], 0, "4 neighbours: Laos, Myanmar, Cambodia, Malaysia"], ["Thailand's highest peak is …", ["Doi Suthep", "Doi Inthanon", "Phu Kradueng", "Khao Luang"], 1, "About 2,565 m"], ["How many provinces are in the Northern region?", ["20", "14", "7", "9"], 3, "9"], ["The Pai River flows into the …", ["Mekong", "Chao Phraya", "Salween", "Mun"], 2, "Salween (Myanmar)"], ["The largest plain in Thailand is the …", ["Khorat Basin", "Chiang Mai Basin", "Mae Klong plain", "Bang Pakong plain"], 0, "Khorat Basin"], ["Which rivers flow through the Khorat Basin?", ["Ping and Wang", "Chi and Mun", "Tapi and Pak Phanang", "Mae Klong"], 1, "Chi and Mun"], ["How many provinces are in the Northeast?", ["9", "14", "5", "20"], 3, "20"], ["The Tanaosri range is in the …", ["Northeast", "East", "Western region", "North"], 2, "West"], ["Thailand's biggest island is …", ["Phuket", "Samui", "Chang", "Tao"], 0, "Phuket"], ["The Chao Phraya alluvial plain starts at Pak Nam Pho in …", ["Bangkok", "Nakhon Sawan", "Ayutthaya", "Chiang Mai"], 1, "Nakhon Sawan"], [`These islands are on Thailand's … coast. <br>${qi('phiphi')}`, ["Gulf of Thailand", "Mekong River", "Cambodian", "Andaman Sea"], 3, "Phi Phi, Andaman side"]], [["6:00 a.m. in Los Angeles (−8) → Rome (+1)?", ["3:00 p.m.", "11:00 a.m.", "9:00 p.m.", "7:00 p.m."], 0, "+9 hours"], ["4:00 p.m. in Cape Town (+2) → Rio de Janeiro (−3)?", ["9:00 p.m.", "11:00 a.m.", "1:00 p.m.", "7:00 a.m."], 1, "−5 hours"], ["11:00 a.m. in Oakland (−8) → New Delhi (+5:30)?", ["12:30 p.m.", "10:30 p.m.", "1:30 a.m.", "12:30 a.m. the next day"], 3, "+13 h 30 min"], ["10:00 a.m. in Tokyo (+9) → Bangkok (+7)?", ["12:00 noon", "7:00 a.m.", "8:00 a.m.", "11:00 a.m."], 2, "−2 hours"], ["2:00 p.m. in Bangkok (+7) → New York (−5)?", ["2:00 a.m.", "2:00 p.m.", "9:00 a.m.", "7:00 p.m."], 0, "−12 hours"], ["4:00 p.m. in Bangkok (+7) → Rome (+1)?", ["10:00 p.m.", "10:00 a.m.", "11:00 a.m.", "6:00 a.m."], 1, "−6 hours"], ["2:00 a.m. in Bangkok (+7) → Rio (−3)?", ["12:00 noon", "8:00 a.m.", "4:00 a.m.", "4:00 p.m. the day before"], 3, "−10 hours"], ["A city at 105°E has which GMT?", ["+5", "+8", "+7", "−7"], 2, "105 ÷ 15 = 7, east = plus"], ["A city at 120°E has which GMT?", ["+8", "+12", "+6", "−8"], 0, "120 ÷ 15 = 8"], ["A city at 45°W has which GMT?", ["+3", "−3", "−4", "−45"], 1, "45 ÷ 15 = 3, west = minus"], ["8:00 a.m. at GMT−2 → GMT+7?", ["11:00 p.m.", "1:00 a.m.", "3:00 p.m.", "5:00 p.m."], 3, "+9 hours"], ["9:00 p.m. at GMT+7 → GMT−2?", ["6:00 a.m.", "12:00 midnight", "12:00 noon", "4:00 p.m."], 2, "−9 hours"], ["The difference between GMT+9 and GMT−5 is …", ["14 hours", "4 hours", "9 hours", "12 hours"], 0, "9 + 5"], ["Which statement is FALSE?", ["GMT starts at 0° longitude.", "There are 12 time zones in the world.", "The equator is at 0° latitude.", "A globe is a model of the Earth."], 1, "There are 24"], ["Lines of latitude run …", ["north to south", "only near the poles", "diagonally", "east to west"], 3, "Quiz 3 #10 and #15 are False"]]];
+const AB=['A','B','C','D'];let lv=0,ans=[{},{},{},{}];
+function score(){const a=ans[lv],ks=Object.keys(a).filter(k=>!k.endsWith('p')),n=ks.length,r=ks.filter(k=>a[k]===true).length,t=QZ[lv].length;
+$('#score').innerHTML=`Score ${r} / ${t} · answered ${n}`+(n===t?(r/t>=.8?' — excellent, ready for the test!':r/t>=.6?' — good, review the ones you missed':' — read the notes again and retry'):'')}
+function draw(){const a=ans[lv];
+$('#qList').innerHTML=QZ[lv].map((q,i)=>{const p=a[i]!==undefined;
+return `<li><div>${q[0]}</div><div class="opts">${q[1].map((o,j)=>{let c='';if(p){if(j===q[2])c='right';else if(a[i+'p']===j)c='wrong'}return `<button data-i="${i}" data-o="${j}" class="${c}"${p?' disabled':''}>${AB[j]}. ${o}</button>`}).join('')}</div><div class="fb">${p?(a[i]?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--bad)">Not quite.</b> Answer: '+AB[q[2]]+' · ')+q[3]:''}</div></li>`}).join('');score()}
+$('#qList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.o;ans[lv][i]=j===QZ[lv][i][2];ans[lv][i+'p']=j;draw()});
+document.querySelectorAll('.lv button').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;document.querySelectorAll('.lv button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()}));
+$('#reset').addEventListener('click',()=>{ans[lv]={};draw()});
+draw();
+}
+</script>
+</body>
+</html>

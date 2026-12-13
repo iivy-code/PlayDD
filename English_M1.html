@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English M.1 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly English tutor; short sentences, key words in bold, Thai meaning in grey
+   IDEA: a kitchen table and a nature trail (Unit 6 Food, Unit 7 Into the wild)
+   PICTURE: a "countable or uncountable?" sorting game at the top
+   COLOUR and TYPE: navy #1E2761, warm orange and leaf green accents; Mitr headings + Sarabun body
+   LAYOUT: back link, game card, chapter links, rule boxes, answer keys that open on tap */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#1E2761,#e9edff);--soft:light-dark(#f7f1e6,#1d1f45);
+--line:light-dark(#e2d6bf,#353a78);--ter:light-dark(#c2410c,#fb9a5b);--sea:light-dark(#2d7da8,#7cc4ef);
+--ok:light-dark(#137a43,#4fd18b);--bad:light-dark(#c0262d,#ff6b70);--mute:light-dark(#5e6185,#aab0dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.5vw,48px)}h2{font-size:clamp(25px,4vw,33px)}h3{font-size:20px}
+.top{padding:10px max(5vw,16px) 0;background:var(--soft)}.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(160deg,var(--soft),var(--bg) 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.lead{font-size:19px;color:var(--mute)}
+.exam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.exam div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.exam b{display:block;font-family:Mitr,sans-serif;font-size:26px;color:var(--ter)}
+.board{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pin{border:1px solid var(--line);border-inline-start:6px solid var(--ter);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.pin h3{font-size:17px;margin:0 0 4px}.pin p{margin:0;font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;background:var(--soft)}
+.nav span{flex:none;align-self:center;font-size:13px;color:var(--mute);padding:0 4px}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip{border-inline-start:6px solid var(--ter);background:light-dark(#fbefe7,#2e1f26);padding:14px 18px;border-radius:10px;margin:16px 0}
+.tip.s{border-color:var(--sea);background:light-dark(#e8f3fa,#16264f)}
+.tip b:first-child{font-family:Mitr,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+.unit{display:inline-block;font-family:Mitr,sans-serif;font-size:14px;background:var(--ter);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.unit.u2{background:var(--sea)}
+ul.t{margin:6px 0;padding-inline-start:20px}
+.mt{margin-top:24px}
+.rev{display:grid;gap:12px}
+details.r{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.r summary{cursor:pointer;font-weight:600;min-height:32px}
+.key{background:light-dark(#e6f6ec,#123a2a);border-radius:10px;padding:8px 12px;margin-top:8px}
+.no{color:var(--mute);font-size:15px}
+.ill{width:100%;height:auto;display:block;color:var(--ink)}.ill text{font-family:Sarabun,sans-serif;fill:currentColor}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button[aria-pressed=true]{background:var(--ter);color:#fff;border-color:var(--ter)}
+.qz{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.qz>li{counter-increment:e;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.qz>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:Mitr;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}.opts button{text-align:start;border-radius:12px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button.right{border-color:var(--ok);background:light-dark(#e6f6ec,#123a2a)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#3d1820)}
+.fb{font-size:15px;margin-top:6px}.score{font-family:Mitr,Sarabun,sans-serif;font-size:19px;margin:4px 0 14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+figure.ph{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure.ph a{display:block;line-height:0}
+figure.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+figure.ph figcaption{padding:8px 12px 10px;font-size:15px}
+figure.ph figcaption b{display:block;font-family:Mitr,Sarabun,sans-serif;font-weight:500}
+figure.ph .off{aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:14px;padding:10px;text-align:center;line-height:1.4}
+.pin img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:6px;background:var(--bg)}
+.qimg{display:block;max-width:300px;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:8px 0}
+.credit{font-size:13px;color:var(--mute)}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.th{color:var(--mute);font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.game{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px}
+.word{font-family:Mitr,sans-serif;font-size:34px;text-align:center;margin:10px 0;color:var(--ter)}
+.gbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtn button{min-height:52px;font-size:17px}
+.gmsg{min-height:3em;margin-top:10px;padding:10px;border-radius:12px;background:var(--soft)}
+.rule{border-left:6px solid var(--ter);background:var(--bg);border-radius:12px;padding:12px 16px;margin:12px 0}
+.rule b.k{color:var(--ter)}
+.fix{background:light-dark(#fdeaea,#3d1820);border-radius:12px;padding:10px 14px;margin:8px 0}
+.unit.u7{background:#1f7a55}
+.tip{background:light-dark(#fff3e6,#3a2414)}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><a href="index.html">← All subjects</a></div>
+<header class="band hero"><div class="wrap hgrid">
+<div><span class="unit">M.1 English</span>
+<h1>English Review</h1>
+<p class="lead">Unit 6 <b>Food!</b> and Unit 7 <b>Into the wild</b>: words, grammar, answer keys and tests.</p>
+<div class="exam"><div><b>Unit 6</b>Food · some/any · much/many · should</div><div><b>Unit 7</b>Animals · nature · weather · be going to</div><div><b>Skills</b>Ordering food · email invitation</div></div></div>
+<div class="game"><h3>Countable or uncountable?</h3><p class="no">Can you count it (1, 2, 3)? Tap your answer.</p>
+<div class="word" id="gw"></div>
+<div class="gbtn"><button data-g="C">Countable<br><span class="th">นับได้</span></button><button data-g="U">Uncountable<br><span class="th">นับไม่ได้</span></button></div>
+<div class="gmsg" id="gm" aria-live="polite">Score: 0</div></div>
+</div></header>
+<nav class="nav" aria-label="Chapters"><span>Unit 6</span><a href="#food">1 Food words</a><a href="#cu">2 Countable</a><a href="#much">3 Much/many</a><a href="#cont">4 Containers</a><a href="#should">5 Should</a><a href="#order">6 Ordering</a><a href="#read6">7 Reading</a><span>Unit 7</span><a href="#wild">8 Animals</a><a href="#going">9 Going to</a><a href="#weather">10 Weather</a><a href="#read7">11 Reading</a><a href="#email">12 Email</a><a href="#fixes">13 Check</a><a href="#quiz">14 Tests</a></nav>
+
+<section class="band" id="food"><div class="wrap">
+<span class="unit">Unit 6</span><h2>1. Food and drink</h2>
+<table class="stack"><thead><tr><th>Group</th><th>Words</th></tr></thead><tbody>
+<tr><td>Fruit</td><td>apple, grape <span class="th">องุ่น</span>, melon, pear <span class="th">ลูกแพร์</span>, strawberry, banana</td></tr>
+<tr><td>Vegetables</td><td>beans <span class="th">ถั่ว</span>, broccoli, cabbage <span class="th">กะหล่ำปลี</span>, carrot, cucumber <span class="th">แตงกวา</span>, garlic <span class="th">กระเทียม</span>, lettuce <span class="th">ผักกาดหอม</span>, mushroom, onion, pepper <span class="th">พริกหวาน</span>, spinach <span class="th">ผักโขม</span>, tomato, lentils <span class="th">ถั่วเลนทิล</span></td></tr>
+<tr><td>Meat and fish</td><td>chicken, fish, sausage <span class="th">ไส้กรอก</span>, burger</td></tr>
+<tr><td>Dairy</td><td>butter <span class="th">เนย</span>, cream <span class="th">ครีม</span>, yoghurt <span class="th">โยเกิร์ต</span>, milkshake</td></tr>
+<tr><td>Drinks</td><td>orange juice, lemonade, fizzy drink / soft drink <span class="th">น้ำอัดลม</span>, tea, water</td></tr>
+<tr><td>Other</td><td>biscuit <span class="th">ขนมปังกรอบ</span>, crisps <span class="th">มันฝรั่งทอดกรอบ</span>, curry, egg, honey <span class="th">น้ำผึ้ง</span>, jam <span class="th">แยม</span>, nuts, pancake, pasta, pizza, rice, salad, salt, soup, sugar, toast</td></tr>
+</tbody></table>
+<div class="grid mt">
+<div class="card"><h3>Amazing facts (p.78)</h3><details class="r"><summary>Answers 1a</summary><div class="key">(a) apple (b) sausage (c) onion (d) honey (e) <b>peppers</b> (f) <b>carrots</b> (g) tomato (h) <b>grapes</b><br><span class='no'>Plural when the sentence says "are" or "they".</span></div></details></div>
+<div class="card"><h3>Eat well, feel great!</h3><details class="r"><summary>Answers 4</summary><div class="key">(a) <b>strawberries</b> (b) spinach (c) <b>crisps</b> (d) chicken (e) water (f) <b>fizzy drinks</b> (g) yoghurt (h) honey</div></details></div>
+<div class="card"><h3>Remember</h3><ul class="t"><li>A <b>balanced, healthy diet</b> <span class="th">อาหารสมดุล</span> helps you work, study and exercise.</li><li>Eat less meat, drink about <b>2 litres</b> of water a day, less sugar.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="cu"><div class="wrap">
+<span class="unit">Unit 6</span><h2>2. Countable / uncountable + some, any, a/an</h2>
+<div class="grid">
+<div class="rule"><b class="k">Countable</b> <span class="th">นับได้</span>: has <b>singular and plural</b> forms.<br>an egg → two eggs · a carrot → carrots</div>
+<div class="rule"><b class="k">Uncountable</b> <span class="th">นับไม่ได้</span>: <b>no plural</b> form.<br>water, butter, honey, spinach, rice, meat (not "waters")</div>
+</div>
+<table class="stack mt"><thead><tr><th>Word</th><th>Use with</th><th>Sentence type</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>a / an</b></td><td>singular countable</td><td>affirmative, negative, questions</td><td>I'd like <b>an</b> apple. Is there <b>a</b> burger?</td></tr>
+<tr><td><b>some</b></td><td>plural countable + uncountable</td><td><b>affirmative</b> (+)</td><td>There are <b>some</b> bananas. There's <b>some</b> fish.</td></tr>
+<tr><td><b>any</b></td><td>plural countable + uncountable</td><td><b>negative</b> (−) and <b>questions</b> (?)</td><td>He doesn't have <b>any</b> fizzy drinks. Is there <b>any</b> fruit?</td></tr>
+</tbody></table>
+<div class="tip s"><b>Grammar reference (p.88):</b> <b>an</b> goes before a <b>vowel sound</b> (an apple, an MP3 player). No noun after "a lot"? Drop <b>of</b>: Are there any grapes? Yes, there are <b>a lot</b>. Short answers: Should I eat fish? <b>Yes, you should. / No, you shouldn't.</b></div>
+<div class="tip"><b>Memory trick:</b> <b>S</b>ome = <b>S</b>ure (+). <b>A</b>ny = <b>A</b>sk (?) or say No (−). Singular countable? Always <b>a/an</b>.</div>
+<div class="rev">
+<details class="r"><summary>Exercise 2: odd one out (p.80)</summary><div class="key">1 <b>apple</b> (countable; honey, broccoli, yoghurt are uncountable) · 2 <b>butter</b> (U) · 3 <b>cream</b> (U) · 4 <b>egg</b> (C) · 5 <b>salt</b> (U) · 6 <b>tomato</b> (C)</div></details><details class="r"><summary>Exercise 4: phone conversation (p.80)</summary><div class="key">(a) some (b) some (c) <b>a</b> (d) some (e) some (f) any (g) some (h) some (i) any (j) <b>an</b> (k) <b>an</b> (l) some (m) some (n) any (o) some (p) some (q) <b>an</b><br>Did they forget anything? Yes: <b>strawberries</b> (and no melon).</div></details><details class="r"><summary>Exercise 5: Cereal for dinner? (p.81)</summary><div class="key">(a) aren't any (b) are (c) is (d) are some (e) are (f) are some (g) are some (h) a (i) is some (j) an (k) some</div></details>
+</div></div></section>
+
+<section class="band" id="much"><div class="wrap">
+<span class="unit">Unit 6</span><h2>3. a lot of, much, many · How much / How many</h2>
+<table class="stack"><thead><tr><th></th><th>Countable</th><th>Uncountable</th><th>Where</th></tr></thead><tbody>
+<tr><td><b>a lot of</b></td><td>✓</td><td>✓</td><td>affirmative, negative, questions</td></tr>
+<tr><td><b>many</b></td><td>✓</td><td>–</td><td>mostly negative and questions</td></tr>
+<tr><td><b>much</b></td><td>–</td><td>✓</td><td>mostly negative and questions</td></tr></tbody></table>
+<div class="grid mt">
+<div class="rule"><b class="k">How many</b> + plural countable<br>How many <b>cupcakes</b> do you eat every month?</div>
+<div class="rule"><b class="k">How much</b> + uncountable<br>How much <b>water</b> do you drink every day?</div>
+</div>
+<div class="rev">
+<details class="r"><summary>Grammar 2, ex.1 rules (p.84)</summary><div class="key">1 T · 2 <b>T</b> · 3 T · 4 T</div></details><details class="r"><summary>Culture exchange: A taste of the States</summary><div class="key">(a) A lot of (b) a lot of (c) many (d) A lot of (e) a lot of (f) <b>much</b> (sugar) (g) <b>much</b> (peanut butter) (h) many (i) a lot of (j) a lot of (k) many (l) a lot of</div></details><details class="r"><summary>Exercise 3a: How much / How many (p.85)</summary><div class="key">1 How much fruit 2 How many fizzy drinks 3 <b>How much</b> chocolate 4 How many sandwiches 5 How many cupcakes 6 How many biscuits 7 How much water 8 How many pancakes</div></details>
+</div></div></section>
+
+<section class="band alt" id="cont"><div class="wrap">
+<span class="unit">Unit 6</span><h2>4. Containers</h2>
+<div class="chips"><span class="chip">a bag of crisps</span><span class="chip">a bottle of water</span><span class="chip">a box of chocolates</span><span class="chip">a can of fizzy drink</span><span class="chip">a carton of milk</span><span class="chip">a cup of coffee</span><span class="chip">a glass of orange juice</span><span class="chip">a jar of honey</span><span class="chip">a packet of biscuits</span><span class="chip">a tin of tomatoes</span></div>
+<div class="tip">Containers make uncountable things countable: <b>two cups of</b> coffee, <b>six bags of</b> crisps. Plural: box → <b>boxes</b>.</div>
+<div class="rev"><details class="r"><summary>Food and drink in the UK (p.81)</summary><div class="key">(a) <b>cups</b> (b) packet (c) <b>cans</b> (d) <b>bags</b> (e) box</div></details><details class="r"><summary>Exercise 2 pictures</summary><div class="key">1 a can of fizzy drink · 2 a jar of honey · 3 a bag of potatoes · 4 a glass of <b>orange juice</b> · 5 a bottle of water · 6 a tin (can) of tomatoes · 7 a box (packet) of tea · 8 a cup of coffee</div></details></div>
+</div></section>
+
+<section class="band" id="should"><div class="wrap">
+<span class="unit">Unit 6</span><h2>5. should / shouldn't</h2>
+<div class="grid">
+<div class="rule"><b class="k">should</b> + base verb = a <b>good</b> idea <span class="th">ควร</span><br>You <b>should drink</b> a lot of water.</div>
+<div class="rule"><b class="k">shouldn't</b> + base verb = a <b>bad</b> idea <span class="th">ไม่ควร</span><br>You <b>shouldn't eat</b> a lot of snacks.</div>
+<div class="rule"><b class="k">Question</b>: What <b>should</b> we <b>do</b>?</div>
+</div>
+<div class="rev"><details class="r"><summary>Exercise 5: healthy advice</summary><div class="key">2 You should drink a lot of water. 3 You shouldn't go to fast-food restaurants every day. 4 You should cook healthy meals at home. 5 You shouldn't eat a lot of crisps. 6 You should eat a lot of fruit and vegetables. 7 You should do exercise every day. 8 You shouldn't sit on the sofa all day.</div></details><details class="r"><summary>Exercise 6: Cat Café rules</summary><div class="key">1 You shouldn't pick up the cats. 2 You shouldn't wake up the cats. 3 You shouldn't give the cats cake. 4 You shouldn't run. 5 You should speak quietly. 6 You shouldn't push the cats.</div></details></div>
+</div></section>
+
+<section class="band alt" id="order"><div class="wrap">
+<span class="unit">Unit 6</span><h2>6. Ordering food</h2>
+<div class="grid">
+<div class="card"><h3>The waiter / waitress</h3><ul class="t"><li>Can I help you?</li><li>Are you <b>ready</b> to order?</li><li>What <b>would</b> you like?</li><li>Can I get you anything else?</li><li>Would you like a drink with that?</li><li>Enjoy your meal! · That's £2.94, please.</li><li>Small or large? · <b>Here's</b> your change.</li></ul></div>
+<div class="card"><h3>The customer</h3><ul class="t"><li>Could I <b>have</b> a chicken burger, please?</li><li>I think I'll <b>have</b> a pancake.</li><li>I'd <b>like</b> a milkshake.</li><li>Have you got <b>any</b> orange juice?</li><li>How much is that? / Can we have the <b>bill</b>, please?</li></ul></div>
+<div class="card"><h3>Say the price</h3><ul class="t"><li>£3.00 = three pounds</li><li>£2.50 = two pounds fifty</li><li>£1.95 = one pound ninety-five</li><li>99p = ninety-nine p (pence)</li></ul></div>
+</div>
+<div class="rev"><details class="r"><summary>Dialogue 4a: Maddy and Aiden</summary><div class="key">(a) Are you ready to order? (b) Would you like a drink? (c) Small or large? (d) That's £2.94, please. (rice £1.95 + small water 99p) (e) Enjoy your meal! (f) Can I get you anything else? (g) That's £2.70, please. (macaroni £1.95 + brownie 75p) (h) Enjoy your meal!</div></details></div>
+</div></section>
+
+<section class="band" id="read6"><div class="wrap">
+<span class="unit">Unit 6</span><h2>7. Reading: You are what you eat</h2>
+<p>Photographer <b>Gregg Segal</b> (project <i>Daily Bread</i>) asked young people around the world to keep a food <b>diary</b> for one week, then took a photo of each with their food.</p>
+<table class="stack"><thead><tr><th>Person</th><th>Remember</th></tr></thead><tbody>
+<tr><td>Tharkish and Meirra (Malaysia)</td><td>Flat bread, rice, curries; <b>mum cooks</b>; takeaway at weekends. Tharkish: rice with coconut and bananas, no onions. Meirra: no meat, likes sweets.</td></tr>
+<tr><td>Isaiah (US)</td><td>Orange chicken and rice; no fizzy drinks; decided to eat fewer snacks.</td></tr>
+<tr><td>Rosalie (France)</td><td><b>Healthy diet</b>: fish, bananas; can make crêpes <b>at home</b>; loves lentils and sausages.</td></tr></tbody></table>
+<div class="card"><h3>Nottingham OLIO Stories (p.83)</h3><ul class="t"><li>UK family throws away <b>22%</b> of their weekly shopping (Wrap.org); humans don't eat about <b>a third</b> of the world's food (UN).</li><li><b>Tessa Clarke</b> told her friend <b>Saasha Celestial-One</b> her idea in <b>February 2015</b>; they created the food-sharing app <b>OLIO</b>.</li><li>Dom gave some meat to a user; she was very happy and <b>started to cry</b>.</li><li>SEL: great learners show <b>empathy and kindness</b>.</li></ul></div>
+<div class="rev"><details class="r"><summary>Exercise 2 and 3: True / False</summary><div class="key">2: <b>Rosalie</b> eats healthy food.<br>1 <b>F</b> (diets change from person to person) · 2 F · 3 <b>T</b> (their mum does the cooking) · 4 T · 5 <b>F</b> (she makes crêpes at home) · 6 F (nine out of ten) · 7 <b>T</b> (chips, burgers, pizza…)</div></details><details class="r"><summary>Exercise 4: words</summary><div class="key">1 developing countries · 2 sweets · 3 diary · 4 diets · 5 takeaway</div></details></div>
+</div></section>
+
+<section class="band alt" id="wild"><div class="wrap">
+<span class="unit u7">Unit 7</span><h2>8. Wild animals and the natural world</h2>
+<table class="stack"><thead><tr><th>Group</th><th>Animals</th></tr></thead><tbody>
+<tr><td>Birds</td><td>eagle <span class="th">นกอินทรี</span>, owl <span class="th">นกฮูก</span>, penguin</td></tr>
+<tr><td>Live in the sea</td><td>jellyfish <span class="th">แมงกะพรุน</span>, shark, whale, (penguin)</td></tr>
+<tr><td>Big cats</td><td>leopard <span class="th">เสือดาว</span>, tiger</td></tr>
+<tr><td>Insects</td><td>bee, butterfly</td></tr>
+<tr><td>Usually on land</td><td>bear, fox <span class="th">สุนัขจิ้งจอก</span>, hippo, lizard <span class="th">กิ้งก่า</span>, monkey, rat, rhino <span class="th">แรด</span>, scorpion <span class="th">แมงป่อง</span>, snake, wolf <span class="th">หมาป่า</span></td></tr></tbody></table>
+<p class="mt"><b>The natural world:</b> beach, field <span class="th">ทุ่ง</span>, flowers, forest, grass, hill, island, lake, mountain, ocean, plants, river, sky, valley <span class="th">หุบเขา</span>, waterfall</p>
+<div class="rev"><details class="r"><summary>Animal power! (p.92)</summary><div class="key">(a) bears (b) tigers (c) sharks (d) jellyfish (e) Scorpions (f) hippos</div></details><details class="r"><summary>Countryside in Ireland</summary><div class="key">(a) field (b) grass (c) flowers (d) lake (e) mountains (f) valley (g) forest (h) sky</div></details></div>
+</div></section>
+
+<section class="band" id="going"><div class="wrap">
+<span class="unit u7">Unit 7</span><h2>9. be going to</h2>
+<div class="rule">We use <b class="k">be going to</b> + <b>base verb</b> for <b>future plans and intentions</b> <span class="th">แผนที่ตั้งใจไว้</span>.</div>
+<table class="stack"><thead><tr><th>Form</th><th>Example</th></tr></thead><tbody>
+<tr><td>+</td><td>I <b>am going to</b> swim. · She <b>is going to</b> walk. · They <b>are going to</b> help.</td></tr>
+<tr><td>−</td><td>I'm <b>not going to</b> eat. · He <b>isn't going to</b> visit. · We <b>aren't going to</b> watch.</td></tr>
+<tr><td>?</td><td><b>Are</b> you <b>going to</b> hang out? · What <b>are</b> we <b>going to do</b>?</td></tr></tbody></table>
+<div class="tip">After <b>going to</b> → verb with no -s, no -ing: going to <b>help</b> (not helps / helping). Short answers: Are you going to go kitesurfing? <b>Yes, I am. / No, I'm not.</b></div>
+<div class="rev"><details class="r"><summary>Exercise 2a (p.94)</summary><div class="key">1 Maria <b>is going to walk</b> in the forest this afternoon. 2 They <b>are going to swim</b> in the ocean tonight. 3 <b>Are</b> you <b>going to watch</b> the penguins on the beach later? 4 Grandma <b>isn't going to visit</b> us tomorrow. 5 We <b>aren't going to eat</b> at that restaurant. 6 I<b>'m going to hang out</b> with my friends at the park later.</div></details>
+<details class="r"><summary>Culture exchange: Visiting South Africa (p.94)</summary><div class="key">(a) is going to travel (b) are going to visit (c) are going to go (d) <b>aren't going to go</b> (my sister and I = we) (e) are going to buy (f) are going to take (g) is going to go (h) are going to see (i) aren't going to go (j) is going to book (k) is going to try<br><span class="no">Big Five: lions, elephants, leopards, rhinos, buffaloes.</span></div></details>
+<details class="r"><summary>Dan's bucket list 5b: word order (p.95)</summary><div class="key">(a) What are you going to do (b) I'm going to do (c) Are you going to do (d) My brother is going to do (e) Are you going to go (f) We aren't going to do (g) you're going to go (h) Are your parents going to go<br><span class="no">5a photos: a = bungee jump over a river (7), b = camping in the forest (4).</span></div></details>
+</div>
+</div></section>
+
+<section class="band alt" id="weather"><div class="wrap">
+<span class="unit u7">Unit 7</span><h2>10. The weather</h2>
+<table class="stack"><thead><tr><th>Noun</th><th>Adjective</th><th>Noun</th><th>Adjective</th></tr></thead><tbody>
+<tr><td>sun</td><td>sunny</td><td>cloud</td><td>cloudy</td></tr><tr><td>rain</td><td>rainy / wet</td><td>wind</td><td>windy</td></tr><tr><td>snow</td><td>snowy</td><td>storm</td><td>stormy</td></tr><tr><td>fog</td><td>foggy</td><td>ice</td><td>icy</td></tr></tbody></table>
+<p class="no">Also: hot, warm, cold, dry. Rule: after "it's" use the <b>adjective</b> (it's windy); after "the" use the <b>noun</b> (the wind).</p>
+<div class="rev"><details class="r"><summary>Weather app 1a</summary><div class="key">a sunny · b cloudy · c rainy/wet · d foggy · e windy · f stormy · g snowy/icy</div></details><details class="r"><summary>Strange weather (p.98)</summary><div class="key">(a) snowy (b) windy (c) wind (d) snow (e) rain (f) sun (g) rainy (h) sunny (i) sun</div></details></div>
+</div></section>
+
+<section class="band" id="read7"><div class="wrap">
+<span class="unit u7">Unit 7</span><h2>11. Reading: Frozen zoos and animal intelligence</h2>
+<div class="grid">
+<div class="card"><h3>Frozen zoos (p.93)</h3><ul class="t"><li>Only about <b>half</b> the wild animals of 1970 are left (2018 Living Planet report).</li><li><b>Snow leopards</b>: under 7,000; farmers kill them; WWF educates farmers and pays for lost animals.</li><li><b>Northern white rhinos</b>: last male <b>Sudan</b> died March 2018; only 2 females left, <b>Najin and Fatu</b>. In August 2019 vets collected 10 eggs.</li><li>First frozen zoo: <b>San Diego Zoo, 1972</b>; now 12 in the world. University of Nottingham: frozen zoo 2004, over 700 DNA samples, <b>Frozen Ark Project</b> → more than 5,000 species.</li></ul></div>
+<div class="card"><h3>Small animals, big intelligence (p.96)</h3><ul class="t"><li>People often think <b>large</b> animals (elephants, monkeys, dolphins) are the intelligent ones.</li><li><b>Squirrels</b> (University of Exeter, 2017): good at solving problems, good memory. They pressed buttons in the correct order to get a <b>nut</b>; in the end in just <b>two seconds</b>.</li><li><b>Crows</b> (University of Auckland, 2014): food in a tube of water. They dropped <b>heavy plastic balls</b> into the water, the water level went up and the food came to the top.</li><li>Result: <b>small brains don't always mean low intelligence</b>.</li></ul></div>
+<div class="card"><h3>Meerkats of the Kalahari (video)</h3><ul class="t"><li>Scientists are in the <b>Kalahari Desert</b>.</li><li>They want to find out <b>how meerkats live</b>.</li><li>They put a <b>camera on the meerkat's neck</b>.</li><li>Food: <b>bugs / insects</b>.</li><li>Tomorrow: see <b>where meerkats sleep</b>.</li></ul></div>
+</div>
+<div class="rev"><details class="r"><summary>Animal intelligence ex.4</summary><div class="key">1 That large animals (elephants, monkeys, dolphins) are the intelligent ones. 2 Press buttons in the correct order. 3 They dropped heavy plastic balls into the water, so the water level and the food came up. 4 <b>Small brains don't always mean low intelligence.</b></div></details><details class="r"><summary>Frozen zoos ex.2</summary><div class="key">1 b · 2 b · 3 c · 4 c (about 50 years ago, 1972) · 5 <b>a</b> collect and keep animals' eggs to use in the future</div></details></div>
+</div></section>
+
+<section class="band alt" id="email"><div class="wrap">
+<span class="unit">Unit 6</span><h2>12. Writing: an email invitation</h2>
+<div class="grid">
+<div class="card"><h3>Writing bank</h3><ul class="t"><li>I'm <b>having</b> a party / I'm <b>inviting</b> some friends to…</li><li>It starts at (one o'clock). We're meeting at (the park).</li><li>Would you <b>like</b> to come? Can you come? / Please come!</li><li>Let me <b>know</b> if you can/can't <b>make</b> it.</li><li><b>Hope</b> you can come.</li><li>Please <b>bring</b> (fizzy drinks). Can you <b>bring</b> (some food)?</li><li>See you there! <b>Don't</b> be late!</li></ul></div>
+<div class="card"><h3>Model answer (5a)</h3><p>Hi Freddie,<br>It's the end of the school year, so I'm having a party on Friday after school. It's at my house and it starts at 4 pm. Would you like to come? Can you bring some snacks, please? Crisps or biscuits are great. Let me know if you can't make it.<br>See you there!<br>Ben</p></div>
+<div class="card"><h3>Checklist</h3><ul class="t"><li>Who, why, what, where, when, what to bring</li><li>Informal: <b>Hi …,</b> and contractions (I'm, don't, can't)</li><li>End with Cheers / See you there! + your name</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="fixes"><div class="wrap">
+<h2>13. Check the book: answers to correct</h2>
+<p>Some answers written in the book do not match the key. Look at these again.</p>
+<div class="fix"><b>p.78 Reading 3 (T/F):</b> 1 is <b>F</b>, 3 is <b>T</b>, 5 is <b>F</b>, 7 is <b>T</b>.</div>
+<div class="fix"><b>p.80 Ex.4:</b> (c) <b>a</b> melon, (j) <b>an</b> onion, (k) <b>an</b> onion, (q) <b>an</b> onion. One onion or one melon = a/an, not some/any.</div>
+<div class="fix"><b>p.81 Containers:</b> 95 million <b>cups</b>, more <b>cans</b>, six billion <b>bags</b>, a <b>box</b>; picture 4 is a glass of <b>orange juice</b>.</div>
+<div class="fix"><b>p.84 Rules:</b> rule 2 is <b>True</b>. Culture exchange: (f) <b>much</b> sugar, (g) <b>much</b> peanut butter.</div>
+<div class="fix"><b>p.85 Ex.3a:</b> 3 <b>How much</b> chocolate (chocolate is uncountable).</div>
+<div class="fix"><b>p.93 Frozen zoos:</b> 5 is <b>a</b>, not c.</div>
+<div class="fix"><b>p.96 ex.4:</b> question 4 is about the text, not the video: "Small brains don't always mean low intelligence." Questions 1–3 are still empty.</div>
+<div class="fix"><b>Spelling:</b> diary (not "diany"), sweets, storm<b>y</b> (not "stromy"), message, community.</div>
+</div></section>
+
+<section class="band alt" id="quiz"><div class="wrap">
+<h2>14. Mock tests</h2>
+<p>Tap an answer to check it.</p>
+<div class="lv" role="group" aria-label="Set"><button data-lv="0" aria-pressed="true">Easy (20)</button><button data-lv="1" aria-pressed="false">Medium (20)</button><button data-lv="2" aria-pressed="false">Hard (20)</button><button data-lv="3" aria-pressed="false">Book extras (15)</button></div>
+<div class="score" id="score" aria-live="polite"></div>
+<ol class="qz" id="qList"></ol>
+<button id="reset" style="margin-top:16px">Restart this set</button>
+</div></section>
+<footer>Based on the student's book, Unit 6 Food! (p.78–88) and Unit 7 Into the wild (p.92–98), Great Thinkers (p.82–83, 96–97) and Check it (p.88).</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const G=[["apple", "C"], ["water", "U"], ["egg", "C"], ["rice", "U"], ["butter", "U"], ["carrot", "C"], ["honey", "U"], ["sausage", "C"], ["bread", "U"], ["grape", "C"], ["spinach", "U"], ["onion", "C"], ["milk", "U"], ["tomato", "C"], ["salt", "U"], ["pancake", "C"], ["pasta", "U"], ["mushroom", "C"], ["cheese", "U"], ["banana", "C"], ["sugar", "U"], ["burger", "C"], ["juice", "U"], ["melon", "C"], ["money", "U"], ["biscuit", "C"], ["chocolate", "U"], ["strawberry", "C"], ["fruit", "U"], ["cupcake", "C"]];
+let gi=0,gs=0,gn=0;const order=G.map((_,i)=>i).sort(()=>Math.random()-.5);
+function gshow(){$('#gw').textContent=G[order[gi%G.length]][0]}
+document.querySelectorAll('.gbtn button').forEach(b=>b.addEventListener('click',()=>{const w=G[order[gi%G.length]],ok=b.dataset.g===w[1];gn++;if(ok)gs++;
+$('#gm').innerHTML=(ok?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--bad)">Not quite.</b> ')+'<b>'+w[0]+'</b> is '+(w[1]==='C'?'countable: '+(/^[aeiou]/.test(w[0])?'an ':'a ')+w[0]+', two '+(w[0].endsWith('y')?w[0].slice(0,-1)+'ies':w[0]==='tomato'?'tomatoes':w[0]+'s'):'uncountable: some '+w[0]+', no plural')+'<br>Score: '+gs+' / '+gn;gi++;gshow()}));
+gshow();
+const QZ=[[["Which word is uncountable?", ["apple", "water", "egg", "carrot"], 1, "You can't say two waters"], ["Which word is countable?", ["butter", "honey", "rice", "sausage"], 3, "a sausage, two sausages"], ["I'd like ___ apple, please.", ["a", "some", "an", "any"], 2, "Vowel sound → an"], ["There are ___ bananas in the bag.", ["some", "any", "a", "much"], 0, "Affirmative + plural → some"], ["He doesn't have ___ fizzy drinks.", ["some", "any", "a", "an"], 1, "Negative → any"], ["Is there ___ fruit?", ["a", "many", "an", "any"], 3, "Question → any"], ["How ___ water do you drink?", ["many", "lot", "much", "any"], 2, "Water is uncountable"], ["How ___ pancakes do you eat?", ["many", "much", "lot", "some"], 0, "Pancakes are countable"], ["a ___ of honey", ["can", "jar", "packet", "cup"], 1, "a jar of honey"], ["a ___ of crisps", ["glass", "jar", "tin", "bag"], 3, "a bag of crisps"], ["You ___ eat a lot of snacks. It's bad for you.", ["should", "are going to", "shouldn't", "much"], 2, "Bad idea → shouldn't"], ["Which is a big cat?", ["leopard", "wolf", "eagle", "shark"], 0, "Leopard and tiger"], ["Which animal is an insect?", ["owl", "bee", "lizard", "rat"], 1, "Bee and butterfly"], ["Which animal lives in the sea?", ["fox", "monkey", "rhino", "whale"], 3, "Whale, shark, jellyfish"], ["The adjective of 'sun' is …", ["suny", "sunning", "sunny", "sunly"], 2, "Double n"], ["It's very ___ today. Take an umbrella.", ["rainy", "rain", "sun", "snow"], 0, "After it's → adjective"], ["We ___ going to visit Grandma tomorrow.", ["is", "are", "am", "be"], 1, "We are"], ["Waiter: 'Are you ___ to order?'", ["like", "bill", "any", "ready"], 3, "Are you ready to order?"], ["Customer: 'Can we have the ___, please?'", ["change", "menu price", "bill", "order"], 2, "Bill = the paper to pay"], ["A meal you buy in a restaurant and eat somewhere else is a …", ["takeaway", "diary", "diet", "dessert"], 0, "Takeaway"]], [["Choose the correct sentence.", ["I haven't got some eggs.", "I haven't got a eggs.", "I haven't got many egg.", "I haven't got any eggs."], 3, "Negative + plural → any"], ["Odd one out:", ["burger", "pear", "salt", "mushroom"], 2, "Salt is uncountable"], ["Odd one out:", ["tomato", "toast", "jam", "soup"], 0, "Tomato is countable"], ["We need ___ onion for the soup.", ["some", "an", "any", "much"], 1, "One onion → an"], ["There isn't ___ sugar in peanut butter.", ["many", "a", "an", "much"], 3, "Uncountable, negative"], ["There aren't ___ people who don't like cupcakes.", ["much", "a", "many", "an"], 2, "People are countable"], ["___ people love peanut butter.", ["A lot of", "Much", "Any", "An"], 0, "Affirmative → a lot of"], ["How ___ chocolate do you eat every week?", ["many", "much", "lot of", "few"], 1, "Chocolate is uncountable"], ["British people drink 95 million ___ of coffee a day.", ["cup", "glasses of", "jars", "cups"], 3, "Plural: cups"], ["Many people buy a ___ of chocolates on Valentine's Day.", ["can", "bottle", "box", "tin"], 2, "a box of chocolates"], ["Cat Café: You ___ speak quietly.", ["should", "shouldn't", "aren't", "much"], 0, "A good idea"], ["Which sentence uses 'be going to' correctly?", ["They are going to helps.", "They are going to help 5,000 species.", "They going to help.", "They are going helping."], 1, "be + going to + base verb"], ["Snow donuts happen when it's ___ and windy at the same time.", ["snow", "snows", "snowing", "snowy"], 3, "After it's → adjective"], ["Pink rainbows happen when the ___ and sun combine.", ["rainy", "raining", "rain", "rains"], 2, "After the → noun"], ["'£1.95' is said …", ["one pound ninety-five", "one ninety-five pence", "nineteen five pounds", "one pound and nine five"], 0, "pound + pence number"], ["Rice £1.95 + small water 99p = ?", ["£2.84", "£2.94", "£1.94", "£3.04"], 1, "1.95 + 0.99"], ["Who regularly eats healthy food in 'You are what you eat'?", ["Isaiah", "Tharkish", "Meirra", "Rosalie"], 3, "Fish, bananas, lentils"], ["In the text, who does the cooking for Tharkish and Meirra?", ["their dad", "they do", "their mum", "a restaurant"], 2, "So T/F 3 is True"], ["The last male northern white rhino was called …", ["Sudan", "Najin", "Fatu", "Nottingham"], 0, "Died March 2018"], ["The first frozen zoo started at …", ["Nottingham in 2004", "San Diego Zoo in 1972", "WWF in 2018", "the Kalahari in 2019"], 1, "About 50 years ago"]], [["Mum: 'I haven't got ___ melon because they're very small.'", ["any", "some", "a", "much"], 2, "One melon, singular countable → a, even in a negative"], ["Which group is ALL uncountable?", ["butter, honey, spinach, water", "carrot, egg, grape, sausage", "rice, egg, pasta, sugar", "pear, burger, salt, mushroom"], 0, "Book p.80, ex.1b"], ["Which word can be countable AND uncountable?", ["egg", "chocolate", "carrot", "grape"], 1, "some chocolate / a box of chocolates"], ["Find the mistake: 'How many water do you drink every day?'", ["water → waters", "do → does", "every → all", "many → much"], 3, "Water is uncountable"], ["Find the mistake: 'There are some cheese on the table.'", ["some → any", "cheese → cheeses", "are → is", "on → in"], 2, "Uncountable → there is some cheese"], ["Rule check: 'We usually use much and many in questions and negative sentences.'", ["True", "False", "Only many", "Only much"], 0, "Many book answers had F, but it is True"], ["Choose the correct sentence.", ["Is there a fruit any?", "Is there any fruit?", "Are there any fruit?", "Is there many fruit?"], 1, "Fruit is uncountable"], ["'There ___ hundreds of different cereals.'", ["is", "be", "has", "are"], 3, "Hundreds = plural"], ["'Do you want ___ drink? There ___ coffee with cereal milk.'", ["any / are", "some / is any", "a / is some", "an / are some"], 2, "a drink (one); some coffee (uncountable)"], ["'Young British people drink more ___ of energy drinks.'", ["cans", "can", "jars", "boxes"], 0, "Plural cans"], ["Which question is correct?", ["What you are going to do?", "What are you going to do at the weekend?", "What are you going do?", "What do you going to do?"], 1, "Question: be + subject + going to + verb"], ["'Maria ___ (not visit) her aunt tomorrow.'", ["not going to visit", "doesn't going to visit", "isn't going visit", "isn't going to visit"], 3, "isn't + going to + base verb"], ["Which is the best advice for 'drink / a lot of water'?", ["You shouldn't drink a lot of water.", "You should drinks a lot of water.", "You should drink a lot of water.", "You should to drink a lot of water."], 2, "should + base verb, no 'to'"], ["'Rosalie makes crêpes in her dad's restaurant.' This is …", ["False: she makes them at home", "True", "Not in the text", "True: her dad is a chef"], 0, "Read carefully: 'so at home Rosalie knows how to make crêpes'"], ["'The writer thinks teenagers have similar diets.' This is …", ["True", "False: diets change from person to person", "Not in the text", "True: they all eat pizza"], 1, "Line 4–5"], ["'People in developed countries often eat the same types of food that are bad for them.'", ["False", "Not in the text", "Only in Africa", "True"], 3, "Chips, burgers, pizza, pasta and white bread"], ["Frozen zoos … (best answer)", ["want eggs and DNA from every type of animal", "help baby animals in danger", "collect and keep animals' eggs to use in the future", "started in August 2019"], 2, "Read the whole text, not one word"], ["In an informal invitation email, which is NOT a good choice?", ["Dear Sir or Madam,", "Hi Freddie,", "Hope you can come.", "See you there!"], 0, "Too formal for a friend"], ["Choose the correct order: 'Let me ___ if you can't ___ it.'", ["make / know", "know / make", "like / bring", "bring / have"], 1, "Let me know if you can't make it"], ["Which sentence is correct?", ["The windy pushes the snowy.", "The wind pushes the snowy.", "The windy pushes the snow.", "The wind pushes the snow."], 3, "After 'the' → nouns"]], [["In the test, how fast could the squirrels get the nut in the end?", ["in two seconds", "in two minutes", "in two days", "never"], 0, "University of Exeter, 2017"], ["The crow study was done by …", ["the University of Exeter in 2017", "the University of Auckland in 2014", "WWF in 2018", "San Diego Zoo in 1972"], 1, "Book p.96"], ["How did the crows get the food?", ["They broke the tube.", "They pressed buttons.", "They used a camera.", "They dropped heavy balls into the water."], 3, "The water level went up"], ["What do the animal tests tell us?", ["Big animals are always cleverer.", "Crows can't solve problems.", "Small brains don't always mean low intelligence.", "Squirrels have a bad memory."], 2, "Book p.96"], ["The average UK family throws away … of their weekly shopping.", ["22%", "50%", "2%", "a third"], 0, "A third = food humans don't eat worldwide"], ["OLIO is a …", ["frozen zoo", "food-sharing app", "restaurant", "supermarket"], 1, "Tessa Clarke and Saasha Celestial-One"], ["'My sister and I ___ go on the bus tour.'", ["isn't going to", "am not going to", "not going to", "aren't going to"], 3, "My sister and I = we"], ["'Are you going to go kitesurfing?' 'Yes, ___.'", ["I'm", "I going", "I am", "I do"], 2, "Short answer: Yes, I am."], ["Choose the correct question.", ["What are you going to do during the holidays?", "What you are going to do during the holidays?", "What are you go to do?", "What do you going to do?"], 0, "Dan's bucket list"], ["'A: Are there any grapes? B: Yes, there are ___.'", ["a lot of", "a lot", "much", "many of"], 1, "No noun after → drop 'of'"], ["'Should I eat fish?' 'Yes, you ___.'", ["shouldn't", "do", "are", "should"], 3, "Short answer"], ["We use 'an' before …", ["every noun", "plural nouns", "a vowel sound", "uncountable nouns"], 2, "an apple, an MP3 player"], ["'Mum ___ (book) a trip to Tankwa Karoo National Park.'", ["is going to book", "are going to book", "going to book", "is going to books"], 0, "Mum = she"], ["Which is NOT one of the 'Big Five' animals?", ["lion", "tiger", "rhino", "buffalo"], 1, "Lions, elephants, leopards, rhinos, buffaloes"], ["Great learners are … about the world.", ["bored", "angry", "quiet", "curious"], 3, "Unit 7 SEL: being curious"]]];
+const AB=['A','B','C','D'];let lv=0,ans=[{},{},{},{}];
+function score(){const a=ans[lv],ks=Object.keys(a).filter(k=>!k.endsWith('p')),n=ks.length,r=ks.filter(k=>a[k]===true).length,t=QZ[lv].length;
+$('#score').innerHTML=`Score ${r} / ${t} · answered ${n}`+(n===t?(r/t>=.8?' — excellent, ready for the test!':r/t>=.6?' — good, review the ones you missed':' — read the notes again and retry'):'')}
+function draw(){const a=ans[lv];
+$('#qList').innerHTML=QZ[lv].map((q,i)=>{const p=a[i]!==undefined;
+return `<li><div>${q[0]}</div><div class="opts">${q[1].map((o,j)=>{let c='';if(p){if(j===q[2])c='right';else if(a[i+'p']===j)c='wrong'}return `<button data-i="${i}" data-o="${j}" class="${c}"${p?' disabled':''}>${AB[j]}. ${o}</button>`}).join('')}</div><div class="fb">${p?(a[i]?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--bad)">Not quite.</b> Answer: '+AB[q[2]]+' · ')+q[3]:''}</div></li>`}).join('');score()}
+$('#qList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.o;ans[lv][i]=j===QZ[lv][i][2];ans[lv][i+'p']=j;draw()});
+document.querySelectorAll('.lv button').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;document.querySelectorAll('.lv button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()}));
+$('#reset').addEventListener('click',()=>{ans[lv]={};draw()});
+draw();
+}
+</script>
+</body>
+</html>

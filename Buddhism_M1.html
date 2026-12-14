@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buddhism M.1 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm Buddhism tutor; short sentences, key names in bold
+   IDEA: a temple notebook: councils, holy days, Visakha, precepts
+   PICTURE: flip cards for the Five Precepts and the Ten Admonitions at the top
+   COLOUR and TYPE: navy #1E2761 with saffron accent; Mitr headings + Sarabun body
+   LAYOUT: back link, flip cards, chapter links, timeline table, answer keys, tests */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1533);--ink:light-dark(#1E2761,#e9edff);--soft:light-dark(#f7f1e6,#1d1f45);
+--line:light-dark(#e2d6bf,#353a78);--ter:light-dark(#b45309,#f6b04a);--sea:light-dark(#2d7da8,#7cc4ef);
+--ok:light-dark(#137a43,#4fd18b);--bad:light-dark(#c0262d,#ff6b70);--mute:light-dark(#5e6185,#aab0dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.5vw,48px)}h2{font-size:clamp(25px,4vw,33px)}h3{font-size:20px}
+.top{padding:10px max(5vw,16px) 0;background:var(--soft)}.top a{color:var(--ink);font-weight:600;text-decoration:none}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(160deg,var(--soft),var(--bg) 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.lead{font-size:19px;color:var(--mute)}
+.exam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.exam div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.exam b{display:block;font-family:Mitr,sans-serif;font-size:26px;color:var(--ter)}
+.board{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pin{border:1px solid var(--line);border-inline-start:6px solid var(--ter);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.pin h3{font-size:17px;margin:0 0 4px}.pin p{margin:0;font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:15px;background:var(--soft)}
+.nav span{flex:none;align-self:center;font-size:13px;color:var(--mute);padding:0 4px}
+@media(max-width:900px){.nav{position:static}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip{border-inline-start:6px solid var(--ter);background:light-dark(#fbefe7,#2e1f26);padding:14px 18px;border-radius:10px;margin:16px 0}
+.tip.s{border-color:var(--sea);background:light-dark(#e8f3fa,#16264f)}
+.tip b:first-child{font-family:Mitr,sans-serif;font-weight:500}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:start;vertical-align:top}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+.unit{display:inline-block;font-family:Mitr,sans-serif;font-size:14px;background:var(--ter);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.unit.u2{background:var(--sea)}
+ul.t{margin:6px 0;padding-inline-start:20px}
+.mt{margin-top:24px}
+.rev{display:grid;gap:12px}
+details.r{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.r summary{cursor:pointer;font-weight:600;min-height:32px}
+.key{background:light-dark(#e6f6ec,#123a2a);border-radius:10px;padding:8px 12px;margin-top:8px}
+.no{color:var(--mute);font-size:15px}
+.ill{width:100%;height:auto;display:block;color:var(--ink)}.ill text{font-family:Sarabun,sans-serif;fill:currentColor}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button[aria-pressed=true]{background:var(--ter);color:#fff;border-color:var(--ter)}
+.qz{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.qz>li{counter-increment:e;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.qz>li::before{content:counter(e);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:Mitr;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}.opts button{text-align:start;border-radius:12px}
+.opts button:disabled{cursor:default;opacity:1}
+.opts button.right{border-color:var(--ok);background:light-dark(#e6f6ec,#123a2a)}
+.opts button.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#3d1820)}
+.fb{font-size:15px;margin-top:6px}.score{font-family:Mitr,Sarabun,sans-serif;font-size:19px;margin:4px 0 14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+figure.ph{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure.ph a{display:block;line-height:0}
+figure.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+figure.ph figcaption{padding:8px 12px 10px;font-size:15px}
+figure.ph figcaption b{display:block;font-family:Mitr,Sarabun,sans-serif;font-weight:500}
+figure.ph .off{aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:14px;padding:10px;text-align:center;line-height:1.4}
+.pin img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:6px;background:var(--bg)}
+.qimg{display:block;max-width:300px;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:8px 0}
+.credit{font-size:13px;color:var(--mute)}
+footer{font-size:14px;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.flip{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px}
+.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fcard{min-height:150px;border-radius:14px;background:var(--soft);padding:16px;cursor:pointer;display:grid;align-content:center;text-align:center}
+.fcard .n{font-family:Mitr,sans-serif;color:var(--ter);font-size:15px}
+.fcard .f{font-family:Mitr,sans-serif;font-size:21px;margin:6px 0}
+.fcard .b{font-size:16px;color:var(--mute)}
+.fnav{display:flex;justify-content:space-between;margin-top:10px;gap:8px}
+.pali{font-style:italic;color:var(--ter)}
+.tip{background:light-dark(#fff6e5,#3a2a10)}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top"><a href="index.html">← All subjects</a></div>
+<header class="band hero"><div class="wrap hgrid">
+<div><span class="unit">M.1 Buddhism 2 · SO21106</span>
+<h1>Buddhism Review</h1>
+<p class="lead">Councils, holy days, Lady Visakha, the Five Precepts and last year's midterm.</p>
+<div class="exam"><div><b>Part 1</b>30 multiple choice · 10 points</div><div><b>Part 2</b>2 writing questions · 10 points</div><div><b>Time</b>60 minutes · 20 points</div></div>
+<div class="tip s"><b>Writing part last year:</b> the Five Precepts in English and Pali (3 points) and the Ten Admonitions of Dhananjaya to Visakha (7 points). Learn both by heart.</div></div>
+<div class="flip"><h3>Flip cards</h3>
+<div class="ftabs" role="group" aria-label="Card set"><button data-s="0" aria-pressed="true">Five Precepts</button><button data-s="1" aria-pressed="false">Ten Admonitions</button></div>
+<div class="fcard" id="fc" role="button" tabindex="0" aria-live="polite"></div>
+<div class="fnav"><button id="fp">← Back</button><button id="fn">Next →</button></div>
+<p class="no">Say the answer first, then tap the card to check.</p></div>
+</div></header>
+<nav class="nav" aria-label="Chapters"><a href="#basics">1 Key facts</a><a href="#councils">2 Councils</a><a href="#mission">3 Missionaries</a><a href="#days">4 Holy days</a><a href="#disciples">5 Disciples</a><a href="#visakha">6 Visakha</a><a href="#precepts">7 Precepts</a><a href="#writing">8 Writing</a><a href="#quiz">9 Tests</a></nav>
+
+<section class="band" id="basics"><div class="wrap">
+<h2>1. Key facts and numbers</h2>
+<table class="stack"><thead><tr><th>Fact</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Demise of the Buddha</td><td><b>543 B.C.E.</b> (Before the Common Era)</td></tr>
+<tr><td>Buddhist followers in Thailand</td><td><b>93.4%</b></td></tr>
+<tr><td>Mahachulalongkornrajavidyalaya University</td><td>Founded by <b>King Chulalongkorn</b> (Rama V), established in <b>2430 B.E.</b></td></tr>
+<tr><td>Who said "Grieve not, brothers, weep not, we are now delivered of that Great Ascetic…"?</td><td>The monk <b>Subhadda</b>. His words were the reason for the First Council.</td></tr></tbody></table>
+<div class="tip"><b>Memory trick:</b> 5 + 4 + 3 = 543 (B.C.E.) · 93.4% Buddhists · King <b>Chula</b> → <b>Chula</b>longkorn University, 24<b>30</b>.</div>
+</div></section>
+
+<section class="band alt" id="councils"><div class="wrap">
+<h2>2. The Buddhist Councils</h2>
+<table class="stack"><thead><tr><th>Council</th><th>When</th><th>King (supporter)</th><th>Remember</th></tr></thead><tbody>
+<tr><td>1st</td><td>3 months after the demise</td><td>King Ajatasattu</td><td>Led by <b>Ven. Mahakassapa</b>; started because of Subhadda's words</td></tr>
+<tr><td>2nd</td><td><b>100 years</b> after the demise</td><td>King Kalasoka</td><td>President: <b>Yasakakandaputta</b> (class answer)</td></tr>
+<tr><td>3rd</td><td>about 235 B.E.</td><td><b>King Ashoka</b> (Dhammasoka)</td><td>After it, missionary monks were sent to many lands</td></tr>
+<tr><td>8th, the first in Thailand</td><td>Lanna period</td><td><b>King Tilokaraja</b></td><td>Held in Chiang Mai. Exam: "Which council was held in Thailand?" → <b>Eighth</b></td></tr></tbody></table>
+<div class="tip"><b>Memory trick:</b> <b>1</b>-<b>100</b>-<b>A</b>shoka-<b>8</b>: first council, second after 100 years, third with Ashoka, eighth in Thailand with Tilokaraja.</div>
+</div></section>
+
+<section class="band" id="mission"><div class="wrap">
+<h2>3. King Ashoka and the missionaries</h2>
+<div class="grid">
+<div class="card"><h3>King Ashoka (Dhammasoka), India</h3><ul class="t"><li>Grandson of <b>Chandragupta</b></li><li>The first great <b>royal patron</b> of Buddhism</li><li>King at the <b>Third Council</b></li><li>Sent Buddhist missionary monks to spread the teaching</li></ul></div>
+<div class="card"><h3>Suvarnabhumi (Suvarnabhumi Land)</h3><ul class="t"><li>Missionaries: <b>Ven. Sona</b> and <b>Ven. Uttara</b></li><li>Journey in <b>236 B.E.</b></li><li>Sent by King Dhammasoka</li><li>Many people believe this area includes present-day Thailand</li></ul></div>
+<div class="card"><h3>Ceylon (Sri Lanka)</h3><ul class="t"><li>Missionary: <b>Ven. Mahinda</b></li><li>Sent by King Ashoka</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="days"><div class="wrap">
+<h2>4. End of Lent and Devorohana Day</h2>
+<table class="stack"><thead><tr><th>Day</th><th>Remember</th></tr></thead><tbody>
+<tr><td><b>Ok Phansa Day</b> (end of Buddhist Lent)</td><td>Also called <b>Pavarana of Monks</b>. Falls on the <b>15th day of the waxing moon of the 11th month</b>.</td></tr>
+<tr><td><b>Pavarana</b></td><td>Means <b>admonition for monks</b>: monks invite each other to point out their faults.</td></tr>
+<tr><td><b>Devorohana Day</b> (the next day)</td><td>The Buddha <b>returned from Tavatimsa heaven</b>. Thai people hold the <b>Tak Bat Thewo Festival</b> (giving alms).</td></tr>
+<tr><td>Three ladders</td><td><b>Sakka god</b> carried the alms bowl on the <b>golden</b> ladder · <b>Brahma god</b> walked on the <b>silver</b> ladder · the Buddha came down in the middle.</td></tr>
+<tr><td>Where?</td><td><b>Sangkassa City</b> in India, Uttar Pradesh</td></tr>
+<tr><td>Opening of the worlds</td><td>The Buddha opened the worlds so beings could see each other: <b>human realm, demigod realm, ghost or hell realm</b>.</td></tr></tbody></table>
+<div class="tip"><b>Memory trick:</b> <b>S</b>akka = <b>S</b>hiny gold, <b>B</b>rahma = <b>B</b>right silver. Ok Phansa = 15 / waxing / month 11, then the next morning Tak Bat Thewo.</div>
+</div></section>
+
+<section class="band" id="disciples"><div class="wrap">
+<h2>5. Foremost disciples</h2>
+<div class="grid">
+<div class="card"><h3>Ven. Mahakassapa</h3>Foremost in <b>ascetic practices</b>. Led the First Council.</div>
+<div class="card"><h3>Ven. Upali</h3>Expert in the <b>disciplines (Vinaya)</b>.</div>
+<div class="card"><h3>Lady Visakha</h3>The foremost <b>devoted lady</b> (lay follower) in Buddhism.</div>
+</div>
+</div></section>
+
+<section class="band alt" id="visakha"><div class="wrap">
+<h2>6. Lady Visakha</h2>
+<div class="grid">
+<div class="card"><h3>Family</h3><ul class="t"><li>Father: <b>Dhananjaya</b> (gave her the Ten Admonitions)</li><li>Husband: <b>Punna Vaddhana</b></li></ul></div>
+<div class="card"><h3>Five kinds of beauty</h3><p>Beautiful <b>hair, lips, teeth, skin and age</b>.</p><p class="no">Beauty of age: she <b>kept her youthful appearance although she had several children</b>.</p></div>
+</div>
+<h3 class="mt">The Ten Admonitions of Dhananjaya</h3>
+<table class="stack"><thead><tr><th>#</th><th>Admonition (learn these words)</th><th>Meaning</th></tr></thead><tbody id="admT"></tbody></table>
+<p class="no">The meanings are the common explanation, to help you remember. In the exam, write the admonitions as in column 2.</p>
+</div></section>
+
+<section class="band" id="precepts"><div class="wrap">
+<h2>7. The Five Precepts (Pañca-sīla)</h2>
+<table class="stack"><thead><tr><th>#</th><th>English</th><th>Pali</th></tr></thead><tbody id="preT"></tbody></table>
+<div class="tip"><b>Memory trick:</b> every Pali line ends with the same words: <span class="pali">veramaṇī sikkhāpadaṁ samādiyāmi</span> ("I undertake the rule to refrain from…"). Learn only the first word: <b>Pāṇā – Adinnā – Kāmesu – Musā – Surā</b> (kill – steal – misconduct – lie – drink).</div>
+</div></section>
+
+<section class="band alt" id="writing"><div class="wrap">
+<h2>8. Writing practice (Part 2)</h2>
+<details class="r"><summary>1. Write the Five Precepts in English and Pali (3 points)</summary><div class="key" id="w1"></div></details>
+<details class="r"><summary>2. What are the Ten Admonitions of Dhananjaya to Mrs. Visakha (the most devoted lady)? (7 points)</summary><div class="key" id="w2"></div></details>
+<div class="tip s"><b>Tip:</b> cover the answer, write it on paper, then check spelling: <b>Dhananjaya</b>, <b>Visakha</b>, <b>sikkhāpadaṁ</b>, <b>samādiyāmi</b>.</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>9. Tests</h2>
+<p>Tap an answer to check it. "Last year's midterm" uses the real 2025 questions with the class answers.</p>
+<div class="lv" role="group" aria-label="Set"><button data-lv="0" aria-pressed="true">Last year's midterm (30)</button><button data-lv="1" aria-pressed="false">Practice (30)</button><button data-lv="2" aria-pressed="false">Hard (20)</button></div>
+<div class="score" id="score" aria-live="polite"></div>
+<ol class="qz" id="qList"></ol>
+<button id="reset" style="margin-top:16px">Restart this set</button>
+</div></section>
+<footer>Based on the Buddhism 2 (SO21106) midterm 2/2025 and class notes, Suankularb Wittayalai Thonburi School.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const PRE=[["Refrain from killing living beings", "Pāṇātipātā veramaṇī sikkhāpadaṁ samādiyāmi"], ["Refrain from taking what is not given", "Adinnādānā veramaṇī sikkhāpadaṁ samādiyāmi"], ["Refrain from sexual misconduct", "Kāmesu micchācārā veramaṇī sikkhāpadaṁ samādiyāmi"], ["Refrain from false speech", "Musāvādā veramaṇī sikkhāpadaṁ samādiyāmi"], ["Refrain from intoxicants that cloud the mind and lead to heedlessness", "Surāmeraya-majja-pamādaṭṭhānā veramaṇī sikkhāpadaṁ samādiyāmi"]],ADM=[["Do not carry outside the indoor fire", "Do not tell family problems or the faults of your husband's family to outsiders."], ["Do not take inside the outdoor fire", "Do not bring gossip from outside into the home."], ["Give only to those that give", "Lend to people who return what they borrow."], ["Do not give to those that do not give", "Do not lend to people who never give things back."], ["Give both to those that give and do not give", "Help poor relatives and friends, even if they cannot pay back."], ["Sit happily", "Sit in a proper place, so you do not need to stand up when elders come."], ["Eat happily", "Eat after you have served your parents-in-law and husband."], ["Sleep happily", "Go to bed after them and wake up before them."], ["Tend the fire", "Treat your parents-in-law and husband with great care, like fire."], ["Honour the household divinities", "Respect your parents-in-law and husband like gods of the house."]];
+$('#preT').innerHTML=PRE.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td class="pali">${p[1]}</td></tr>`).join('');
+$('#admT').innerHTML=ADM.map((a,i)=>`<tr><td>${i+1}</td><td><b>${a[0]}</b></td><td>${a[1]}</td></tr>`).join('');
+$('#w1').innerHTML=PRE.map((p,i)=>`${i+1}. ${p[0]}<br><span class="pali">${p[1]}</span>`).join('<br>');
+$('#w2').innerHTML=ADM.map((a,i)=>`${i+1}. ${a[0]}`).join('<br>');
+let fs=0,fi=0,fo=false;
+function fdraw(){const S=fs?ADM:PRE,c=S[fi];$('#fc').innerHTML=`<div class="n">${fs?'Admonition':'Precept'} ${fi+1} / ${S.length}</div>`+(fo?`<div class="f">${c[0]}</div><div class="b">${fs?c[1]:'<span class="pali">'+c[1]+'</span>'}</div>`:`<div class="f">${fs?'Say admonition '+(fi+1):'Say precept '+(fi+1)+' in English and Pali'}</div><div class="b">Tap to check</div>`)}
+$('#fc').addEventListener('click',()=>{fo=!fo;fdraw()});$('#fc').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fo=!fo;fdraw()}});
+$('#fn').addEventListener('click',()=>{const n=fs?10:5;fi=(fi+1)%n;fo=false;fdraw()});$('#fp').addEventListener('click',()=>{const n=fs?10:5;fi=(fi+n-1)%n;fo=false;fdraw()});
+document.querySelectorAll('.ftabs button').forEach(b=>b.addEventListener('click',()=>{fs=+b.dataset.s;fi=0;fo=false;document.querySelectorAll('.ftabs button').forEach(c=>c.setAttribute('aria-pressed',c===b));fdraw()}));
+fdraw();
+const QZ=[[["Who said: \"Grieve not, brothers, weep not, we are now delivered of that Great Ascetic. He constantly worried us… Now we are free to do what we like\"?", ["Subhadda", "Sudatta", "Ananda", "Sona"], 0, "Subhadda"], ["Who was the king at the Third Buddhist Council?", ["King Kalashoka", "King Ajatasatu", "King Kanishka", "King Ashoka"], 3, "King Ashoka"], ["Who founded Mahachulalongkornrajavidyalaya University?", ["King Chulalongkorn", "King Bhumibol", "Prince Mongkut", "Phra Pok Klao"], 0, "King Chulalongkorn"], ["How many years after the demise of the Buddha was the Second Council held?", ["Two hundred and eighteen years", "Three hundred years", "Two hundred years", "One hundred years"], 3, "100 years"], ["Who was the supporter of the First Buddhist Council in Thailand?", ["King Ramkhamhaeng", "King Bhumibol", "King Tilokaraja", "King Mongkut"], 2, "King Tilokaraja"], ["What is the percentage of Buddhist followers in Thailand?", ["93.4 percent", "90.0 percent", "80.0 percent", "70.0 percent"], 0, "93.4%"], ["Which Buddhist Council was held in Thailand?", ["Eighth Buddhist Council", "Ninth Buddhist Council", "Fifth Buddhist Council", "Fourth Buddhist Council"], 0, "The 8th"], ["Who was the president of the Second Council?", ["Yasakakandaputta", "Yasakulanaput", "Mahakasapa", "Yasodaka"], 0, "Yasakakandaputta"], ["Who sent the Buddhist missionary monks into Suvarnabhumi Land to spread the Buddha's teaching?", ["Dhammasoke", "Dhammasoka", "Kalashoka", "Kanisaka"], 1, "King Dhammasoka (Ashoka)"], ["When was Mahachulalongkornrajavidyalaya University established?", ["In 2430 B.E.", "In 2440 B.E.", "In 2450 B.E.", "In 2460 B.E."], 0, "2430 B.E."], ["The end of Buddhist Lent is called …", ["Pavarana of Monks", "Khao Phansa Day", "Ok Phansa Day", "Both 1) and 3) are correct"], 3, "Pavarana of Monks = Ok Phansa Day"], ["Ok Phansa falls on …", ["the 15th day of the waxing moon of the 11th month", "the 15th day of the waning moon of the 11th month", "the 15th day of the waxing moon of the 12th month", "the 15th day of the waning moon of the 12th month"], 0, "Waxing, 11th month"], ["The day after Ok Phansa Day is called …", ["Tak Bat Thewo Festival", "Tod Pa Bang Sakun", "Tod Pa Pa Festival", "No correct answer"], 0, "Tak Bat Thewo (Devorohana Day)"], ["Who returned from Tavatimsa heaven on Devorohana Day?", ["The Devadatta", "The Buddha", "The Brahma", "No one"], 1, "The Buddha"], ["Pavarana means …", ["Revisionary the Dhamma and Vinaya", "Admonition for monks", "Monastic rules", "Dhamma"], 1, "Admonition for monks"], ["On Devorohana Day, who walked on the silver ladder?", ["The Brahma god", "The Sakka god", "The Indra god", "The Varun god"], 0, "Brahma = silver"], ["The Sakka god carried the alms bowl and walked on the ___ ladder during Devorohana Day.", ["Golden", "Bronze", "Silver", "Wood"], 0, "Sakka = golden"], ["The Lord Buddha's descent to the world at the city of ___ on Devorohana.", ["Sangkassa City in India, Uttar Pradesh", "Sangkassa City in Udon Thani", "Sangkassa City in Uthai Thani", "Sangkassa City in Ubon"], 0, "India"], ["The Lord Buddha opened the worlds such as the human realm, demigod realm and …", ["ghost or hell realm", "plant and weed", "animal realm", "beast world"], 0, "Ghost or hell realm"], ["Who was the foremost in ascetic practices in Buddhism?", ["Ven. Mahamoggalana", "Ven. Mahakassapa", "Ven. Mokkaliput", "Ven. Majjhim"], 1, "Mahakassapa"], ["Who was the expert of disciplines or Vinaya?", ["Ven. Udakadapasa", "Ven. Upalona", "Ven. Udayi", "Ven. Upali"], 3, "Upali"], ["Who was the foremost devoted lady in Buddhism?", ["Mahapajapati", "Sujadadevi", "Umadevi", "Visakha"], 3, "Visakha"], ["Who was the husband of Mrs. Visakha?", ["Punna Vaddhana", "Punno Logasi", "Punna Vado", "Poonsat"], 0, "Punna Vaddhana"], ["What are the five kinds of beauty of Visakha?", ["Beautiful hair, lips, teeth, skin and hands", "Beautiful hair, lips, teeth, skin and age", "Beautiful hair, lips, teeth, skin and legs", "No correct answer"], 1, "…skin and age"], ["Which is one of the ten admonitions of Visakha's father?", ["Not carry outside the indoor fire", "Not take inside the outdoor fire", "Give to those that give", "Both 1, 2 and 3 are correct"], 3, "All three are admonitions"], ["What is the beauty of age of Visakha?", ["She retained her youthful appearance although she bore several children", "Her teeth were set without interstices", "Her lips were of a bright red colour", "Her hair curled and turned upwards"], 0, "Youthful although she had several children"], ["Who was the king that is the grandson of Chandragupta and the first royal patron of Buddhism?", ["King Sri Indrathit of Sukhothai", "King Ramkhamhaeng the Great", "King Ashoka, India", "King Suddhodana"], 2, "King Ashoka"], ["Who was the missionary monk sent to Ceylon by King Ashoka?", ["Ven. Maharakkhita", "Ven. Mahadeva", "Ven. Majjhima", "Ven. Mahinda"], 3, "Mahinda"], ["Which route did Ven. Sona and Ven. Uttara journey to in 236 B.E.?", ["Suvarnabhumi", "Suvanakam", "Suratdani", "Sukhothai"], 0, "Suvarnabhumi"], ["When was the demise of the Buddha?", ["541 B.C.E.", "543 B.C.E.", "545 B.C.E.", "547 B.C.E."], 1, "543 B.C.E."]], [["The Buddha's demise was in …", ["543 B.E.", "543 B.C.E.", "2430 B.E.", "236 B.E."], 1, "543 Before the Common Era"], ["Which word means 'end of Buddhist Lent'?", ["Khao Phansa", "Tak Bat Thewo", "Vinaya", "Ok Phansa"], 3, "Ok = out"], ["Pavarana Day and Ok Phansa Day are …", ["one month apart", "in different months", "the same day", "not Buddhist days"], 2, "Both = end of Lent"], ["Tak Bat Thewo is held …", ["the day after Ok Phansa", "on Khao Phansa", "100 years after the demise", "in 236 B.E."], 0, "Devorohana Day"], ["On Devorohana Day the Buddha came down from …", ["Sangkassa", "Tavatimsa heaven", "Ceylon", "Suvarnabhumi"], 1, "He taught there for the Rains"], ["Which god carried the Buddha's alms bowl?", ["Brahma", "Varuna", "Indra on the silver ladder", "Sakka"], 3, "Sakka on the golden ladder"], ["The Brahma god walked on the … ladder.", ["golden", "jewelled", "silver", "wooden"], 2, "Brahma = silver"], ["Sangkassa City is in …", ["India", "Thailand", "Sri Lanka", "Nepal"], 0, "Uttar Pradesh"], ["Which king supported the Third Council?", ["Tilokaraja", "Ashoka", "Chulalongkorn", "Ajatasattu"], 1, "Ashoka"], ["Which king supported the first council in Thailand?", ["Ramkhamhaeng", "Mongkut", "Ashoka", "Tilokaraja"], 3, "Tilokaraja"], ["The Second Council was held … after the demise.", ["3 months", "236 years", "100 years", "543 years"], 2, "100 years"], ["The president of the Second Council (class answer) was …", ["Yasakakandaputta", "Mahakassapa", "Upali", "Mahinda"], 0, "Yasakakandaputta"], ["Whose words led to the First Council?", ["Ananda", "Subhadda", "Upali", "Visakha"], 1, "He said 'weep not… now we are free'"], ["Mahachulalongkornrajavidyalaya University was established in …", ["2470 B.E.", "236 B.E.", "543 B.C.E.", "2430 B.E."], 3, "By King Chulalongkorn"], ["About what percent of Thai people are Buddhists?", ["50%", "70%", "93.4%", "100%"], 2, "93.4%"], ["Ven. Sona and Ven. Uttara went to …", ["Suvarnabhumi", "Ceylon", "Tavatimsa", "Sangkassa"], 0, "In 236 B.E."], ["Ven. Mahinda went to …", ["Suvarnabhumi", "Ceylon", "Sukhothai", "Chiang Mai"], 1, "Sent by King Ashoka"], ["King Ashoka was the grandson of …", ["Ajatasattu", "Kalasoka", "Tilokaraja", "Chandragupta"], 3, "First royal patron of Buddhism"], ["Who was foremost in the Vinaya (discipline)?", ["Ven. Mahakassapa", "Ven. Mahinda", "Ven. Upali", "Ven. Sona"], 2, "Upali"], ["Who was foremost in ascetic practices?", ["Ven. Mahakassapa", "Ven. Upali", "Ven. Ananda", "Ven. Uttara"], 0, "Mahakassapa"], ["Visakha's father was …", ["Punna Vaddhana", "Dhananjaya", "Chandragupta", "Subhadda"], 1, "He gave the Ten Admonitions"], ["Visakha's husband was …", ["Dhananjaya", "Upali", "Ashoka", "Punna Vaddhana"], 3, "Punna Vaddhana"], ["Which is NOT one of Visakha's five kinds of beauty?", ["hair", "teeth", "hands", "age"], 2, "Hair, lips, teeth, skin, age"], ["'Do not take inside the outdoor fire' means …", ["do not bring outside gossip into the home", "do not cook outside", "do not light candles", "do not travel at night"], 0, "Outdoor fire = outside gossip"], ["Which admonition tells Visakha to help poor relatives?", ["Give only to those that give", "Give both to those that give and do not give", "Sit happily", "Tend the fire"], 1, "Admonition 5"], ["How many admonitions did Dhananjaya give Visakha?", ["5", "8", "3", "10"], 3, "Ten"], ["The first precept is to refrain from …", ["false speech", "stealing", "killing living beings", "intoxicants"], 2, "Pāṇātipātā"], ["'Musāvādā' is about …", ["false speech", "killing", "stealing", "sexual misconduct"], 0, "Precept 4"], ["'Adinnādānā' is about …", ["killing", "taking what is not given", "lying", "drinking alcohol"], 1, "Precept 2"], ["Every precept in Pali ends with …", ["Buddhaṁ saraṇaṁ gacchāmi", "namo tassa", "sādhu sādhu", "veramaṇī sikkhāpadaṁ samādiyāmi"], 3, "I undertake the rule to refrain"]], [["Which pair is correct?", ["Brahma – golden ladder; Sakka – silver ladder", "Brahma – wooden ladder; Sakka – bronze ladder", "Brahma – silver ladder; Sakka – golden ladder", "Both used the silver ladder"], 2, "S-gold, B-silver"], ["Put in order: Ok Phansa → ? ", ["Tak Bat Thewo the next day", "Khao Phansa the next day", "Visakha Bucha the next day", "Magha Bucha the next day"], 0, "Devorohana Day follows"], ["Which statement is FALSE?", ["The Third Council was supported by King Ashoka.", "The Second Council was held 3 months after the demise.", "The 8th Council was held in Thailand.", "King Tilokaraja supported a council in Thailand."], 1, "The 2nd was 100 years after"], ["Which statement is TRUE?", ["Ven. Mahinda took Buddhism to Suvarnabhumi.", "Ven. Sona went to Ceylon.", "King Chulalongkorn sent missionaries to Ceylon.", "Ven. Mahinda took Buddhism to Ceylon."], 3, "Mahinda → Ceylon"], ["Odd one out:", ["Dhananjaya", "Punna Vaddhana", "Ven. Mahinda", "Visakha"], 2, "The others are Visakha's family or Visakha"], ["Odd one out:", ["Khao Phansa", "Ok Phansa", "Pavarana", "Tak Bat Thewo"], 0, "The others are all about the end of Lent"], ["'Do not carry outside the indoor fire' best means …", ["do not take a lamp outside", "do not tell family problems to outsiders", "do not cook outdoors", "do not waste fire"], 1, "Indoor fire = family matters"], ["'Eat happily' and 'Sleep happily' teach Visakha to …", ["eat and sleep a lot", "eat alone", "sleep late", "serve her parents-in-law and husband first"], 3, "Care for elders first"], ["Which admonition teaches respect for parents-in-law and husband like gods?", ["Tend the fire", "Sit happily", "Honour the household divinities", "Give only to those that give"], 2, "Admonition 10"], ["Why is Visakha's 'beauty of age' special?", ["She looked young although she had several children", "She was the oldest disciple", "She lived for 543 years", "She was born in 236 B.E."], 0, "Beauty of age"], ["Which line is the 5th precept in Pali?", ["Musāvādā veramaṇī…", "Surāmeraya-majja-pamādaṭṭhānā veramaṇī…", "Kāmesu micchācārā veramaṇī…", "Adinnādānā veramaṇī…"], 1, "Surā = intoxicants"], ["'Kāmesu micchācārā' means refrain from …", ["killing", "false speech", "taking what is not given", "sexual misconduct"], 3, "Precept 3"], ["Match: Subhadda's words led to …", ["the Third Council", "Devorohana Day", "the First Council", "the founding of a university"], 2, "Monks wanted to protect the teaching"], ["The Buddha opened three worlds so they could see each other: human, demigod and …", ["ghost or hell", "plant", "animal", "beast"], 0, "Class answer"], ["Which number links these: the demise year, Thai followers, university year?", ["543 B.E., 94.3%, 2430 B.C.E.", "543 B.C.E., 93.4%, 2430 B.E.", "534 B.C.E., 93.4%, 2340 B.E.", "543 B.C.E., 39.4%, 2430 B.E."], 1, "Check every number"], ["King Ashoka is called the first royal patron because he …", ["was the Buddha's father", "founded a Thai university", "walked on the golden ladder", "strongly supported and spread Buddhism"], 3, "He sent missionaries"], ["Which list is ALL foremost disciples from class?", ["Mahakassapa, Subhadda, Ashoka", "Upali, Tilokaraja, Sona", "Mahakassapa, Upali, Visakha", "Visakha, Dhananjaya, Chandragupta"], 2, "Ascetic, Vinaya, devoted lady"], ["Which council happened FIRST in time?", ["The council after Subhadda's words", "The Third Council with King Ashoka", "The Eighth Council in Thailand", "The Second Council after 100 years"], 0, "The First Council"], ["In 236 B.E. Sona and Uttara went to Suvarnabhumi. About how long was that after the demise?", ["100 years", "236 years", "543 years", "3 months"], 1, "B.E. counts from the demise"], ["Ok Phansa is on the 15th day of the waxing moon of the … month.", ["8th", "12th", "6th", "11th"], 3, "Month 11"]]];
+const AB=['A','B','C','D'];let lv=0,ans=[{},{},{}];
+function score(){const a=ans[lv],ks=Object.keys(a).filter(k=>!k.endsWith('p')),n=ks.length,r=ks.filter(k=>a[k]===true).length,t=QZ[lv].length;
+$('#score').innerHTML=`Score ${r} / ${t} · answered ${n}`+(n===t?(r/t>=.8?' — excellent, ready for the test!':r/t>=.6?' — good, review the ones you missed':' — read the notes again and retry'):'')}
+function draw(){const a=ans[lv];
+$('#qList').innerHTML=QZ[lv].map((q,i)=>{const p=a[i]!==undefined;
+return `<li><div>${q[0]}</div><div class="opts">${q[1].map((o,j)=>{let c='';if(p){if(j===q[2])c='right';else if(a[i+'p']===j)c='wrong'}return `<button data-i="${i}" data-o="${j}" class="${c}"${p?' disabled':''}>${AB[j]}. ${o}</button>`}).join('')}</div><div class="fb">${p?(a[i]?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--bad)">Not quite.</b> Answer: '+AB[q[2]]+' · ')+q[3]:''}</div></li>`}).join('');score()}
+$('#qList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,j=+b.dataset.o;ans[lv][i]=j===QZ[lv][i][2];ans[lv][i+'p']=j;draw()});
+document.querySelectorAll('.lv button').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;document.querySelectorAll('.lv button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()}));
+$('#reset').addEventListener('click',()=>{ans[lv]={};draw()});
+draw();
+}
+</script>
+</body>
+</html>
